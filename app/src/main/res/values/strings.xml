@@ -5,7 +5,6 @@
     <string name="workshop_orders">주문대</string>
     <string name="workshop_no_orders">대기 중인 주문 없음</string>
     <string name="workshop_ingredients">재료 선반</string>
-    <string name="workshop_no_ingredients">등록된 재료 없음</string>
     <string name="workshop_brewing">제조대</string>
     <string name="workshop_cauldron">솥 %1$d</string>
     <string name="workshop_idle">대기 중</string>
@@ -16,4 +15,19 @@
     <string name="customer_patience_seconds">%1$d초</string>
     <string name="game_pause">일시정지</string>
     <string name="game_resume">재개</string>
+    <string name="ingredient_red_herb">붉은 약초</string>
+    <string name="ingredient_purified_water">정제수</string>
+    <string name="ingredient_blue_mushroom">푸른 버섯</string>
+    <string name="ingredient_mana_crystal">마력 결정</string>
+    <string name="ingredient_iron_ore">철광석</string>
+    <string name="brew_select_hint">솥을 선택하세요</string>
+    <string name="brew_target">선택한 솥 %1$d</string>
+    <string name="brew_preparing">재료 준비</string>
+    <string name="brew_invalid">잘못된 재료 조합입니다</string>
+    <string name="brew_running">제조 중 · %1$d초</string>
+    <string name="brew_finished">제조 완료</string>
+    <string name="brew_reset">초기화</string>
+    <string name="brew_start">제조 시작</string>
+    <string name="brew_cancel">제조 취소</string>
+    <string name="brew_discard">폐기</string>
 </resources>

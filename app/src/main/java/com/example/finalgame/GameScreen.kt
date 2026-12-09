@@ -4,10 +4,13 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +35,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,11 +52,19 @@ private val MutedInk = Color(0xFFC5B9D8)
 internal fun GameRoute(viewModel: GameViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     BackHandler(onBack = onExit)
-    GameScreen(state = state, onTogglePause = viewModel::togglePause)
+    GameScreen(
+        state = state,
+        onTogglePause = viewModel::togglePause,
+        onBrewingAction = viewModel::onBrewingAction,
+    )
 }
 
 @Composable
-private fun GameScreen(state: GameUiState, onTogglePause: () -> Unit) {
+private fun GameScreen(
+    state: GameUiState,
+    onTogglePause: () -> Unit,
+    onBrewingAction: (BrewingAction) -> Unit,
+) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -62,20 +74,23 @@ private fun GameScreen(state: GameUiState, onTogglePause: () -> Unit) {
     ) {
         val useSidePanels = maxWidth >= 580.dp
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             GameHud(state, onTogglePause)
+            val scroll = Modifier.weight(1f).verticalScroll(rememberScrollState())
             if (useSidePanels) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(scroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CustomerQueue(state.customers, Modifier.weight(1f))
-                    BrewingStation(Modifier.weight(2f))
-                    IngredientPanel(Modifier.weight(1f))
+                    BrewingStation(state, onBrewingAction, Modifier.weight(2f))
+                    IngredientPanel(state, onBrewingAction, Modifier.weight(1f))
                 }
             } else {
-                CustomerQueue(state.customers)
-                BrewingStation()
-                IngredientPanel()
+                Column(scroll, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CustomerQueue(state.customers)
+                    BrewingStation(state, onBrewingAction)
+                    IngredientPanel(state, onBrewingAction)
+                }
             }
         }
     }
@@ -148,40 +163,212 @@ private fun CustomerOrderCard(customer: Customer) {
 }
 
 @Composable
-private fun BrewingStation(modifier: Modifier = Modifier) {
+private fun BrewingStation(
+    state: GameUiState,
+    onAction: (BrewingAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     WorkshopPanel(modifier) {
         PanelTitle(stringResource(R.string.workshop_brewing))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            CauldronSlot(number = 1, modifier = Modifier.weight(1f))
-            CauldronSlot(number = 2, modifier = Modifier.weight(1f))
+            for (id in CauldronId.entries) {
+                CauldronSlot(
+                    id = id,
+                    contents = state.cauldrons.getValue(id),
+                    selected = state.selectedCauldron == id,
+                    enabled = state.phase == GamePhase.RUNNING,
+                    onAction = onAction,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun CauldronSlot(number: Int, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier.background(WorkshopBackground).padding(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+private fun CauldronSlot(
+    id: CauldronId,
+    contents: CauldronContents,
+    selected: Boolean,
+    enabled: Boolean,
+    onAction: (BrewingAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RectangleShape,
+        color = WorkshopBackground,
+        border = BorderStroke(1.dp, if (selected) Gold else PanelBorder),
     ) {
-        Canvas(Modifier.size(48.dp)) {
-            val pixel = size.width / 12
-            drawRect(PanelBorder, Offset(pixel, 3 * pixel), Size(10 * pixel, 2 * pixel))
-            drawRect(PanelBorder, Offset(2 * pixel, 5 * pixel), Size(8 * pixel, 4 * pixel))
-            drawRect(PanelBorder, Offset(3 * pixel, 9 * pixel), Size(6 * pixel, pixel))
-            drawRect(Gold, Offset(2 * pixel, 3 * pixel), Size(8 * pixel, pixel))
+        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().selectable(
+                    selected = selected,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = { onAction(BrewingAction.Select(id)) },
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                CauldronIcon()
+                Text(
+                    stringResource(R.string.workshop_cauldron, id.number),
+                    color = if (selected) Gold else Ink,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+            when (contents) {
+                CauldronContents.Idle -> Text(stringResource(R.string.workshop_idle), color = MutedInk)
+                is CauldronContents.Preparing -> {
+                    Text(stringResource(R.string.brew_preparing), color = MutedInk)
+                    IngredientList(contents.ingredients)
+                    if (contents.ingredients.size == PotionRecipe.INGREDIENT_LIMIT && contents.recipe == null) {
+                        Text(stringResource(R.string.brew_invalid), color = Gold, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Row(Modifier.fillMaxWidth()) {
+                        WorkshopButton(
+                            R.string.brew_reset,
+                            enabled,
+                            { onAction(BrewingAction.Reset(id)) },
+                            Modifier.weight(1f),
+                        )
+                        WorkshopButton(
+                            R.string.brew_start,
+                            enabled && contents.recipe != null,
+                            { onAction(BrewingAction.Start(id)) },
+                            Modifier.weight(1f),
+                        )
+                    }
+                }
+                is CauldronContents.Brewing -> {
+                    val secondsLeft = (contents.remainingMs + 999L) / 1_000L
+                    Text(stringResource(R.string.brew_running, secondsLeft), color = Gold)
+                    IngredientList(contents.preparation.ingredients)
+                    LinearProgressIndicator(
+                        progress = { 1f - contents.remainingMs.toFloat() / contents.recipe.durationMs },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = Gold,
+                        trackColor = PanelBorder,
+                    )
+                    WorkshopButton(R.string.brew_cancel, enabled, { onAction(BrewingAction.Cancel(id)) })
+                }
+                is CauldronContents.Finished -> {
+                    Text(stringResource(R.string.brew_finished), color = MutedInk)
+                    Text(stringResource(contents.potion.nameRes), color = Gold)
+                    WorkshopButton(R.string.brew_discard, enabled, { onAction(BrewingAction.Discard(id)) })
+                }
+            }
         }
-        Text(stringResource(R.string.workshop_cauldron, number), color = Ink)
-        Text(stringResource(R.string.workshop_idle), color = MutedInk)
     }
 }
 
 @Composable
-private fun IngredientPanel(modifier: Modifier = Modifier) {
+private fun CauldronIcon() {
+    Canvas(Modifier.size(48.dp)) {
+        val pixel = size.width / 12
+        drawRect(PanelBorder, Offset(pixel, 3 * pixel), Size(10 * pixel, 2 * pixel))
+        drawRect(PanelBorder, Offset(2 * pixel, 5 * pixel), Size(8 * pixel, 4 * pixel))
+        drawRect(PanelBorder, Offset(3 * pixel, 9 * pixel), Size(6 * pixel, pixel))
+        drawRect(Gold, Offset(2 * pixel, 3 * pixel), Size(8 * pixel, pixel))
+    }
+}
+
+@Composable
+private fun IngredientList(ingredients: List<Ingredient>) {
+    val names = ingredients.map { stringResource(it.nameRes) }
+    Text(names.joinToString(" · "), color = Ink, style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun IngredientPanel(
+    state: GameUiState,
+    onAction: (BrewingAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val selectedId = state.selectedCauldron
+    val contents = state.cauldrons[selectedId]
+    val canAdd = state.phase == GamePhase.RUNNING && when (contents) {
+        CauldronContents.Idle -> true
+        is CauldronContents.Preparing -> contents.ingredients.size < PotionRecipe.INGREDIENT_LIMIT
+        else -> false
+    }
     WorkshopPanel(modifier) {
         PanelTitle(stringResource(R.string.workshop_ingredients))
-        Text(stringResource(R.string.workshop_no_ingredients), color = MutedInk)
+        val target = if (selectedId == null) {
+            stringResource(R.string.brew_select_hint)
+        } else {
+            stringResource(R.string.brew_target, selectedId.number)
+        }
+        Text(target, color = MutedInk, style = MaterialTheme.typography.bodySmall)
+        BoxWithConstraints {
+            val columns = if (maxWidth >= 176.dp) 2 else 1
+            Column {
+                for (row in Ingredient.entries.chunked(columns)) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (ingredient in row) {
+                            IngredientButton(
+                                ingredient = ingredient,
+                                enabled = canAdd,
+                                onClick = { onAction(BrewingAction.Add(ingredient)) },
+                                modifier = Modifier.weight(1f, fill = row.size == columns),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IngredientButton(
+    ingredient: Ingredient,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 4.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = Ink),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(10.dp).background(ingredientIconColor(ingredient)))
+            Text(stringResource(ingredient.nameRes), style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+private fun ingredientIconColor(ingredient: Ingredient): Color = when (ingredient) {
+    Ingredient.RED_HERB -> Color(0xFFE5838E)
+    Ingredient.PURIFIED_WATER -> Color(0xFF91DCF3)
+    Ingredient.BLUE_MUSHROOM -> Color(0xFF8999F2)
+    Ingredient.MANA_CRYSTAL -> Color(0xFFD3A2F1)
+    Ingredient.IRON_ORE -> Color(0xFFB8AAC3)
+}
+
+@Composable
+private fun WorkshopButton(
+    label: Int,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 4.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = Gold),
+    ) {
+        Text(stringResource(label), style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -213,7 +400,7 @@ private fun WorkshopPanel(
 @Composable
 private fun LandscapeWorkshopPreview() {
     FinalGameTheme(darkTheme = true, dynamicColor = false) {
-        GameScreen(GameUiState(), onTogglePause = {})
+        GameScreen(GameUiState(), onTogglePause = {}, onBrewingAction = {})
     }
 }
 
@@ -221,6 +408,6 @@ private fun LandscapeWorkshopPreview() {
 @Composable
 private fun NarrowWorkshopPreview() {
     FinalGameTheme(darkTheme = true, dynamicColor = false) {
-        GameScreen(GameUiState(), onTogglePause = {})
+        GameScreen(GameUiState(), onTogglePause = {}, onBrewingAction = {})
     }
 }

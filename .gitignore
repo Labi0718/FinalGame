@@ -1,0 +1,30 @@
+# Build output and caches
+.gradle/
+.kotlin/
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Local IDE and SDK settings
+.idea/
+.vscode/
+*.iml
+.DS_Store
+local.properties
+
+# Credentials and signing keys
+.env
+.env.*
+.aws/
+google-services.json
+keystore.properties
+secrets.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem

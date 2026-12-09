@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,13 +18,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
@@ -35,13 +31,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
-internal enum class GuidePage(@get:StringRes val label: Int) {
-    HOW_TO_PLAY(R.string.guide_how_to_play),
-    RECIPES(R.string.guide_recipes),
-}
+internal enum class GuidePage { HOW_TO_PLAY, RECIPES }
 
 @Composable
-internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: (GuidePage) -> Unit) {
+internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -72,24 +65,14 @@ internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: (GuidePage) -> Unit) 
                 ) {
                     Text(stringResource(R.string.title_start_game))
                 }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                ) {
-                    for (page in GuidePage.entries) {
-                        WorkshopButton(page.label, true, { onOpenGuide(page) })
-                    }
-                }
+                WorkshopButton(R.string.guide_how_to_play, true, onOpenGuide)
             }
         }
     }
 }
 
 @Composable
-internal fun GuideDialog(
-    page: GuidePage,
-    onPageChange: (GuidePage) -> Unit,
-    onDismiss: () -> Unit,
-) {
+internal fun GuideDialog(onDismiss: () -> Unit) {
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
@@ -108,31 +91,19 @@ internal fun GuideDialog(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (tab in GuidePage.entries) {
-                            FilterChip(
-                                selected = page == tab,
-                                onClick = { onPageChange(tab) },
-                                label = { Text(stringResource(tab.label)) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    labelColor = Ink,
-                                    selectedLabelColor = Gold,
-                                    selectedContainerColor = WorkshopBackground,
-                                ),
-                            )
-                        }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(stringResource(R.string.guide_how_to_play), color = Gold, style = MaterialTheme.typography.titleMedium)
                         WorkshopButton(R.string.guide_close, true, onDismiss)
                     }
-                    key(page) {
-                        Column(
-                            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            when (page) {
-                                GuidePage.HOW_TO_PLAY -> HowToPlay()
-                                GuidePage.RECIPES -> RecipeBook()
-                            }
-                        }
+                    Column(
+                        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        HowToPlay()
                     }
                 }
             }
@@ -157,7 +128,7 @@ private fun GuideStep(@StringRes heading: Int, @StringRes body: Int) {
 }
 
 @Composable
-private fun RecipeBook() {
+internal fun RecipeBook() {
     Text(stringResource(R.string.guide_recipe_note), color = MutedInk, style = MaterialTheme.typography.bodySmall)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth >= 600.dp) {

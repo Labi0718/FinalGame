@@ -31,12 +31,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             FinalGameTheme(darkTheme = true, dynamicColor = false) {
                 if (showWorkshop) {
-                    GameRoute(gameViewModel, onExit = ::showTitle, onOpenGuide = ::openGuide)
+                    GameRoute(
+                        viewModel = gameViewModel,
+                        recipesExpanded = guidePage == GuidePage.RECIPES,
+                        onExit = ::showTitle,
+                        onOpenGuide = { openGuide(GuidePage.HOW_TO_PLAY) },
+                        onToggleRecipes = {
+                            if (guidePage == GuidePage.RECIPES) closeGuide() else openGuide(GuidePage.RECIPES)
+                        },
+                    )
                 } else {
-                    TitleScreen(onStart = ::startGame, onOpenGuide = ::openGuide)
+                    TitleScreen(onStart = ::startGame, onOpenGuide = { openGuide(GuidePage.HOW_TO_PLAY) })
                 }
-                guidePage?.let { page ->
-                    GuideDialog(page, onPageChange = { guidePage = it }, onDismiss = ::closeGuide)
+                if (guidePage == GuidePage.HOW_TO_PLAY) {
+                    GuideDialog(onDismiss = ::closeGuide)
                 }
             }
         }

@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
@@ -55,11 +56,13 @@ internal val MutedInk = Color(0xFFC5B9D8)
 @Composable
 internal fun GameRoute(
     viewModel: GameViewModel,
+    recipesExpanded: Boolean,
     onExit: () -> Unit,
-    onOpenGuide: (GuidePage) -> Unit,
+    onOpenGuide: () -> Unit,
+    onToggleRecipes: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    BackHandler(onBack = onExit)
+    BackHandler(onBack = if (recipesExpanded) onToggleRecipes else onExit)
     GameScreen(
         state = state,
         onTogglePause = viewModel::togglePause,
@@ -69,6 +72,8 @@ internal fun GameRoute(
         onRestart = viewModel::restartGame,
         onBuyUpgrade = viewModel::buyUpgrade,
         onOpenGuide = onOpenGuide,
+        recipesExpanded = recipesExpanded,
+        onToggleRecipes = onToggleRecipes,
     )
 }
 
@@ -81,7 +86,9 @@ private fun GameScreen(
     onNextStage: () -> Unit = {},
     onRestart: () -> Unit = {},
     onBuyUpgrade: (UpgradeType, Int) -> Unit = { _, _ -> },
-    onOpenGuide: (GuidePage) -> Unit = {},
+    onOpenGuide: () -> Unit = {},
+    recipesExpanded: Boolean = false,
+    onToggleRecipes: () -> Unit = {},
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -103,16 +110,25 @@ private fun GameScreen(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GameHud(state, onTogglePause, onOpenGuide)
-            val scroll = Modifier.weight(1f).verticalScroll(rememberScrollState())
-            if (useSidePanels) {
-                Row(scroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CustomerQueue(state, onSell, Modifier.weight(1f))
-                    BrewingStation(state, onBrewingAction, Modifier.weight(2f))
-                    IngredientPanel(state, onBrewingAction, Modifier.weight(1f))
+            GameHud(state, onTogglePause, onOpenGuide, recipesExpanded, onToggleRecipes)
+            val scroll = rememberScrollState()
+            LaunchedEffect(recipesExpanded) {
+                if (recipesExpanded) scroll.scrollTo(0)
+            }
+            Column(
+                Modifier.weight(1f).verticalScroll(scroll),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (recipesExpanded) {
+                    WorkshopPanel { RecipeBook() }
                 }
-            } else {
-                Column(scroll, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (useSidePanels) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        CustomerQueue(state, onSell, Modifier.weight(1f))
+                        BrewingStation(state, onBrewingAction, Modifier.weight(2f))
+                        IngredientPanel(state, onBrewingAction, Modifier.weight(1f))
+                    }
+                } else {
                     CustomerQueue(state, onSell)
                     BrewingStation(state, onBrewingAction)
                     IngredientPanel(state, onBrewingAction)
@@ -126,7 +142,9 @@ private fun GameScreen(
 private fun GameHud(
     state: GameUiState,
     onTogglePause: () -> Unit,
-    onOpenGuide: (GuidePage) -> Unit,
+    onOpenGuide: () -> Unit,
+    recipesExpanded: Boolean,
+    onToggleRecipes: () -> Unit,
 ) {
     WorkshopPanel {
         Text(
@@ -152,14 +170,15 @@ private fun GameHud(
             Text(stringResource(R.string.stage_sales, stage.sales), metric, color = Ink)
             TextButton(
                 onClick = onTogglePause,
-                enabled = state.phase != GamePhase.ENDED,
+                enabled = !recipesExpanded,
                 colors = ButtonDefaults.textButtonColors(contentColor = Gold),
             ) {
                 val label = if (state.phase == GamePhase.PAUSED) R.string.game_resume else R.string.game_pause
                 Text(stringResource(label))
             }
-            WorkshopButton(R.string.guide_how_to_play, true, { onOpenGuide(GuidePage.HOW_TO_PLAY) })
-            WorkshopButton(R.string.guide_recipes, true, { onOpenGuide(GuidePage.RECIPES) })
+            WorkshopButton(R.string.guide_how_to_play, !recipesExpanded, onOpenGuide)
+            val recipeLabel = if (recipesExpanded) R.string.guide_recipe_collapse else R.string.guide_recipes
+            WorkshopButton(recipeLabel, true, onToggleRecipes)
         }
     }
 }

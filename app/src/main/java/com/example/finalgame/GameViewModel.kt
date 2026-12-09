@@ -32,22 +32,26 @@ internal data class Customer(
     val remainingPatienceMs: Long = CUSTOMER_PATIENCE_MS,
 )
 
-internal enum class GamePhase { RUNNING, PAUSED, ENDED }
+internal enum class GamePhase {
+    RUNNING, PAUSED, STAGE_CLEARED, GAME_OVER, GAME_CLEARED, ENDED;
+
+    val isPlaying: Boolean get() = this == RUNNING || this == PAUSED
+}
 
 internal data class GameUiState(
-    val stage: Int = 1,
+    val stage: StageProgress = StageProgress(),
     val gold: Int = 0,
     val customers: List<Customer> = emptyList(),
     val phase: GamePhase = GamePhase.PAUSED,
     val selectedCauldron: CauldronId? = null,
+    val saleRejection: SaleRejection? = null,
     val cauldrons: Map<CauldronId, CauldronContents> = CauldronId.entries.associateWith { CauldronContents.Idle },
 )
 
 internal class GameViewModel : ViewModel() {
     private companion object {
         const val TAG = "AlchemistGame"
-        const val FIRST_SPAWN_MS = 2_000L
-        const val SPAWN_INTERVAL_MS = 8_000L
+        const val STAGE_TIMER_REFRESH_MS = 100L
         const val PATIENCE_REFRESH_MS = 100L
         const val BREWING_REFRESH_MS = 100L
         const val MAX_CUSTOMERS = 3
@@ -58,13 +62,17 @@ internal class GameViewModel : ViewModel() {
 
     private var spawnJob: Job? = null
     private var patienceJob: Job? = null
+    private var stageTimerJob: Job? = null
     private val brewingJobs = mutableMapOf<CauldronId, Job>()
     private val gameEnded = CompletableDeferred<Unit>()
     private var foreground = false
     private var pausedByPlayer = false
     private var accumulatedPlayMs = 0L
     private var activeSinceMs: Long? = null
-    private var nextSpawnAtMs = FIRST_SPAWN_MS
+    private var stageRunId = 1L
+    private var stageAnnounced = false
+    private var stageDeadlineMs = StageRules.all.first().durationMs
+    private var nextSpawnAtMs = StageRules.FIRST_CUSTOMER_DELAY_MS
     private var nextCustomerId = 1L
     private var nextBatchId = 1L
 
@@ -77,40 +85,177 @@ internal class GameViewModel : ViewModel() {
 
     @MainThread
     fun togglePause() {
-        if (!foreground || gameEnded.isCompleted) return
+        if (!foreground || !mutableState.value.phase.isPlaying || gameEnded.isCompleted) return
         pausedByPlayer = !pausedByPlayer
         updateRunningState(if (pausedByPlayer) "pause button" else "resume button")
     }
 
     @MainThread
     fun endGame() {
-        if (!gameEnded.complete(Unit)) return
+        if (gameEnded.isCompleted) return
+        val current = mutableState.value
+        val remainingMs = (stageDeadlineMs - playTimeMs()).coerceAtLeast(0L)
         freezeClock()
-        mutableState.value = mutableState.value.copy(
+        cancelStageTimer("game exit")
+        if (stageAnnounced && current.phase.isPlaying) {
+            Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game exit remainingMs=$remainingMs")
+        }
+        mutableState.value = GameUiState(
             phase = GamePhase.ENDED,
-            customers = emptyList(),
-            selectedCauldron = null,
-            cauldrons = CauldronId.entries.associateWith { CauldronContents.Idle },
+            stage = current.stage,
+            gold = current.gold,
         )
+        gameEnded.complete(Unit)
+    }
+
+    @MainThread
+    fun sellPotion(customerId: Long) {
+        val nowMs = playTimeMs()
+        finishStageAtDeadline(nowMs)
+        if (mutableState.value.phase == GamePhase.RUNNING) refreshPatience(nowMs)
+        val current = mutableState.value
+        val stageNumber = current.stage.rules.number
+        when (val result = current.sell(customerId)) {
+            is SaleResult.Sold -> {
+                mutableState.value = result.state
+                Log.d(
+                    TAG,
+                    "POTION_SOLD stage=$stageNumber orderId=$customerId cauldron=${result.cauldron.number} " +
+                        "batchId=${result.batchId} goldDelta=${result.gold} totalGold=${result.state.gold} " +
+                        "stageGold=${result.state.stage.earnedGold} remainingMs=${stageDeadlineMs - nowMs}",
+                )
+            }
+            is SaleResult.Rejected -> {
+                val batch = (current.cauldrons[current.selectedCauldron] as? CauldronContents.Finished)?.batchId
+                Log.d(TAG, "SALE_REJECTED stage=$stageNumber orderId=$customerId batchId=$batch reason=${result.reason}")
+                if (current.phase == GamePhase.RUNNING) {
+                    mutableState.value = current.copy(saleRejection = result.reason)
+                }
+            }
+        }
+    }
+
+    @MainThread
+    fun nextStage() {
+        val current = mutableState.value
+        if (current.phase != GamePhase.STAGE_CLEARED) return
+        val rules = StageRules.all[current.stage.rules.number]
+        beginStage(rules, current.gold)
+    }
+
+    @MainThread
+    fun restartGame() {
+        val current = mutableState.value
+        if (current.phase == GamePhase.ENDED) return
+        Log.d(TAG, "GAME_RESTART stage=${current.stage.rules.number} run=$stageRunId")
+        if (stageAnnounced && current.phase.isPlaying) {
+            Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game restart")
+        }
+        beginStage(StageRules.all.first(), gold = 0)
+    }
+
+    private fun beginStage(rules: StageRules, gold: Int) {
+        freezeClock()
+        cancelStageJobs("stage transition")
+        stageRunId++
+        stageAnnounced = false
+        pausedByPlayer = false
+        stageDeadlineMs = accumulatedPlayMs + rules.durationMs
+        nextSpawnAtMs = accumulatedPlayMs + StageRules.FIRST_CUSTOMER_DELAY_MS
+        mutableState.value = GameUiState(stage = StageProgress(rules), gold = gold)
+        updateRunningState("new stage")
+    }
+
+    private fun startStageTimer() {
+        if (stageTimerJob?.isActive == true) return
+        val runId = stageRunId
+        val number = mutableState.value.stage.rules.number
+        stageTimerJob = viewModelScope.launch {
+            Log.d(TAG, "STAGE_TIMER_START stage=$number run=$runId remainingMs=${stageDeadlineMs - playTimeMs()}")
+            while (isCurrentRun(runId)) {
+                val nowMs = playTimeMs()
+                if (finishStageAtDeadline(nowMs)) return@launch
+                val remainingMs = stageDeadlineMs - nowMs
+                val current = mutableState.value
+                mutableState.value = current.copy(stage = current.stage.copy(remainingMs = remainingMs))
+                if (!waitUnlessEnded(minOf(remainingMs, STAGE_TIMER_REFRESH_MS))) return@launch
+            }
+        }
+    }
+
+    private fun cancelStageTimer(reason: String) {
+        val timer = stageTimerJob
+        stageTimerJob = null
+        if (timer?.isActive != true) return
+        val remainingMs = (stageDeadlineMs - playTimeMs()).coerceAtLeast(0L)
+        Log.d(
+            TAG,
+            "STAGE_TIMER_CANCEL stage=${mutableState.value.stage.rules.number} run=$stageRunId " +
+                "reason=$reason remainingMs=$remainingMs",
+        )
+        timer.cancel(CancellationException(reason))
+    }
+
+    private fun cancelStageJobs(reason: String) {
+        cancelStageTimer(reason)
+        spawnJob?.cancel(CancellationException(reason))
+        patienceJob?.cancel(CancellationException(reason))
+        brewingJobs.values.forEach { it.cancel(CancellationException(reason)) }
+        brewingJobs.clear()
+    }
+
+    private fun isCurrentRun(runId: Long): Boolean =
+        runId == stageRunId && !gameEnded.isCompleted && mutableState.value.phase == GamePhase.RUNNING
+
+    private fun finishStageAtDeadline(nowMs: Long): Boolean {
+        val current = mutableState.value
+        if (current.phase != GamePhase.RUNNING || nowMs < stageDeadlineMs) return false
+        freezeClock()
+        cancelStageJobs("stage deadline")
+        val progress = current.stage.copy(
+            remainingMs = 0L,
+            missedOrders = current.stage.missedOrders + current.customers.size,
+        )
+        val outcome = progress.deadlineResult()
+        val summary = "stage=${progress.rules.number} run=$stageRunId gold=${progress.earnedGold} " +
+            "target=${progress.rules.targetGold} sales=${progress.sales} missed=${progress.missedOrders}"
+        Log.d(TAG, if (outcome == GamePhase.GAME_OVER) "STAGE_FAILED $summary" else "STAGE_CLEAR $summary")
+        Log.d(TAG, "STAGE_END $summary reason=deadline")
+        if (outcome == GamePhase.GAME_CLEARED) Log.d(TAG, "GAME_CLEAR $summary totalGold=${current.gold}")
+        mutableState.value = GameUiState(stage = progress, gold = current.gold, phase = outcome)
+        return true
     }
 
     private fun updateRunningState(reason: String) {
-        if (gameEnded.isCompleted) return
+        if (gameEnded.isCompleted || !mutableState.value.phase.isPlaying) return
         val shouldRun = foreground && !pausedByPlayer
         if (shouldRun == (activeSinceMs != null)) return
 
         if (shouldRun) {
-            val isResume = accumulatedPlayMs > 0L
+            val isResume = stageAnnounced
             activeSinceMs = SystemClock.elapsedRealtime()
             mutableState.value = mutableState.value.copy(phase = GamePhase.RUNNING)
+            if (!stageAnnounced) {
+                stageAnnounced = true
+                val rules = mutableState.value.stage.rules
+                Log.d(TAG, "STAGE_START stage=${rules.number} run=$stageRunId durationMs=${rules.durationMs} target=${rules.targetGold}")
+            }
             Log.d(TAG, if (isResume) "Game resumed: $reason" else "Game started: $reason")
+            startStageTimer()
             startJobs()
             resumeBrewing(reason)
         } else {
+            if (finishStageAtDeadline(playTimeMs())) return
             freezeClock()
+            if (finishStageAtDeadline(accumulatedPlayMs)) return
             refreshPatience(accumulatedPlayMs)
             pauseBrewing(reason)
-            mutableState.value = mutableState.value.copy(phase = GamePhase.PAUSED)
+            val current = mutableState.value
+            mutableState.value = current.copy(
+                phase = GamePhase.PAUSED,
+                stage = current.stage.copy(remainingMs = stageDeadlineMs - accumulatedPlayMs),
+            )
+            cancelStageTimer(reason)
             Log.d(TAG, "Game paused: $reason")
             spawnJob?.cancel(CancellationException(reason))
             patienceJob?.cancel(CancellationException(reason))
@@ -120,10 +265,10 @@ internal class GameViewModel : ViewModel() {
     @MainThread
     fun onBrewingAction(action: BrewingAction) {
         val current = mutableState.value
-        if (current.phase != GamePhase.RUNNING) return
+        if (current.phase != GamePhase.RUNNING || finishStageAtDeadline(playTimeMs())) return
         when (action) {
             is BrewingAction.Select -> {
-                mutableState.value = current.copy(selectedCauldron = action.cauldron)
+                mutableState.value = current.copy(selectedCauldron = action.cauldron, saleRejection = null)
                 Log.d(TAG, "Cauldron selected: id=${action.cauldron.number}")
             }
             is BrewingAction.Add -> current.selectedCauldron?.let { addIngredient(it, action.ingredient) }
@@ -201,6 +346,7 @@ internal class GameViewModel : ViewModel() {
 
     private fun launchBrewing(id: CauldronId, brew: CauldronContents.Brewing) {
         if (brewingJobs[id]?.isActive == true) return
+        val runId = stageRunId
         brewingJobs[id] = viewModelScope.launch {
             val label = "id=${id.number}, batch=${brew.batchId}, potion=${brew.recipe.potion}"
             Log.d(TAG, "Brewing coroutine started: $label, remainingMs=${brew.remainingMs}")
@@ -208,10 +354,12 @@ internal class GameViewModel : ViewModel() {
                 while (!gameEnded.isCompleted) {
                     ensureActive()
                     val current = mutableState.value.cauldrons[id] as? CauldronContents.Brewing
-                    if (current?.batchId != brew.batchId || mutableState.value.phase != GamePhase.RUNNING) {
+                    if (current?.batchId != brew.batchId || !isCurrentRun(runId)) {
                         return@launch
                     }
-                    val remainingMs = refreshBrewing(id, current, playTimeMs())
+                    val nowMs = playTimeMs()
+                    if (nowMs >= stageDeadlineMs) return@launch
+                    val remainingMs = refreshBrewing(id, current, nowMs)
                     if (remainingMs == 0L) return@launch
                     if (!waitUnlessEnded(minOf(remainingMs, BREWING_REFRESH_MS))) break
                 }
@@ -227,7 +375,7 @@ internal class GameViewModel : ViewModel() {
         val elapsedMs = nowMs - brew.startedAtMs
         val remainingMs = (brew.recipe.durationMs - elapsedMs).coerceAtLeast(0L)
         if (remainingMs == 0L) {
-            setCauldron(id, CauldronContents.Finished(brew.recipe.potion))
+            setCauldron(id, CauldronContents.Finished(brew.recipe.potion, brew.batchId))
             Log.d(TAG, "Brewing finished: id=${id.number}, batch=${brew.batchId}, potion=${brew.recipe.potion}, elapsedMs=$elapsedMs")
         } else if (remainingMs != brew.remainingMs) {
             setCauldron(id, brew.copy(remainingMs = remainingMs))
@@ -241,10 +389,12 @@ internal class GameViewModel : ViewModel() {
     }
 
     private fun startJobs() {
+        val runId = stageRunId
         if (spawnJob?.isActive != true) {
             spawnJob = launchLogged("Customer spawn") {
                 while (waitUnlessEnded((nextSpawnAtMs - playTimeMs()).coerceAtLeast(0L))) {
                     val now = playTimeMs()
+                    if (!isCurrentRun(runId) || now >= stageDeadlineMs) break
                     if (now < nextSpawnAtMs) continue
                     refreshPatience(now)
                     val current = mutableState.value
@@ -257,14 +407,16 @@ internal class GameViewModel : ViewModel() {
                         mutableState.value = current.copy(customers = current.customers + customer)
                         Log.d(TAG, "Customer arrived: id=${customer.id}, potion=${customer.order.potion}")
                     }
-                    nextSpawnAtMs = now + SPAWN_INTERVAL_MS
+                    nextSpawnAtMs = now + current.stage.rules.spawnIntervalMs
                 }
             }
         }
         if (patienceJob?.isActive != true) {
             patienceJob = launchLogged("Customer patience") {
                 while (waitUnlessEnded(PATIENCE_REFRESH_MS)) {
-                    refreshPatience(playTimeMs())
+                    val now = playTimeMs()
+                    if (!isCurrentRun(runId) || now >= stageDeadlineMs) break
+                    refreshPatience(now)
                 }
             }
         }
@@ -279,7 +431,7 @@ internal class GameViewModel : ViewModel() {
         Log.d(TAG, "$label coroutine started")
         try {
             block()
-            Log.d(TAG, "$label coroutine completed: game ended")
+            Log.d(TAG, "$label coroutine completed: ${if (gameEnded.isCompleted) "game ended" else "stage ended"}")
         } catch (cancelled: CancellationException) {
             Log.d(TAG, "$label coroutine cancelled: ${cancelled.message ?: "ViewModel scope closed"}")
             throw cancelled
@@ -298,7 +450,11 @@ internal class GameViewModel : ViewModel() {
                 customer.copy(remainingPatienceMs = patience)
             }
         }
-        mutableState.value = current.copy(customers = remaining)
+        val missed = current.customers.size - remaining.size
+        mutableState.value = current.copy(
+            customers = remaining,
+            stage = current.stage.copy(missedOrders = current.stage.missedOrders + missed),
+        )
     }
 
     private fun playTimeMs(): Long =

@@ -30,4 +30,18 @@
     <string name="brew_start">제조 시작</string>
     <string name="brew_cancel">제조 취소</string>
     <string name="brew_discard">폐기</string>
+    <string name="stage_time">남은 시간 %1$d초</string>
+    <string name="stage_goal">목표 %1$d / %2$dG</string>
+    <string name="stage_sales">판매 %1$d회</string>
+    <string name="stage_missed">놓친 주문 %1$d건</string>
+    <string name="stage_clear">스테이지 클리어</string>
+    <string name="stage_game_over">게임 오버</string>
+    <string name="game_clear">게임 클리어</string>
+    <string name="stage_result_gold">획득 %1$dG · 목표 %2$dG</string>
+    <string name="stage_next">다음 스테이지</string>
+    <string name="stage_restart">게임 재시작</string>
+    <string name="sale_selected">선택한 포션 · %1$s</string>
+    <string name="sale_mismatch">주문과 포션이 일치하지 않습니다</string>
+    <string name="sale_order_unavailable">이미 종료된 주문입니다</string>
+    <string name="sale_no_potion">완성된 포션을 선택하세요</string>
 </resources>

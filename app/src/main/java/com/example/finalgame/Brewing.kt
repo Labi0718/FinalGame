@@ -49,7 +49,7 @@ internal sealed interface CauldronContents {
         val remainingMs: Long = recipe.durationMs,
     ) : CauldronContents
 
-    data class Finished(val potion: PotionType) : CauldronContents
+    data class Finished(val potion: PotionType, val batchId: Long) : CauldronContents
 }
 
 internal sealed interface BrewingAction {

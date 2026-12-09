@@ -4,12 +4,15 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
@@ -56,6 +60,9 @@ internal fun GameRoute(viewModel: GameViewModel, onExit: () -> Unit) {
         state = state,
         onTogglePause = viewModel::togglePause,
         onBrewingAction = viewModel::onBrewingAction,
+        onSell = viewModel::sellPotion,
+        onNextStage = viewModel::nextStage,
+        onRestart = viewModel::restartGame,
     )
 }
 
@@ -64,6 +71,9 @@ private fun GameScreen(
     state: GameUiState,
     onTogglePause: () -> Unit,
     onBrewingAction: (BrewingAction) -> Unit,
+    onSell: (Long) -> Unit = {},
+    onNextStage: () -> Unit = {},
+    onRestart: () -> Unit = {},
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -72,6 +82,12 @@ private fun GameScreen(
             .safeDrawingPadding()
             .padding(12.dp),
     ) {
+        if (!state.phase.isPlaying) {
+            if (state.phase != GamePhase.ENDED) {
+                StageResultScreen(state, onNextStage, onRestart)
+            }
+            return@BoxWithConstraints
+        }
         val useSidePanels = maxWidth >= 580.dp
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -81,13 +97,13 @@ private fun GameScreen(
             val scroll = Modifier.weight(1f).verticalScroll(rememberScrollState())
             if (useSidePanels) {
                 Row(scroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CustomerQueue(state.customers, Modifier.weight(1f))
+                    CustomerQueue(state, onSell, Modifier.weight(1f))
                     BrewingStation(state, onBrewingAction, Modifier.weight(2f))
                     IngredientPanel(state, onBrewingAction, Modifier.weight(1f))
                 }
             } else {
                 Column(scroll, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CustomerQueue(state.customers)
+                    CustomerQueue(state, onSell)
                     BrewingStation(state, onBrewingAction)
                     IngredientPanel(state, onBrewingAction)
                 }
@@ -104,12 +120,22 @@ private fun GameHud(state: GameUiState, onTogglePause: () -> Unit) {
             color = Gold,
             style = MaterialTheme.typography.titleLarge,
         )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(R.string.workshop_stage, state.stage), color = Ink)
-            Text(stringResource(R.string.workshop_gold, state.gold), color = Gold)
+        val stage = state.stage
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val metric = Modifier.align(Alignment.CenterVertically)
+            Text(stringResource(R.string.workshop_stage, stage.rules.number), metric, color = Ink)
+            Text(
+                stringResource(R.string.stage_time, (stage.remainingMs + 999L) / 1_000L),
+                metric,
+                color = Ink,
+            )
+            Text(stringResource(R.string.workshop_gold, state.gold), metric, color = Gold)
+            Text(
+                stringResource(R.string.stage_goal, stage.earnedGold, stage.rules.targetGold),
+                metric,
+                color = Gold,
+            )
+            Text(stringResource(R.string.stage_sales, stage.sales), metric, color = Ink)
             TextButton(
                 onClick = onTogglePause,
                 enabled = state.phase != GamePhase.ENDED,
@@ -123,25 +149,60 @@ private fun GameHud(state: GameUiState, onTogglePause: () -> Unit) {
 }
 
 @Composable
-private fun CustomerQueue(customers: List<Customer>, modifier: Modifier = Modifier) {
+private fun CustomerQueue(
+    state: GameUiState,
+    onSell: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val selected = state.cauldrons[state.selectedCauldron] as? CauldronContents.Finished
     WorkshopPanel(modifier) {
         PanelTitle(stringResource(R.string.workshop_orders))
-        if (customers.isEmpty()) {
+        if (selected != null) {
+            Text(
+                stringResource(R.string.sale_selected, stringResource(selected.potion.nameRes)),
+                color = Gold,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        val feedback = when (state.saleRejection) {
+            SaleRejection.POTION_MISMATCH -> R.string.sale_mismatch
+            SaleRejection.ORDER_UNAVAILABLE -> R.string.sale_order_unavailable
+            SaleRejection.NO_FINISHED_POTION -> R.string.sale_no_potion
+            else -> null
+        }
+        if (feedback != null) {
+            Text(stringResource(feedback), color = Gold, style = MaterialTheme.typography.bodySmall)
+        }
+        if (state.customers.isEmpty()) {
             Text(stringResource(R.string.workshop_no_orders), color = MutedInk)
         }
-        for (customer in customers) {
+        for (customer in state.customers) {
             key(customer.id) {
-                CustomerOrderCard(customer)
+                CustomerOrderCard(
+                    customer = customer,
+                    canAttemptSale = selected != null && state.phase == GamePhase.RUNNING,
+                    matches = selected?.potion == customer.order.potion,
+                    onSell = { onSell(customer.id) },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun CustomerOrderCard(customer: Customer) {
+private fun CustomerOrderCard(
+    customer: Customer,
+    canAttemptSale: Boolean,
+    matches: Boolean,
+    onSell: () -> Unit,
+) {
     val secondsLeft = (customer.remainingPatienceMs + 999L) / 1_000L
+    val card = Modifier.fillMaxWidth().background(WorkshopBackground)
+    val border = if (matches) card.border(1.dp, Gold) else card
     Column(
-        modifier = Modifier.fillMaxWidth().background(WorkshopBackground).padding(8.dp),
+        modifier = border
+            .clickable(enabled = canAttemptSale, role = Role.Button, onClick = onSell)
+            .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(
@@ -151,7 +212,11 @@ private fun CustomerOrderCard(customer: Customer) {
             Text(stringResource(R.string.customer_number, customer.id), color = Ink, style = MaterialTheme.typography.labelMedium)
             Text(stringResource(R.string.customer_patience_seconds, secondsLeft), color = Gold, style = MaterialTheme.typography.labelMedium)
         }
-        Text(stringResource(customer.order.potion.nameRes), color = Ink, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            stringResource(customer.order.potion.nameRes),
+            color = if (matches) Gold else Ink,
+            style = MaterialTheme.typography.bodyMedium,
+        )
         Text(stringResource(R.string.workshop_gold, customer.order.potion.price), color = MutedInk, style = MaterialTheme.typography.labelMedium)
         LinearProgressIndicator(
             progress = { customer.remainingPatienceMs.toFloat() / CUSTOMER_PATIENCE_MS },
@@ -159,6 +224,37 @@ private fun CustomerOrderCard(customer: Customer) {
             color = Gold,
             trackColor = PanelBorder,
         )
+    }
+}
+
+@Composable
+private fun StageResultScreen(state: GameUiState, onNextStage: () -> Unit, onRestart: () -> Unit) {
+    val stage = state.stage
+    val title = when (state.phase) {
+        GamePhase.STAGE_CLEARED -> R.string.stage_clear
+        GamePhase.GAME_CLEARED -> R.string.game_clear
+        else -> R.string.stage_game_over
+    }
+    Box(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        contentAlignment = Alignment.Center,
+    ) {
+        WorkshopPanel(Modifier.widthIn(max = 420.dp)) {
+            PanelTitle(stringResource(title))
+            Text(stringResource(R.string.workshop_stage, stage.rules.number), color = Ink)
+            Text(
+                stringResource(R.string.stage_result_gold, stage.earnedGold, stage.rules.targetGold),
+                color = Gold,
+            )
+            Text(stringResource(R.string.stage_sales, stage.sales), color = Ink)
+            Text(stringResource(R.string.stage_missed, stage.missedOrders), color = MutedInk)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (state.phase == GamePhase.STAGE_CLEARED) {
+                    WorkshopButton(R.string.stage_next, true, onNextStage)
+                }
+                WorkshopButton(R.string.stage_restart, true, onRestart)
+            }
+        }
     }
 }
 

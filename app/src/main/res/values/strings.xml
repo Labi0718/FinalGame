@@ -9,4 +9,11 @@
     <string name="workshop_brewing">제조대</string>
     <string name="workshop_cauldron">솥 %1$d</string>
     <string name="workshop_idle">대기 중</string>
+    <string name="potion_healing">회복 포션</string>
+    <string name="potion_mana">마나 포션</string>
+    <string name="potion_defense">방어 포션</string>
+    <string name="customer_number">손님 %1$d</string>
+    <string name="customer_patience_seconds">%1$d초</string>
+    <string name="game_pause">일시정지</string>
+    <string name="game_resume">재개</string>
 </resources>

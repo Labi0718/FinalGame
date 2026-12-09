@@ -1,5 +1,6 @@
 package com.example.finalgame
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -15,10 +16,15 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -28,12 +34,8 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finalgame.ui.theme.FinalGameTheme
-
-internal data class GameUiState(
-    val stage: Int = 1,
-    val gold: Int = 0,
-)
 
 private val WorkshopBackground = Color(0xFF141222)
 private val PanelBackground = Color(0xFF211C33)
@@ -43,12 +45,14 @@ private val Ink = Color(0xFFF4ECFF)
 private val MutedInk = Color(0xFFC5B9D8)
 
 @Composable
-internal fun GameRoute() {
-    GameScreen(state = GameUiState())
+internal fun GameRoute(viewModel: GameViewModel, onExit: () -> Unit) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    BackHandler(onBack = onExit)
+    GameScreen(state = state, onTogglePause = viewModel::togglePause)
 }
 
 @Composable
-internal fun GameScreen(state: GameUiState) {
+private fun GameScreen(state: GameUiState, onTogglePause: () -> Unit) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -61,15 +65,15 @@ internal fun GameScreen(state: GameUiState) {
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GameHud(state)
+            GameHud(state, onTogglePause)
             if (useSidePanels) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CustomerQueue(Modifier.weight(1f))
+                    CustomerQueue(state.customers, Modifier.weight(1f))
                     BrewingStation(Modifier.weight(2f))
                     IngredientPanel(Modifier.weight(1f))
                 }
             } else {
-                CustomerQueue()
+                CustomerQueue(state.customers)
                 BrewingStation()
                 IngredientPanel()
             }
@@ -78,25 +82,68 @@ internal fun GameScreen(state: GameUiState) {
 }
 
 @Composable
-private fun GameHud(state: GameUiState) {
+private fun GameHud(state: GameUiState, onTogglePause: () -> Unit) {
     WorkshopPanel {
         Text(
             text = stringResource(R.string.app_name),
             color = Gold,
             style = MaterialTheme.typography.titleLarge,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Text(stringResource(R.string.workshop_stage, state.stage), color = Ink)
             Text(stringResource(R.string.workshop_gold, state.gold), color = Gold)
+            TextButton(
+                onClick = onTogglePause,
+                enabled = state.phase != GamePhase.ENDED,
+                colors = ButtonDefaults.textButtonColors(contentColor = Gold),
+            ) {
+                val label = if (state.phase == GamePhase.PAUSED) R.string.game_resume else R.string.game_pause
+                Text(stringResource(label))
+            }
         }
     }
 }
 
 @Composable
-private fun CustomerQueue(modifier: Modifier = Modifier) {
+private fun CustomerQueue(customers: List<Customer>, modifier: Modifier = Modifier) {
     WorkshopPanel(modifier) {
         PanelTitle(stringResource(R.string.workshop_orders))
-        Text(stringResource(R.string.workshop_no_orders), color = MutedInk)
+        if (customers.isEmpty()) {
+            Text(stringResource(R.string.workshop_no_orders), color = MutedInk)
+        }
+        for (customer in customers) {
+            key(customer.id) {
+                CustomerOrderCard(customer)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CustomerOrderCard(customer: Customer) {
+    val secondsLeft = (customer.remainingPatienceMs + 999L) / 1_000L
+    Column(
+        modifier = Modifier.fillMaxWidth().background(WorkshopBackground).padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(stringResource(R.string.customer_number, customer.id), color = Ink, style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.customer_patience_seconds, secondsLeft), color = Gold, style = MaterialTheme.typography.labelMedium)
+        }
+        Text(stringResource(customer.order.potion.nameRes), color = Ink, style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.workshop_gold, customer.order.potion.price), color = MutedInk, style = MaterialTheme.typography.labelMedium)
+        LinearProgressIndicator(
+            progress = { customer.remainingPatienceMs.toFloat() / CUSTOMER_PATIENCE_MS },
+            modifier = Modifier.fillMaxWidth(),
+            color = Gold,
+            trackColor = PanelBorder,
+        )
     }
 }
 
@@ -166,7 +213,7 @@ private fun WorkshopPanel(
 @Composable
 private fun LandscapeWorkshopPreview() {
     FinalGameTheme(darkTheme = true, dynamicColor = false) {
-        GameScreen(GameUiState())
+        GameScreen(GameUiState(), onTogglePause = {})
     }
 }
 
@@ -174,6 +221,6 @@ private fun LandscapeWorkshopPreview() {
 @Composable
 private fun NarrowWorkshopPreview() {
     FinalGameTheme(darkTheme = true, dynamicColor = false) {
-        GameScreen(GameUiState())
+        GameScreen(GameUiState(), onTogglePause = {})
     }
 }

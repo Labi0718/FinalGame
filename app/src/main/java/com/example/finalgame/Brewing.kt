@@ -13,7 +13,7 @@ internal enum class Ingredient(@get:StringRes val nameRes: Int) {
 internal enum class PotionRecipe(
     val potion: PotionType,
     val durationMs: Long,
-    private val ingredients: Set<Ingredient>,
+    val ingredients: Set<Ingredient>,
 ) {
     HEALING(PotionType.HEALING, 4_000L, setOf(Ingredient.RED_HERB, Ingredient.PURIFIED_WATER)),
     MANA(PotionType.MANA, 5_000L, setOf(Ingredient.BLUE_MUSHROOM, Ingredient.MANA_CRYSTAL)),

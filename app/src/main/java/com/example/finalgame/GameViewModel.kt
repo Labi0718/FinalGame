@@ -71,6 +71,7 @@ internal class GameViewModel : ViewModel() {
     private val gameEnded = CompletableDeferred<Unit>()
     private var foreground = false
     private var pausedByPlayer = false
+    private var guideOpen = false
     private var accumulatedPlayMs = 0L
     private var activeSinceMs: Long? = null
     private var stageRunId = 1L
@@ -85,6 +86,25 @@ internal class GameViewModel : ViewModel() {
         if (foreground == isForeground) return
         foreground = isForeground
         updateRunningState(if (isForeground) "screen active" else "screen stopped/background")
+    }
+
+    @MainThread
+    fun setGuideOpen(isOpen: Boolean) {
+        if (guideOpen == isOpen) return
+        guideOpen = isOpen
+        updateRunningState(if (isOpen) "guide opened" else "guide closed")
+    }
+
+    @MainThread
+    fun returnToTitle() {
+        if (gameEnded.isCompleted) return
+        foreground = false
+        guideOpen = false
+        if (stageAnnounced && mutableState.value.phase.isPlaying) {
+            val number = mutableState.value.stage.rules.number
+            Log.d(TAG, "STAGE_END stage=$number run=$stageRunId reason=return to title")
+        }
+        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades(), reason = "return to title")
     }
 
     @MainThread
@@ -184,9 +204,14 @@ internal class GameViewModel : ViewModel() {
         beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades())
     }
 
-    private fun beginStage(rules: StageRules, gold: Int, upgrades: WorkshopUpgrades) {
+    private fun beginStage(
+        rules: StageRules,
+        gold: Int,
+        upgrades: WorkshopUpgrades,
+        reason: String = "stage transition",
+    ) {
         freezeClock()
-        cancelStageJobs("stage transition")
+        cancelStageJobs(reason)
         stageRunId++
         stageAnnounced = false
         pausedByPlayer = false
@@ -269,7 +294,7 @@ internal class GameViewModel : ViewModel() {
 
     private fun updateRunningState(reason: String) {
         if (gameEnded.isCompleted || !mutableState.value.phase.isPlaying) return
-        val shouldRun = foreground && !pausedByPlayer
+        val shouldRun = foreground && !pausedByPlayer && !guideOpen
         if (shouldRun == (activeSinceMs != null)) return
 
         if (shouldRun) {

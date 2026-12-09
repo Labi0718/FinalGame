@@ -45,15 +45,19 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finalgame.ui.theme.FinalGameTheme
 
-private val WorkshopBackground = Color(0xFF141222)
-private val PanelBackground = Color(0xFF211C33)
-private val PanelBorder = Color(0xFF655476)
-private val Gold = Color(0xFFFFD484)
-private val Ink = Color(0xFFF4ECFF)
-private val MutedInk = Color(0xFFC5B9D8)
+internal val WorkshopBackground = Color(0xFF141222)
+internal val PanelBackground = Color(0xFF211C33)
+internal val PanelBorder = Color(0xFF655476)
+internal val Gold = Color(0xFFFFD484)
+internal val Ink = Color(0xFFF4ECFF)
+internal val MutedInk = Color(0xFFC5B9D8)
 
 @Composable
-internal fun GameRoute(viewModel: GameViewModel, onExit: () -> Unit) {
+internal fun GameRoute(
+    viewModel: GameViewModel,
+    onExit: () -> Unit,
+    onOpenGuide: (GuidePage) -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     BackHandler(onBack = onExit)
     GameScreen(
@@ -64,6 +68,7 @@ internal fun GameRoute(viewModel: GameViewModel, onExit: () -> Unit) {
         onNextStage = viewModel::nextStage,
         onRestart = viewModel::restartGame,
         onBuyUpgrade = viewModel::buyUpgrade,
+        onOpenGuide = onOpenGuide,
     )
 }
 
@@ -76,6 +81,7 @@ private fun GameScreen(
     onNextStage: () -> Unit = {},
     onRestart: () -> Unit = {},
     onBuyUpgrade: (UpgradeType, Int) -> Unit = { _, _ -> },
+    onOpenGuide: (GuidePage) -> Unit = {},
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -97,7 +103,7 @@ private fun GameScreen(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GameHud(state, onTogglePause)
+            GameHud(state, onTogglePause, onOpenGuide)
             val scroll = Modifier.weight(1f).verticalScroll(rememberScrollState())
             if (useSidePanels) {
                 Row(scroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -117,7 +123,11 @@ private fun GameScreen(
 }
 
 @Composable
-private fun GameHud(state: GameUiState, onTogglePause: () -> Unit) {
+private fun GameHud(
+    state: GameUiState,
+    onTogglePause: () -> Unit,
+    onOpenGuide: (GuidePage) -> Unit,
+) {
     WorkshopPanel {
         Text(
             text = stringResource(R.string.app_name),
@@ -148,6 +158,8 @@ private fun GameHud(state: GameUiState, onTogglePause: () -> Unit) {
                 val label = if (state.phase == GamePhase.PAUSED) R.string.game_resume else R.string.game_pause
                 Text(stringResource(label))
             }
+            WorkshopButton(R.string.guide_how_to_play, true, { onOpenGuide(GuidePage.HOW_TO_PLAY) })
+            WorkshopButton(R.string.guide_recipes, true, { onOpenGuide(GuidePage.RECIPES) })
         }
     }
 }
@@ -458,7 +470,7 @@ private fun FinishedPotion(finished: CauldronContents.Finished, upgrades: Worksh
 }
 
 @Composable
-private fun CauldronIcon() {
+internal fun CauldronIcon() {
     Canvas(Modifier.size(48.dp)) {
         val pixel = size.width / 12
         drawRect(PanelBorder, Offset(pixel, 3 * pixel), Size(10 * pixel, 2 * pixel))
@@ -549,7 +561,7 @@ private fun ingredientIconColor(ingredient: Ingredient): Color = when (ingredien
 }
 
 @Composable
-private fun WorkshopButton(
+internal fun WorkshopButton(
     label: Int,
     enabled: Boolean,
     onClick: () -> Unit,
@@ -572,7 +584,7 @@ private fun PanelTitle(title: String) {
 }
 
 @Composable
-private fun WorkshopPanel(
+internal fun WorkshopPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {

@@ -29,7 +29,8 @@ internal data class Customer(
     val id: Long,
     val order: Order,
     val arrivalTimeMs: Long,
-    val remainingPatienceMs: Long = CUSTOMER_PATIENCE_MS,
+    val patienceLimitMs: Long = CUSTOMER_PATIENCE_MS,
+    val remainingPatienceMs: Long = patienceLimitMs,
 )
 
 internal enum class GamePhase {
@@ -45,6 +46,8 @@ internal data class GameUiState(
     val phase: GamePhase = GamePhase.PAUSED,
     val selectedCauldron: CauldronId? = null,
     val saleRejection: SaleRejection? = null,
+    val workshopUpgrades: WorkshopUpgrades = WorkshopUpgrades(),
+    val activeUpgrades: WorkshopUpgrades = workshopUpgrades,
     val cauldrons: Map<CauldronId, CauldronContents> = CauldronId.entries.associateWith { CauldronContents.Idle },
 )
 
@@ -64,6 +67,7 @@ internal class GameViewModel : ViewModel() {
     private var patienceJob: Job? = null
     private var stageTimerJob: Job? = null
     private val brewingJobs = mutableMapOf<CauldronId, Job>()
+    private val qualityJobs = mutableMapOf<CauldronId, Job>()
     private val gameEnded = CompletableDeferred<Unit>()
     private var foreground = false
     private var pausedByPlayer = false
@@ -97,6 +101,7 @@ internal class GameViewModel : ViewModel() {
         val remainingMs = (stageDeadlineMs - playTimeMs()).coerceAtLeast(0L)
         freezeClock()
         cancelStageTimer("game exit")
+        cancelAllQualityJobs("game exit")
         if (stageAnnounced && current.phase.isPlaying) {
             Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game exit remainingMs=$remainingMs")
         }
@@ -112,16 +117,21 @@ internal class GameViewModel : ViewModel() {
     fun sellPotion(customerId: Long) {
         val nowMs = playTimeMs()
         finishStageAtDeadline(nowMs)
-        if (mutableState.value.phase == GamePhase.RUNNING) refreshPatience(nowMs)
+        if (mutableState.value.phase == GamePhase.RUNNING) {
+            refreshPatience(nowMs)
+            val selected = mutableState.value.selectedCauldron
+            if (selected != null) refreshQuality(selected, nowMs)
+        }
         val current = mutableState.value
         val stageNumber = current.stage.rules.number
         when (val result = current.sell(customerId)) {
             is SaleResult.Sold -> {
                 mutableState.value = result.state
+                cancelQualityJob(result.cauldron, "potion sold")
                 Log.d(
                     TAG,
                     "POTION_SOLD stage=$stageNumber orderId=$customerId cauldron=${result.cauldron.number} " +
-                        "batchId=${result.batchId} goldDelta=${result.gold} totalGold=${result.state.gold} " +
+                        "batchId=${result.batchId} quality=${result.quality} goldDelta=${result.gold} totalGold=${result.state.gold} " +
                         "stageGold=${result.state.stage.earnedGold} remainingMs=${stageDeadlineMs - nowMs}",
                 )
             }
@@ -136,11 +146,30 @@ internal class GameViewModel : ViewModel() {
     }
 
     @MainThread
+    fun buyUpgrade(type: UpgradeType, shownLevel: Int) {
+        val current = mutableState.value
+        when (val purchase = current.purchaseUpgrade(type, shownLevel)) {
+            is UpgradePurchase.Bought -> {
+                mutableState.value = purchase.state
+                Log.d(
+                    TAG,
+                    "UPGRADE_PURCHASED stage=${current.stage.rules.number} type=$type level=${purchase.level} " +
+                        "goldDelta=-${purchase.cost} totalGold=${purchase.state.gold}",
+                )
+            }
+            is UpgradePurchase.Rejected -> Log.d(
+                TAG,
+                "UPGRADE_REJECTED stage=${current.stage.rules.number} type=$type reason=${purchase.reason}",
+            )
+        }
+    }
+
+    @MainThread
     fun nextStage() {
         val current = mutableState.value
         if (current.phase != GamePhase.STAGE_CLEARED) return
         val rules = StageRules.all[current.stage.rules.number]
-        beginStage(rules, current.gold)
+        beginStage(rules, current.gold, current.workshopUpgrades)
     }
 
     @MainThread
@@ -151,10 +180,11 @@ internal class GameViewModel : ViewModel() {
         if (stageAnnounced && current.phase.isPlaying) {
             Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game restart")
         }
-        beginStage(StageRules.all.first(), gold = 0)
+        Log.d(TAG, "UPGRADE_RESET stage=${current.stage.rules.number} run=$stageRunId")
+        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades())
     }
 
-    private fun beginStage(rules: StageRules, gold: Int) {
+    private fun beginStage(rules: StageRules, gold: Int, upgrades: WorkshopUpgrades) {
         freezeClock()
         cancelStageJobs("stage transition")
         stageRunId++
@@ -162,7 +192,11 @@ internal class GameViewModel : ViewModel() {
         pausedByPlayer = false
         stageDeadlineMs = accumulatedPlayMs + rules.durationMs
         nextSpawnAtMs = accumulatedPlayMs + StageRules.FIRST_CUSTOMER_DELAY_MS
-        mutableState.value = GameUiState(stage = StageProgress(rules), gold = gold)
+        mutableState.value = GameUiState(stage = StageProgress(rules), gold = gold, workshopUpgrades = upgrades)
+        for (type in UpgradeType.entries) {
+            val level = upgrades.level(type)
+            if (level > 0) Log.d(TAG, "UPGRADE_APPLIED stage=${rules.number} type=$type level=$level")
+        }
         updateRunningState("new stage")
     }
 
@@ -202,6 +236,7 @@ internal class GameViewModel : ViewModel() {
         patienceJob?.cancel(CancellationException(reason))
         brewingJobs.values.forEach { it.cancel(CancellationException(reason)) }
         brewingJobs.clear()
+        cancelAllQualityJobs(reason)
     }
 
     private fun isCurrentRun(runId: Long): Boolean =
@@ -222,7 +257,13 @@ internal class GameViewModel : ViewModel() {
         Log.d(TAG, if (outcome == GamePhase.GAME_OVER) "STAGE_FAILED $summary" else "STAGE_CLEAR $summary")
         Log.d(TAG, "STAGE_END $summary reason=deadline")
         if (outcome == GamePhase.GAME_CLEARED) Log.d(TAG, "GAME_CLEAR $summary totalGold=${current.gold}")
-        mutableState.value = GameUiState(stage = progress, gold = current.gold, phase = outcome)
+        mutableState.value = GameUiState(
+            stage = progress,
+            gold = current.gold,
+            phase = outcome,
+            workshopUpgrades = current.workshopUpgrades,
+            activeUpgrades = current.activeUpgrades,
+        )
         return true
     }
 
@@ -244,12 +285,15 @@ internal class GameViewModel : ViewModel() {
             startStageTimer()
             startJobs()
             resumeBrewing(reason)
+            resumeQuality()
         } else {
             if (finishStageAtDeadline(playTimeMs())) return
             freezeClock()
             if (finishStageAtDeadline(accumulatedPlayMs)) return
             refreshPatience(accumulatedPlayMs)
             pauseBrewing(reason)
+            for (id in CauldronId.entries) refreshQuality(id, accumulatedPlayMs)
+            cancelAllQualityJobs(reason)
             val current = mutableState.value
             mutableState.value = current.copy(
                 phase = GamePhase.PAUSED,
@@ -283,8 +327,10 @@ internal class GameViewModel : ViewModel() {
                     brewingJobs[action.cauldron]?.cancel(CancellationException("player request"))
                 }
             }
-            is BrewingAction.Discard -> clearCauldron(action.cauldron, "potion discarded") {
-                it is CauldronContents.Finished
+            is BrewingAction.Discard -> {
+                if (clearCauldron(action.cauldron, "potion discarded") { it is CauldronContents.Finished }) {
+                    cancelQualityJob(action.cauldron, "potion discarded")
+                }
             }
         }
     }
@@ -320,7 +366,8 @@ internal class GameViewModel : ViewModel() {
         if (brewingJobs[id]?.isActive == true) return
         val preparation = mutableState.value.cauldrons[id] as? CauldronContents.Preparing ?: return
         val recipe = preparation.recipe ?: return
-        val brew = CauldronContents.Brewing(nextBatchId++, preparation, recipe, playTimeMs())
+        val durationMs = mutableState.value.activeUpgrades.brewingDurationMs(recipe.durationMs)
+        val brew = CauldronContents.Brewing(nextBatchId++, preparation, recipe, playTimeMs(), durationMs)
         setCauldron(id, brew)
         launchBrewing(id, brew)
     }
@@ -373,14 +420,87 @@ internal class GameViewModel : ViewModel() {
 
     private fun refreshBrewing(id: CauldronId, brew: CauldronContents.Brewing, nowMs: Long): Long {
         val elapsedMs = nowMs - brew.startedAtMs
-        val remainingMs = (brew.recipe.durationMs - elapsedMs).coerceAtLeast(0L)
+        val remainingMs = (brew.durationMs - elapsedMs).coerceAtLeast(0L)
         if (remainingMs == 0L) {
-            setCauldron(id, CauldronContents.Finished(brew.recipe.potion, brew.batchId))
+            val finished = CauldronContents.Finished(
+                potion = brew.recipe.potion,
+                batchId = brew.batchId,
+                freshness = PotionFreshness(nowMs, mutableState.value.activeUpgrades.qualityHoldMs()),
+            )
+            setCauldron(id, finished)
             Log.d(TAG, "Brewing finished: id=${id.number}, batch=${brew.batchId}, potion=${brew.recipe.potion}, elapsedMs=$elapsedMs")
+            if (activeSinceMs != null) startQualityJob(id, finished)
         } else if (remainingMs != brew.remainingMs) {
             setCauldron(id, brew.copy(remainingMs = remainingMs))
         }
         return remainingMs
+    }
+
+    private fun resumeQuality() {
+        for ((id, contents) in mutableState.value.cauldrons) {
+            if (contents is CauldronContents.Finished) startQualityJob(id, contents)
+        }
+    }
+
+    private fun startQualityJob(id: CauldronId, finished: CauldronContents.Finished) {
+        if (qualityJobs[id]?.isActive == true || finished.quality == PotionFreshness.MIN_QUALITY) return
+        val runId = stageRunId
+        qualityJobs[id] = viewModelScope.launch {
+            val label = "id=${id.number} batch=${finished.batchId} run=$runId"
+            val nowMs = playTimeMs()
+            val nextInMs = finished.freshness.nextDecreaseAt(nowMs)?.minus(nowMs)
+            Log.d(TAG, "QUALITY_JOB_START $label quality=${finished.quality} holdMs=${finished.freshness.holdMs} nextInMs=$nextInMs")
+            var endReason = "stage ended"
+            try {
+                while (isCurrentRun(runId)) {
+                    ensureActive()
+                    val current = mutableState.value.cauldrons[id] as? CauldronContents.Finished
+                    if (current?.batchId != finished.batchId) {
+                        endReason = "batch replaced"
+                        break
+                    }
+                    val now = playTimeMs()
+                    if (now >= stageDeadlineMs) break
+                    refreshQuality(id, now)
+                    val next = current.freshness.nextDecreaseAt(now)
+                    if (next == null) {
+                        endReason = "minimum quality"
+                        break
+                    }
+                    if (!waitUnlessEnded(next - now)) {
+                        endReason = "game ended"
+                        break
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                endReason = cancelled.message ?: "ViewModel scope closed"
+                Log.d(TAG, "QUALITY_JOB_CANCEL $label reason=$endReason")
+                throw cancelled
+            } finally {
+                Log.d(TAG, "QUALITY_JOB_END $label reason=$endReason")
+            }
+        }
+    }
+
+    private fun refreshQuality(id: CauldronId, nowMs: Long) {
+        val finished = mutableState.value.cauldrons[id] as? CauldronContents.Finished ?: return
+        val quality = finished.freshness.qualityAt(nowMs)
+        if (quality == finished.quality) return
+        setCauldron(id, finished.copy(quality = quality))
+        val price = mutableState.value.activeUpgrades.salePrice(finished.potion.price, quality)
+        Log.d(
+            TAG,
+            "QUALITY_DECREASE id=${id.number} batch=${finished.batchId} quality=${finished.quality}->$quality " +
+                "ageMs=${nowMs - finished.freshness.finishedAtMs} salePrice=$price",
+        )
+    }
+
+    private fun cancelQualityJob(id: CauldronId, reason: String) {
+        qualityJobs.remove(id)?.cancel(CancellationException(reason))
+    }
+
+    private fun cancelAllQualityJobs(reason: String) {
+        for (id in CauldronId.entries) cancelQualityJob(id, reason)
     }
 
     private fun setCauldron(id: CauldronId, contents: CauldronContents) {
@@ -403,6 +523,7 @@ internal class GameViewModel : ViewModel() {
                             id = nextCustomerId++,
                             order = Order(PotionType.entries.random()),
                             arrivalTimeMs = now,
+                            patienceLimitMs = current.activeUpgrades.customerPatienceMs(),
                         )
                         mutableState.value = current.copy(customers = current.customers + customer)
                         Log.d(TAG, "Customer arrived: id=${customer.id}, potion=${customer.order.potion}")
@@ -442,7 +563,7 @@ internal class GameViewModel : ViewModel() {
         val current = mutableState.value
         if (current.customers.isEmpty()) return
         val remaining = current.customers.mapNotNull { customer ->
-            val patience = CUSTOMER_PATIENCE_MS - (now - customer.arrivalTimeMs)
+            val patience = customer.patienceLimitMs - (now - customer.arrivalTimeMs)
             if (patience <= 0L) {
                 Log.d(TAG, "Customer patience expired, customer left: id=${customer.id}")
                 null

@@ -46,10 +46,16 @@ internal sealed interface CauldronContents {
         val preparation: Preparing,
         val recipe: PotionRecipe,
         val startedAtMs: Long,
-        val remainingMs: Long = recipe.durationMs,
+        val durationMs: Long = recipe.durationMs,
+        val remainingMs: Long = durationMs,
     ) : CauldronContents
 
-    data class Finished(val potion: PotionType, val batchId: Long) : CauldronContents
+    data class Finished(
+        val potion: PotionType,
+        val batchId: Long,
+        val freshness: PotionFreshness = PotionFreshness(finishedAtMs = 0L),
+        val quality: Int = PotionFreshness.FULL_QUALITY,
+    ) : CauldronContents
 }
 
 internal sealed interface BrewingAction {

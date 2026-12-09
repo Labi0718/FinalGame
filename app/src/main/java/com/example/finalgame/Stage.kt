@@ -44,6 +44,7 @@ internal sealed interface SaleResult {
         val cauldron: CauldronId,
         val batchId: Long,
         val gold: Int,
+        val quality: Int,
     ) : SaleResult
 }
 
@@ -60,7 +61,7 @@ internal fun GameUiState.sell(customerId: Long): SaleResult {
     if (finished.potion != customer.order.potion) {
         return SaleResult.Rejected(SaleRejection.POTION_MISMATCH)
     }
-    val reward = customer.order.potion.price
+    val reward = activeUpgrades.salePrice(customer.order.potion.price, finished.quality)
     return SaleResult.Sold(
         state = copy(
             customers = customers.filterNot { it.id == customerId },
@@ -72,5 +73,6 @@ internal fun GameUiState.sell(customerId: Long): SaleResult {
         cauldron = id,
         batchId = finished.batchId,
         gold = reward,
+        quality = finished.quality,
     )
 }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="menu_guide_ingredients">재료 선택</string>
+    <string name="menu_guide_ingredients_body">제조 솥을 선택한 뒤 선반의 재료를 두 가지 고르세요. 제작 레시피 책에서 조합을 확인할 수 있습니다.</string>
+    <string name="menu_guide_quality">품질과 인내심</string>
+    <string name="menu_guide_quality_body">완성 포션의 품질은 시간이 지나면 내려가기 시작하고, 품질에 따라 판매가가 달라집니다. 인내심 게이지를 전부 소진한 손님은 떠납니다.</string>
+    <string name="menu_guide_upgrades">업그레이드</string>
+    <string name="menu_guide_upgrades_body">스테이지를 클리어하면 공방을 강화할 수 있습니다. 구매한 효과는 다음 스테이지부터 적용됩니다.</string>
+    <string name="menu_recipe_description">제작 레시피. 회복 포션은 붉은 약초와 정제수, 기본 4초에 30골드. 마나 포션은 푸른 버섯과 마력 결정, 기본 5초에 40골드. 방어 포션은 철광석과 정제수, 기본 6초에 50골드.</string>
+</resources>

@@ -73,3 +73,17 @@
 - 최초 에뮬레이터에서는 Android의 전체 화면 사용법 안내가 테스트 입력을 가로챘습니다. 안내를 한 번 닫은 뒤 재검증했습니다. 초기 설정 화면의 세로 배열에서 효과음 슬라이더가 하단에 잘려 두 채널을 가로로 나란히 배열했습니다.
 - 디버그 빌드 성공, JVM 16개 및 API 37 연결 테스트 8개 통과. 최종 실행에서 게임 방법 열기·닫기, 배경음악 38%·효과음 63% 및 두 스위치 끄기 재실행 후 복원, 스테이지 진입과 타이틀 복귀, 종료 취소 및 확정을 확인했습니다. 타이틀 및 스테이지 준비 화면의 게임 타이머 및 등장 코루틴 시작 로그가 없음을 확인했습니다.
 - 오디오 소스가 없어 저장만 구현했습니다. 실물 기기와 오디오 재생은 확인하지 않았습니다. 증빙은 `.gradle/CustomTitle-Verified-Final.png`, `.gradle/CustomTitle-Verified-Settings-Relaunch.png`, `.gradle/CustomTitle-16x9.png`, `.gradle/CustomTitle-Pressed.png`, `.gradle/CustomTitle-Released.png`, `.gradle/CustomTitle-Verified-AlchemistGame.log`입니다.
+
+
+## 공통 판타지 메뉴와 완성형 도감
+
+- 신규 PNG 11종을 원본 그대로 적용했습니다. 프레임 96×64, 일반·강조·경고 버튼 각 56×20, 닫기 16×16, 슬라이더 프레임 100×12·채움 88×4·손잡이 8×12, ON/OFF 각 28×14, 펼친 도감 1671×941입니다. 도감과 채움 바는 불투명 RGB이며 나머지는 바깥쪽에 투명 또는 반투명 영역이 있는 RGBA입니다.
+- 공통 패널에서 모서리와 상단 중앙의 초승달을 고정하고 사이 영역을 확장합니다. 버튼은 양쪽 끝을 고정하고 가로 가운데를 확장합니다. 이미지 샘플링은 FilterQuality.None이고 모든 제목·메뉴 라벨은 Compose 텍스트로 표시합니다.
+- 도감의 회복 포션(붉은 약초+정제수, 4초, 30G), 마나 포션(푸른 버섯+마력 결정, 5초, 40G), 방어 포션(철광석+정제수, 6초, 50G)이 PotionRecipe 및 PotionType 기본값과 일치합니다. 업그레이드는 실제 제조 및 판매에 반영됩니다.
+- 첫 게임 오버 화면에서 프레임 자체가 스크롤되어 아래 테두리가 잘렸습니다. 결과 통계를 가로 화면에서 두 열로 정리하고 프레임 내부만 스크롤하도록 수정했습니다.
+- 디버그 빌드 성공. 단위 테스트 16개, API 37 연결 테스트 8개 통과. 에뮬레이터에서 설정 변경 및 재실행 시 배경음악 41%·효과음 67%·두 토글 꺼짐 유지, 게임 방법, 종료·재시작·타이틀 복귀 확인창, 스테이지 시작, 도감, 일시정지와 재개, 시간 만료 게임 오버를 확인했습니다. 도감 열기 및 닫기, 일시정지 및 계속하기는 기존 타이머 취소·재개 로그로 확인했습니다.
+- 실행 자료는 `.gradle/FantasyMenu-{Settings,Guide,Quit,Stage,Recipe,Pause,Restart,Return,GameOver}.png`와 `.gradle/FantasyMenu-AlchemistGame.log`에 보관합니다.
+
+- 최종 빌드에서 스테이지 1~5를 실제 플레이로 클리어했습니다. 스테이지별 획득 골드는 150/220/310/360/470G이고, 스테이지 3 상점에서 제조 솥 강화 레벨 1을 100G에 구매했습니다. 최종 결과 화면의 판매 39회와 전체 획득 1510G를 확인했습니다.
+- 클리어 화면에서 재시작 및 확인, 도감·설정의 닫기 버튼, 타이틀 복귀 및 확인을 눌러 검증했습니다. 별도 0골드 플레이로 게임 오버를 재현해 수정한 프레임 아래 테두리가 보이는 것을 확인했습니다.
+- 최종 화면은 `.gradle/FantasyMenu-UpgradeShop.png`, `.gradle/FantasyMenu-GameClear.png`, `.gradle/FantasyMenu-GameOver-Final.png`이며 원본 로그는 `.gradle/FantasyMenu-Campaign-Retest-AlchemistGame.log`, `.gradle/FantasyMenu-FinalFlow-AlchemistGame.log`입니다. 실물 기기 및 확대 글꼴 조합은 별도로 확인하지 않았습니다.

@@ -1,7 +1,14 @@
 package com.example.finalgame
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +16,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,10 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -121,7 +123,7 @@ private fun GameScreen(
             .fillMaxSize()
             .background(WorkshopBackground)
             .safeDrawingPadding()
-            .then(if (!state.phase.isPlaying || recipesExpanded) Modifier.padding(12.dp) else Modifier),
+            .then(if (!state.phase.isPlaying) Modifier.padding(12.dp) else Modifier),
     ) {
         if (!state.phase.isPlaying) {
             when (state.phase) {
@@ -133,10 +135,7 @@ private fun GameScreen(
             return@BoxWithConstraints
         }
         if (recipesExpanded) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                WorkshopButton(R.string.guide_recipe_collapse, true, onToggleRecipes)
-                RecipeBook()
-            }
+            RecipeBook(onClose = onToggleRecipes)
         } else {
             ApprovedWorkshop(state, onTogglePause, onBrewingAction, onSell, onToggleRecipes)
         }
@@ -230,16 +229,39 @@ internal fun WorkshopButton(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    contentColor: Color = Gold,
+    style: MenuButtonStyle = when (label) {
+        R.string.pause_continue, R.string.stage_begin, R.string.stage_next, R.string.upgrade_buy, R.string.upgrade_max ->
+            MenuButtonStyle.PRIMARY
+        R.string.stage_restart, R.string.title_exit_confirm -> MenuButtonStyle.DANGER
+        else -> MenuButtonStyle.NORMAL
+    },
 ) {
-    TextButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 4.dp),
-        colors = ButtonDefaults.textButtonColors(contentColor = contentColor),
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    Box(
+        modifier.defaultMinSize(minWidth = 86.dp, minHeight = 48.dp)
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+        propagateMinConstraints = true,
     ) {
-        Text(stringResource(label), style = MaterialTheme.typography.labelMedium)
+        Box(
+            Modifier.padding(vertical = 5.dp).graphicsLayer {
+                alpha = if (enabled) 1f else 0.46f
+                scaleX = if (pressed) 0.96f else 1f
+                scaleY = scaleX
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            MenuButtonArt(style, Modifier.matchParentSize())
+            Text(
+                stringResource(label),
+                Modifier.defaultMinSize(minWidth = 86.dp, minHeight = 32.dp)
+                    .padding(horizontal = 15.dp, vertical = 8.dp),
+                color = if (style == MenuButtonStyle.PRIMARY) Color(0xFF2D1725) else Ink,
+                style = MaterialTheme.typography.labelMedium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -253,15 +275,11 @@ internal fun WorkshopPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RectangleShape,
-        color = PanelBackground,
-        border = BorderStroke(1.dp, PanelBorder),
-    ) {
+    Box(modifier.fillMaxWidth()) {
+        MenuFrame(Modifier.matchParentSize())
         Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 26.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             content = content,
         )
     }

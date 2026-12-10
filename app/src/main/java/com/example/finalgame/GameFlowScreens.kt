@@ -2,6 +2,8 @@ package com.example.finalgame
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 
 internal enum class RunAction { RESTART, TITLE }
 
@@ -60,8 +61,8 @@ internal fun PauseMenu(
     onRestart: () -> Unit,
     onTitle: () -> Unit,
 ) {
-    Dialog(onDismissRequest = onContinue) {
-        WorkshopPanel(Modifier.verticalScroll(rememberScrollState())) {
+    MenuDialog(onContinue, Modifier.widthIn(max = 330.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState())) {
             FlowTitle(stringResource(R.string.pause_title))
             WorkshopButton(R.string.pause_continue, true, onContinue, Modifier.fillMaxWidth())
             WorkshopButton(R.string.guide_recipes, true, onRecipes, Modifier.fillMaxWidth())
@@ -76,13 +77,13 @@ internal fun PauseMenu(
 internal fun ConfirmRunAction(action: RunAction, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     val title = if (action == RunAction.RESTART) R.string.confirm_restart_title else R.string.confirm_return_title
     val confirm = if (action == RunAction.RESTART) R.string.stage_restart else R.string.return_title
-    Dialog(onDismissRequest = onDismiss) {
-        WorkshopPanel(Modifier.verticalScroll(rememberScrollState())) {
+    MenuDialog(onDismiss) {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             FlowTitle(stringResource(title))
             Text(stringResource(R.string.confirm_progress_loss), color = Ink)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 WorkshopButton(R.string.confirm_cancel, true, onDismiss)
-                WorkshopButton(confirm, true, onConfirm)
+                WorkshopButton(confirm, true, onConfirm, style = MenuButtonStyle.DANGER)
             }
         }
     }
@@ -95,14 +96,27 @@ internal fun FinalResultScreen(state: GameUiState, onRestart: () -> Unit, onTitl
     val title = if (state.phase == GamePhase.GAME_CLEARED) R.string.game_clear else R.string.stage_game_over
     FlowPanel {
         FlowTitle(stringResource(title))
-        Text(stringResource(R.string.result_final_stage, state.stage.rules.number), color = Ink)
-        Text(stringResource(R.string.result_earned_gold, statistics.earnedGold), color = Gold)
-        Text(stringResource(R.string.result_wallet, state.gold), color = Gold)
-        Text(stringResource(R.string.stage_sales, statistics.sales), color = Ink)
-        Text(stringResource(R.string.stage_missed, statistics.missedOrders), color = Ink)
-        Text(stringResource(R.string.result_success_rate, statistics.successRate), color = Ink)
-        Text(stringResource(R.string.result_quality, statistics.averageQuality), color = Ink)
-        Text(stringResource(R.string.result_time, seconds / 60, seconds % 60), color = MutedInk)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val columns = if (maxWidth >= 380.dp) 2 else 1
+            FlowRow(
+                maxItemsInEachRow = columns,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.result_final_stage, state.stage.rules.number), color = Ink)
+                    Text(stringResource(R.string.result_earned_gold, statistics.earnedGold), color = Gold)
+                    Text(stringResource(R.string.result_wallet, state.gold), color = Gold)
+                    Text(stringResource(R.string.stage_sales, statistics.sales), color = Ink)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.stage_missed, statistics.missedOrders), color = Ink)
+                    Text(stringResource(R.string.result_success_rate, statistics.successRate), color = Ink)
+                    Text(stringResource(R.string.result_quality, statistics.averageQuality), color = Ink)
+                    Text(stringResource(R.string.result_time, seconds / 60, seconds % 60), color = MutedInk)
+                }
+            }
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WorkshopButton(R.string.stage_restart, true, onRestart)
             WorkshopButton(R.string.return_title, true, onTitle)
@@ -113,10 +127,13 @@ internal fun FinalResultScreen(state: GameUiState, onRestart: () -> Unit, onTitl
 @Composable
 private fun FlowPanel(content: @Composable ColumnScope.() -> Unit) {
     Box(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        WorkshopPanel(Modifier.widthIn(max = 540.dp), content)
+        WorkshopPanel(Modifier.widthIn(max = 540.dp)) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp), content = content)
+        }
     }
 }
 

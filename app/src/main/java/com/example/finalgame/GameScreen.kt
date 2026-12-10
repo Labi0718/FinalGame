@@ -1,6 +1,11 @@
 package com.example.finalgame
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,7 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -140,148 +144,148 @@ private fun GameScreen(
             }
             return@BoxWithConstraints
         }
-        val useSidePanels = maxWidth >= 580.dp
-        val showTitle = useSidePanels && maxHeight >= 340.dp
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            GameHud(state, onTogglePause, onOpenGuide, recipesExpanded, onToggleRecipes, showTitle)
-            val scroll = rememberScrollState()
-            LaunchedEffect(recipesExpanded) {
-                if (recipesExpanded) scroll.scrollTo(0)
+        if (recipesExpanded) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                WorkshopButton(R.string.guide_recipe_collapse, true, onToggleRecipes)
+                RecipeBook()
             }
-            Column(
-                Modifier.weight(1f).verticalScroll(scroll),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                if (recipesExpanded) {
-                    WorkshopPanel { RecipeBook() }
-                }
-                if (useSidePanels) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CustomerQueue(state, onSell, Modifier.weight(1f))
-                        BrewingStation(state, onBrewingAction, Modifier.weight(2f))
-                        IngredientPanel(state, onBrewingAction, Modifier.weight(1f))
-                    }
-                } else {
-                    CustomerQueue(state, onSell)
-                    BrewingStation(state, onBrewingAction)
-                    IngredientPanel(state, onBrewingAction)
-                }
-            }
+        } else {
+            CounterRoom(state, onTogglePause, onBrewingAction, onSell, onOpenGuide, onToggleRecipes)
         }
     }
 }
 
 @Composable
-private fun GameHud(
+private fun CounterRoom(
     state: GameUiState,
-    onTogglePause: () -> Unit,
-    onOpenGuide: () -> Unit,
-    recipesExpanded: Boolean,
-    onToggleRecipes: () -> Unit,
-    showTitle: Boolean,
-) {
-    WorkshopPanel {
-        if (showTitle) {
-            Text(
-                text = stringResource(R.string.app_name),
-                color = Gold,
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
-        val stage = state.stage
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            val metric = Modifier.align(Alignment.CenterVertically)
-            Text(stringResource(R.string.workshop_stage, stage.rules.number), metric, color = Ink)
-            Text(
-                stringResource(R.string.stage_time, (stage.remainingMs + 999L) / 1_000L),
-                metric,
-                color = Ink,
-            )
-            Text(stringResource(R.string.workshop_gold, state.gold), metric, color = Gold)
-            Text(
-                stringResource(R.string.stage_goal, stage.earnedGold, stage.rules.targetGold),
-                metric,
-                color = Gold,
-            )
-            Text(stringResource(R.string.stage_sales, stage.sales), metric, color = Ink)
-            TextButton(
-                onClick = onTogglePause,
-                enabled = !recipesExpanded,
-                colors = ButtonDefaults.textButtonColors(contentColor = Gold),
-            ) {
-                Text(stringResource(R.string.game_pause))
-            }
-            WorkshopButton(R.string.guide_how_to_play, !recipesExpanded, onOpenGuide)
-            val recipeLabel = if (recipesExpanded) R.string.guide_recipe_collapse else R.string.guide_recipes
-            WorkshopButton(recipeLabel, true, onToggleRecipes)
-            state.saleNotice?.let {
-                Text(stringResource(R.string.sale_gain, it.gold), metric, color = Gold, style = MaterialTheme.typography.titleSmall)
-            }
-        }
-    }
-}
-
-@Composable
-private fun CustomerQueue(
-    state: GameUiState,
+    onPause: () -> Unit,
+    onAction: (BrewingAction) -> Unit,
     onSell: (Long) -> Unit,
-    modifier: Modifier = Modifier,
+    onGuide: () -> Unit,
+    onBook: () -> Unit,
 ) {
-    val selected = state.cauldrons[state.selectedCauldron] as? CauldronContents.Finished
-    WorkshopPanel(modifier) {
-        PanelTitle(stringResource(R.string.workshop_orders))
-        if (selected != null) {
-            Text(
-                stringResource(R.string.sale_selected, stringResource(selected.potion.nameRes)),
-                color = Gold,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-        val feedback = when (state.saleRejection) {
-            SaleRejection.POTION_MISMATCH -> R.string.sale_mismatch
-            SaleRejection.ORDER_UNAVAILABLE -> R.string.sale_order_unavailable
-            SaleRejection.NO_FINISHED_POTION -> R.string.sale_no_potion
-            else -> null
-        }
-        if (feedback != null) {
-            Text(stringResource(feedback), color = Warning, style = MaterialTheme.typography.bodySmall)
-        }
-        if (state.customers.isEmpty()) {
-            Text(stringResource(R.string.workshop_no_orders), color = MutedInk)
-        }
-        for (customer in state.customers) {
-            key(customer.id) {
-                CustomerOrderCard(
-                    customer = customer,
-                    canAttemptSale = selected != null && state.phase == GamePhase.RUNNING,
-                    matchingPrice = selected?.takeIf { it.potion == customer.order.potion }?.let {
-                        state.activeUpgrades.salePrice(it.potion.price, it.quality)
-                    },
-                    onSell = { onSell(customer.id) },
-                )
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val width = maxOf(maxWidth, 520.dp)
+        val height = maxOf(maxHeight, 370.dp)
+        fun frame(x: Int, y: Int, w: Int, h: Int) = Modifier
+            .offset(width * (x / 320f), height * (y / 180f))
+            .size(width * (w / 320f), height * (h / 180f))
+
+        Box(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
+            Box(Modifier.size(width, height)) {
+                RoomBackdrop(Modifier.fillMaxSize())
+                val selected = state.cauldrons[state.selectedCauldron] as? CauldronContents.Finished
+                val running = state.phase == GamePhase.RUNNING
+                state.customers.forEachIndexed { slot, customer ->
+                    val x = 43 + slot * 74
+                    key(customer.id) {
+                        CustomerFigure(slot, frame(x + 18, 50, 34, 49))
+                        val price = selected?.takeIf { it.potion == customer.order.potion }?.let {
+                            state.activeUpgrades.salePrice(it.potion.price, it.quality)
+                        }
+                        Box(frame(x + 4, 26, 62, 59).clickable(
+                            enabled = running && selected != null,
+                            role = Role.Button,
+                            onClick = { onSell(customer.id) },
+                        )) {
+                            OrderBubble(customer, price)
+                        }
+                    }
+                }
+                WoodenFixture(frame(0, 84, 320, 25))
+                WoodenFixture(frame(2, 108, 70, 70))
+                WoodenFixture(frame(248, 108, 70, 70))
+                Box(frame(268, 59, 50, 29).clickable(role = Role.Button, onClick = onBook),
+                    contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        BookFigure(Modifier.size(38.dp, 22.dp))
+                        Text(stringResource(R.string.guide_recipes), color = Gold, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+
+                val contents = state.cauldrons[state.selectedCauldron]
+                val canAdd = running && (contents == CauldronContents.Idle ||
+                    contents is CauldronContents.Preparing && contents.ingredients.size < PotionRecipe.INGREDIENT_LIMIT)
+                ShelfObjects(Ingredient.entries.take(3), canAdd, onAction, frame(3, 113, 68, 62))
+                ShelfObjects(Ingredient.entries.drop(3), canAdd, onAction, frame(249, 113, 68, 62))
+                CauldronId.entries.forEachIndexed { index, id ->
+                    CauldronSlot(
+                        id, state.cauldrons.getValue(id), state.activeUpgrades,
+                        state.selectedCauldron == id, running, onAction,
+                        frame(76 + index * 85, 105, 82, 74),
+                    )
+                }
+                Row(
+                    frame(3, 0, 314, 26).background(WorkshopBackground),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val stage = state.stage
+                    Text(stringResource(R.string.workshop_stage, stage.rules.number), color = Ink)
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.stage_time, (stage.remainingMs + 999L) / 1_000L), color = Ink)
+                        LinearProgressIndicator(
+                            progress = { stage.remainingMs.toFloat() / stage.rules.durationMs },
+                            modifier = Modifier.fillMaxWidth(),
+                            color = Gold,
+                            trackColor = PanelBorder,
+                        )
+                    }
+                    Text(stringResource(R.string.workshop_gold, state.gold), color = Gold)
+                    Text(stringResource(R.string.stage_goal, stage.earnedGold, stage.rules.targetGold), color = Gold)
+                    WorkshopButton(R.string.guide_how_to_play, running, onGuide)
+                    WorkshopButton(R.string.game_pause, running, onPause)
+                }
+                val feedback = when (state.saleRejection) {
+                    SaleRejection.POTION_MISMATCH -> R.string.sale_mismatch
+                    SaleRejection.ORDER_UNAVAILABLE -> R.string.sale_order_unavailable
+                    SaleRejection.NO_FINISHED_POTION -> R.string.sale_no_potion
+                    else -> null
+                }
+                Box(frame(24, 89, 272, 15), contentAlignment = Alignment.Center) {
+                    if (feedback != null) Text(stringResource(feedback), color = Warning)
+                    else state.saleNotice?.let { Text(stringResource(R.string.sale_gain, it.gold), color = Gold) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun CustomerOrderCard(
+private fun ShelfObjects(
+    ingredients: List<Ingredient>,
+    enabled: Boolean,
+    onAction: (BrewingAction) -> Unit,
+    modifier: Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        ingredients.chunked(2).forEach { shelf ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                shelf.forEach { ingredient ->
+                    IngredientButton(
+                        ingredient, enabled, { onAction(BrewingAction.Add(ingredient)) },
+                        Modifier.weight(1f, fill = shelf.size == 2),
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun OrderBubble(
     customer: Customer,
-    canAttemptSale: Boolean,
     matchingPrice: Int?,
-    onSell: () -> Unit,
 ) {
     val secondsLeft = (customer.remainingPatienceMs + 999L) / 1_000L
     val matches = matchingPrice != null
     val patienceColor = if (customer.remainingPatienceMs <= 10_000L) Warning else Gold
-    val card = Modifier.fillMaxWidth().background(WorkshopBackground)
-    val border = if (matches) card.border(2.dp, Gold) else card
+    val bubble = RoundedCornerShape(8.dp)
+    val card = Modifier.fillMaxWidth().background(WorkshopBackground, bubble).border(1.dp, PanelBorder, bubble)
+    val border = if (matches) card.border(2.dp, Gold, bubble) else card
     Column(
         modifier = border
-            .clickable(enabled = canAttemptSale, role = Role.Button, onClick = onSell)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -289,20 +293,19 @@ private fun CustomerOrderCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(stringResource(R.string.customer_number, customer.id), color = Ink, style = MaterialTheme.typography.labelMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                PotionFigure(customer.order.potion, Modifier.size(16.dp))
+                Text(
+                    stringResource(customer.order.potion.nameRes),
+                    color = if (matches) Gold else Ink,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
             Text(stringResource(R.string.customer_patience_seconds, secondsLeft), color = patienceColor, style = MaterialTheme.typography.labelMedium)
         }
-        Text(
-            stringResource(customer.order.potion.nameRes),
-            color = if (matches) Gold else Ink,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        val priceLabel = if (matches) R.string.sale_ready else R.string.workshop_gold
-        Text(
-            stringResource(priceLabel, matchingPrice ?: customer.order.potion.price),
-            color = if (matches) Gold else MutedInk,
-            style = MaterialTheme.typography.labelMedium,
-        )
+        if (matchingPrice != null) {
+            Text(stringResource(R.string.sale_ready, matchingPrice), color = Gold, style = MaterialTheme.typography.labelSmall)
+        }
         LinearProgressIndicator(
             progress = { customer.remainingPatienceMs.toFloat() / customer.patienceLimitMs },
             modifier = Modifier.fillMaxWidth(),
@@ -394,30 +397,6 @@ private fun UpgradeCard(
 }
 
 @Composable
-private fun BrewingStation(
-    state: GameUiState,
-    onAction: (BrewingAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    WorkshopPanel(modifier) {
-        PanelTitle(stringResource(R.string.workshop_brewing))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (id in CauldronId.entries) {
-                CauldronSlot(
-                    id = id,
-                    contents = state.cauldrons.getValue(id),
-                    upgrades = state.activeUpgrades,
-                    selected = state.selectedCauldron == id,
-                    enabled = state.phase == GamePhase.RUNNING,
-                    onAction = onAction,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun CauldronSlot(
     id: CauldronId,
     contents: CauldronContents,
@@ -430,12 +409,11 @@ private fun CauldronSlot(
     Surface(
         modifier = modifier,
         shape = RectangleShape,
-        color = WorkshopBackground,
-        border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) Gold else PanelBorder),
+        color = Color.Transparent,
     ) {
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
-                modifier = Modifier.fillMaxWidth().selectable(
+                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).then(if (selected) Modifier.border(2.dp, Gold, RoundedCornerShape(6.dp)) else Modifier).selectable(
                     selected = selected,
                     enabled = enabled,
                     role = Role.Button,
@@ -444,7 +422,10 @@ private fun CauldronSlot(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                CauldronIcon()
+                CauldronFigure(Modifier.size(52.dp, 42.dp))
+                if (contents is CauldronContents.Finished) {
+                    PotionFigure(contents.potion, Modifier.size(24.dp))
+                }
                 Text(
                     stringResource(if (selected) R.string.workshop_cauldron_selected else R.string.workshop_cauldron, id.number),
                     color = if (selected) Gold else Ink,
@@ -487,8 +468,10 @@ private fun CauldronSlot(
                     WorkshopButton(R.string.brew_cancel, enabled, { onAction(BrewingAction.Cancel(id)) }, contentColor = Warning)
                 }
                 is CauldronContents.Finished -> {
-                    FinishedPotion(contents, upgrades)
-                    WorkshopButton(R.string.brew_discard, enabled, { onAction(BrewingAction.Discard(id)) }, contentColor = Warning)
+                    Row(verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f)) { FinishedPotion(contents, upgrades) }
+                        WorkshopButton(R.string.brew_discard, enabled, { onAction(BrewingAction.Discard(id)) }, contentColor = Warning)
+                    }
                 }
             }
         }
@@ -527,47 +510,6 @@ private fun IngredientList(ingredients: List<Ingredient>) {
 }
 
 @Composable
-private fun IngredientPanel(
-    state: GameUiState,
-    onAction: (BrewingAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val selectedId = state.selectedCauldron
-    val contents = state.cauldrons[selectedId]
-    val canAdd = state.phase == GamePhase.RUNNING && when (contents) {
-        CauldronContents.Idle -> true
-        is CauldronContents.Preparing -> contents.ingredients.size < PotionRecipe.INGREDIENT_LIMIT
-        else -> false
-    }
-    WorkshopPanel(modifier) {
-        PanelTitle(stringResource(R.string.workshop_ingredients))
-        val target = if (selectedId == null) {
-            stringResource(R.string.brew_select_hint)
-        } else {
-            stringResource(R.string.brew_target, selectedId.number)
-        }
-        Text(target, color = MutedInk, style = MaterialTheme.typography.bodySmall)
-        BoxWithConstraints {
-            val columns = if (maxWidth >= 176.dp) 2 else 1
-            Column {
-                for (row in Ingredient.entries.chunked(columns)) {
-                    Row(Modifier.fillMaxWidth()) {
-                        for (ingredient in row) {
-                            IngredientButton(
-                                ingredient = ingredient,
-                                enabled = canAdd,
-                                onClick = { onAction(BrewingAction.Add(ingredient)) },
-                                modifier = Modifier.weight(1f, fill = row.size == columns),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun IngredientButton(
     ingredient: Ingredient,
     enabled: Boolean,
@@ -586,7 +528,7 @@ private fun IngredientButton(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IngredientIcon(ingredient)
+            IngredientFigure(ingredient, Modifier.size(19.dp))
             Text(stringResource(ingredient.nameRes), style = MaterialTheme.typography.labelLarge)
         }
     }

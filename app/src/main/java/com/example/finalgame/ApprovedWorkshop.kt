@@ -68,12 +68,12 @@ private fun WorkshopScene(
     state.departures.forEach { departure ->
         val slot = departure.customer.slot
         key(departure.customer.id) {
-            DepartingActor(departure, running, unit * if (slot < 2) -205 else 155, area(33 + 88 * slot, 34, 54, 54))
+            DepartingActor(departure, running, unit * if (slot < 2) -205 else 155, area(33 + 88 * slot, 31, 54, 54))
         }
     }
     state.customers.forEach { customer ->
         key(customer.id) {
-            CustomerActor(customer, running, area(33 + 88 * customer.slot, 34, 54, 54))
+            CustomerActor(customer, running, area(33 + 88 * customer.slot, 31, 54, 54))
         }
     }
     PixelArt(R.drawable.workshop_counter, area(0, 81, 320, 23))
@@ -148,19 +148,24 @@ private fun WorkshopScene(
         val potion = stringResource(customer.order.potion.nameRes)
         val bubbleShape = RoundedCornerShape(unit * 3)
         val border = if (customer.mood == CustomerMood.ANGRY) AlertInk else if (matchingPrice != null) Gold else WoodDark
-        OrderTail(border, area(center + 9, 51, 8, 7))
-        Box(area(center + 5, 28, 26, 26).background(Parchment, bubbleShape).border(unit, border, bubbleShape)
+        val canSell = running && finished != null
+        OrderTail(border, area(center + 25, 50, 8, 7))
+        Box(area(center + 24, 27, 26, 26).background(Parchment, bubbleShape).border(unit, border, bubbleShape)
+            .clickable(canSell, role = Role.Button) { onSell(customer.id) }
             .semantics { contentDescription = potion }, contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 PixelPotion(customer.order.potion, Modifier.size(unit * 14))
                 SceneText(potion, 4.05f, WoodDark)
+                if (matchingPrice != null) {
+                    SceneText(stringResource(R.string.sale_ready, matchingPrice), 3.5f, WoodDark)
+                }
             }
         }
-        Box(area(center - 26, 32, 57, 56).clickable(running && finished != null, role = Role.Button) {
+        Box(area(center - 26, 39, 50, 48).clickable(canSell, role = Role.Button) {
             onSell(customer.id)
         }.semantics { contentDescription = potion })
         Row(
-            area(center - 22, 78, 44, 9).background(WoodDark, bubbleShape).border(unit, border, bubbleShape)
+            area(center - 22, 80, 44, 9).background(WoodDark, bubbleShape).border(unit, border, bubbleShape)
                 .padding(horizontal = unit * 2),
             horizontalArrangement = Arrangement.spacedBy(unit),
             verticalAlignment = Alignment.CenterVertically,
@@ -168,11 +173,7 @@ private fun WorkshopScene(
             SceneMeter(customer.remainingPatienceMs.toFloat() / customer.patienceLimitMs, danger, Modifier.weight(1f).height(unit * 3))
             SceneText(((customer.remainingPatienceMs + 999L) / 1_000L).toString() + "s", 4.5f, danger)
         }
-        if (matchingPrice != null) {
-            Box(area(center - 20, 70, 40, 8), contentAlignment = Alignment.Center) {
-                SceneText(stringResource(R.string.sale_ready, matchingPrice), 4.5f, Gold, Modifier.background(WoodDark))
-            }
-        }
+
     }
     for (slot in 0..2) {
         val customer = state.customers.firstOrNull { it.slot == slot }
@@ -194,17 +195,6 @@ private fun WorkshopScene(
     if (feedback != null) {
         Box(area(85, 98, 150, 9), contentAlignment = Alignment.Center) {
             SceneText(feedback, 5.4f, if (state.saleRejection == null) Gold else AlertInk, Modifier.background(WoodDark))
-        }
-    }
-    state.customers.filter { it.mood == CustomerMood.ANGRY }.forEach { customer ->
-        val x = 33 + customer.slot * 88
-        CustomerReaction(customer.mood, area(x - 5, 41, 54, 54))
-    }
-    state.departures.filter { it.mood == CustomerMood.HAPPY }.forEach { departure ->
-        val slot = departure.customer.slot
-        key(departure.customer.id) {
-            DepartingActor(departure, running, unit * if (slot < 2) -205 else 155,
-                area(33 + 88 * slot, 34, 54, 54), reactionOnly = true)
         }
     }
     state.cauldrons.forEach { (id, contents) ->

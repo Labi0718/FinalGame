@@ -33,6 +33,7 @@ internal data class Customer(
     val remainingPatienceMs: Long = patienceLimitMs,
     val slot: Int = 0,
     val dialogueIndex: Int = 0,
+    val appearance: CustomerAppearance = CustomerAppearance.ADVENTURER,
 ) {
     val mood: CustomerMood get() = CustomerMood.fromPatience(remainingPatienceMs, patienceLimitMs)
 }
@@ -592,9 +593,11 @@ internal class GameViewModel(
                             patienceLimitMs = current.activeUpgrades.customerPatienceMs(),
                             slot = (0 until MAX_CUSTOMERS).first { slot -> current.customers.none { it.slot == slot } },
                             dialogueIndex = pickDialogue(),
+                            appearance = CustomerAppearance.entries.random(),
                         )
                         mutableState.value = current.copy(customers = current.customers + customer)
                         Log.d(TAG, "Customer arrived: id=${customer.id}, potion=${customer.order.potion}")
+                        Log.d(TAG, "CUSTOMER_APPEARANCE id=${customer.id} type=${customer.appearance}")
                     }
                     nextSpawnAtMs = now + current.stage.rules.spawnIntervalMs
                 }

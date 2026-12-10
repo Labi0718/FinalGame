@@ -45,3 +45,12 @@
 - 최초 연결 테스트는 에뮬레이터가 꺼져 있어 실행되지 않았습니다. 기존 API 37 AVD를 시작한 뒤 디버그 빌드와 연결 테스트를 완료했습니다. JVM 테스트 15개와 연결 테스트 8개가 통과했습니다.
 - 2400 × 1080 에뮬레이터 캡처에서 투명 외곽과 배치, 양쪽 솥의 독립 선택과 거품, 제조 시작·취소, 완성품·품질 표시를 확인했습니다. 왼쪽 방어 포션은 품질 85%로 43G, 오른쪽 회복 포션은 품질 100%로 30G에 판매됐습니다. 책 열기·닫기와 일시정지·계속하기도 확인했습니다.
 - 증빙은 `.gradle/PixelArt-Workshop.png`, `.gradle/PixelArt-Brewing.png`, `.gradle/PixelArt-Right-Brewing.png`, `.gradle/PixelArt-Right-Finished.png`, `.gradle/PixelArt-Recipes.png`, `.gradle/PixelArt-AlchemistGame.log`, `.gradle/PixelArt-Right-AlchemistGame.log`입니다.
+
+
+## 사용자 제작 손님 스프라이트 적용
+
+- `workshop_customer_{01,02,03}_{normal,impatient,angry,happy}.png` 12개를 적용했습니다. 01은 갈색 머리 모험가, 02는 금발 마법사, 03은 은색 갑옷 기사입니다. 12장 모두 54 × 54px이며 알파 0 픽셀이 1,321~1,495개 있습니다. 표정별 실제 윤곽은 조금씩 달라도 캔버스와 하단 기준은 공유합니다. 수정이 필요한 손님 원본은 발견되지 않았습니다.
+- 손님 등장 시 외형을 무작위로 한 번 고릅니다. 감정이 바뀌거나 퇴장할 때도 동일한 외형과 54 × 54 배치 영역을 사용합니다. 인내심이 소진되면 angry, 구매하면 happy로 각각 전환하며 기존 분노 흔들림과 퇴장 이동을 유지합니다. PNG에 들어 있는 출현 효과를 사용하기 위해 임시 분노·구매 성공 아이콘은 제거했습니다.
+- 첫 실제 캡처에서 말풍선 꼬리가 마법사의 분노 효과 일부를 덮었고, 판매 가능 가격이 얼굴 위에 놓였습니다. 말풍선을 캐릭터 중심 x+24, y=27로 옮기고 가격을 말풍선 안에 넣었습니다. 캐릭터 y=31, 인내심 게이지 y=80으로 배치하여 상반신이 더 보이도록 조정했습니다. 겹침 수정 전 `.gradle/CustomerSprites-Angry.png`, `.gradle/CustomerSprites-Three.png`와 최종 `.gradle/CustomerSprites-Final-*.png`를 보존했습니다.
+- 디버그 빌드 성공, JVM 테스트 15개와 API 37 연결 테스트 8개 통과. 인내심 경계·일시정지·재개·만료 직전 및 직후 판매, 퇴장 중 중복 판매 방지, 상태 전환 전후 외형·슬롯 유지가 자동 테스트를 통과했습니다.
+- API 37 에뮬레이터에서 캐릭터 3종 등장, 손님 3명 동시 등장, 기본·초조·분노·기쁨, 회복 포션 판매(품질 70%, 21G), 구매 및 인내심 소진 퇴장, 일시정지·재개를 확인했습니다. 캐릭터 3종 각각의 4개 표정 조합을 모두 따로 플레이하거나 애니메이션 프레임 시간과 추가 화면 크기를 측정하지는 않았습니다. 원본 로그는 `.gradle/CustomerSprites-Final-AlchemistGame.log` 및 `.gradle/CustomerSprites-AlchemistGame.log`입니다.

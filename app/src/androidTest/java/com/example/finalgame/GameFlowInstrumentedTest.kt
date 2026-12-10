@@ -74,7 +74,9 @@ class GameFlowInstrumentedTest {
         assertEquals(1, current.statistics.sales)
         assertEquals(100, current.statistics.averageQuality)
         assertTrue(current.customers.none { it.id == customer.id })
-        assertEquals(CustomerMood.HAPPY, current.departures.single { it.customer.id == customer.id }.mood)
+        val departure = current.departures.single { it.customer.id == customer.id }
+        assertEquals(CustomerMood.HAPPY, departure.mood)
+        assertEquals(customer.appearance, departure.customer.appearance)
         assertEquals(CauldronContents.Idle, current.cauldrons[CauldronId.ONE])
         act { restartGame() }
         assertTrue(current.departures.isEmpty())
@@ -148,10 +150,14 @@ class GameFlowInstrumentedTest {
         enterStage()
         elapse(2_000)
         await("first customer") { it.customers.size == 1 }
-        val id = current.customers.first().id
+        val first = current.customers.first()
+        val id = first.id
         elapse(12_000)
         await("impatient") { it.customers.firstOrNull { customer -> customer.id == id }?.mood == CustomerMood.IMPATIENT }
-        val dialogue = current.customers.first { it.id == id }.dialogueIndex
+        val impatient = current.customers.first { it.id == id }
+        val dialogue = impatient.dialogueIndex
+        assertEquals(first.appearance, impatient.appearance)
+        assertEquals(first.slot, impatient.slot)
         elapse(1_000)
         await("patience tick") { it.customers.first { customer -> customer.id == id }.remainingPatienceMs == 17_000L }
         assertEquals(dialogue, current.customers.first { it.id == id }.dialogueIndex)
@@ -161,10 +167,16 @@ class GameFlowInstrumentedTest {
         act { togglePause() }
         elapse(8_000)
         await("angry") { it.customers.firstOrNull { customer -> customer.id == id }?.mood == CustomerMood.ANGRY }
+        val angry = current.customers.first { it.id == id }
+        assertEquals(first.appearance, angry.appearance)
+        assertEquals(first.slot, angry.slot)
         elapse(9_000)
         await("leaving") { it.departures.any { departure -> departure.customer.id == id } }
         assertTrue(current.customers.none { it.id == id })
-        assertEquals(CustomerMood.LEAVING, current.departures.single { it.customer.id == id }.mood)
+        val departure = current.departures.single { it.customer.id == id }
+        assertEquals(CustomerMood.LEAVING, departure.mood)
+        assertEquals(first.appearance, departure.customer.appearance)
+        assertEquals(first.slot, departure.customer.slot)
         act { setForeground(false) }
         val age = current.departures.single { it.customer.id == id }.ageMs
         elapse(40_000)

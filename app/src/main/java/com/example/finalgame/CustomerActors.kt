@@ -36,7 +36,7 @@ internal fun CustomerActor(customer: Customer, running: Boolean, modifier: Modif
             shake.snapTo(0f)
         }
     }
-    CustomerFigure(customer.slot, customer.mood, modifier.graphicsLayer {
+    PixelArt(customer.appearance.sprite(customer.mood), modifier.graphicsLayer {
         translationX = if (running) shake.value.dp.toPx() else 0f
     })
 }
@@ -47,7 +47,6 @@ internal fun DepartingActor(
     running: Boolean,
     travel: Dp,
     modifier: Modifier,
-    reactionOnly: Boolean = false,
 ) {
     val progress by animateFloatAsState(
         targetValue = departure.ageMs.toFloat() / CUSTOMER_DEPARTURE_MS,
@@ -58,8 +57,7 @@ internal fun DepartingActor(
         translationX = travel.toPx() * progress
         alpha = (1f - progress * 0.7f).coerceIn(0f, 1f)
     }
-    if (reactionOnly) CustomerReaction(departure.mood, position)
-    else CustomerFigure(departure.customer.slot, departure.mood, position)
+    PixelArt(departure.customer.appearance.sprite(departure.mood), position)
 }
 
 @Composable

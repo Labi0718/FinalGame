@@ -56,6 +56,7 @@ internal fun StageBriefing(state: GameUiState, onStart: () -> Unit, onTitle: () 
 internal fun PauseMenu(
     onContinue: () -> Unit,
     onRecipes: () -> Unit,
+    onGuide: () -> Unit,
     onRestart: () -> Unit,
     onTitle: () -> Unit,
 ) {
@@ -64,6 +65,7 @@ internal fun PauseMenu(
             FlowTitle(stringResource(R.string.pause_title))
             WorkshopButton(R.string.pause_continue, true, onContinue, Modifier.fillMaxWidth())
             WorkshopButton(R.string.guide_recipes, true, onRecipes, Modifier.fillMaxWidth())
+            WorkshopButton(R.string.guide_how_to_play, true, onGuide, Modifier.fillMaxWidth())
             WorkshopButton(R.string.stage_restart, true, onRestart, Modifier.fillMaxWidth())
             WorkshopButton(R.string.return_title, true, onTitle, Modifier.fillMaxWidth())
         }

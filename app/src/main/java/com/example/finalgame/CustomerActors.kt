@@ -42,16 +42,24 @@ internal fun CustomerActor(customer: Customer, running: Boolean, modifier: Modif
 }
 
 @Composable
-internal fun DepartingActor(departure: CustomerDeparture, running: Boolean, travel: Dp, modifier: Modifier) {
+internal fun DepartingActor(
+    departure: CustomerDeparture,
+    running: Boolean,
+    travel: Dp,
+    modifier: Modifier,
+    reactionOnly: Boolean = false,
+) {
     val progress by animateFloatAsState(
         targetValue = departure.ageMs.toFloat() / CUSTOMER_DEPARTURE_MS,
         animationSpec = if (running) tween(100, easing = LinearEasing) else snap(),
         label = "customer departure",
     )
-    CustomerFigure(departure.customer.slot, departure.mood, modifier.graphicsLayer {
+    val position = modifier.graphicsLayer {
         translationX = travel.toPx() * progress
         alpha = (1f - progress * 0.7f).coerceIn(0f, 1f)
-    })
+    }
+    if (reactionOnly) CustomerReaction(departure.mood, position)
+    else CustomerFigure(departure.customer.slot, departure.mood, position)
 }
 
 @Composable

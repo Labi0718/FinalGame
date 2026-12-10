@@ -1,0 +1,37 @@
+# 확정 시안 기반 공방 에셋 규격
+
+작업 기준은 가로 320 × 180px입니다. 좌표 원점은 왼쪽 위입니다. 실제 화면에서는 시스템 안전 영역 안에 전체 공방을 같은 배율로 맞추고, 남는 공간은 공방 벽 무늬로 채웁니다. 개별 오브젝트의 크기와 좌표는 ApprovedWorkshop.kt에서 관리합니다.
+
+## 위치와 에셋
+
+최종 PNG는 `app/src/main/res/drawable-nodpi/`에 둡니다. 아래 크기는 디자인 원본의 권장 크기이며 동일한 정수 배율로 제작할 수 있습니다. 투명 에셋은 RGBA, 가장자리 또는 애니메이션 이동 공간을 포함하여 고정 캔버스로 저장합니다. 배경, 각 소품 및 UI 요소를 분리하며 포션명·골드·시간·대사는 Compose에서 그립니다.
+
+| 에셋 파일명 | 권장 크기와 비율 | 위치 (x, y) | 투명 배경 |
+|---|---|---|---|
+| `workshop_room.png` | 320 × 180, 16:9 | (0, 0) | 아니요 |
+| `workshop_wall_tile.png` | 32 × 32, 1:1 | 남는 화면의 반복 벽 무늬 | 아니요 |
+| `workshop_customer_{01,02,03}_{normal,impatient,angry,happy}.png` | 각 54 × 54, 1:1 | (33, 34), (121, 34), (209, 34) | 예 |
+| `workshop_counter.png` | 320 × 23, 320:23 | (0, 81), 화면 높이 45~58% | 예 |
+| `workshop_shelf_left.png`, `workshop_shelf_right.png` | 각 85 × 73, 85:73 | (0, 103), (235, 103) | 예 |
+| `workshop_cauldron_left.png`, `workshop_cauldron_right.png` | 각 64 × 58, 32:29 | (96, 118), (160, 118) | 예 |
+| `workshop_cauldron_outline_left.png`, `workshop_cauldron_outline_right.png` | 각 64 × 58, 32:29 | 해당 솥과 같은 좌표 | 예 |
+| `workshop_jar_glass.png`, `workshop_jar_empty.png` | 각 20 × 23, 20:23 | 내부 열 x=16, 49, 251, 284 / 행 y=106, 139 | 예 |
+| `workshop_herb.png`, `workshop_water.png`, `workshop_mushroom.png`, `workshop_crystal.png`, `workshop_ore.png` | 각 12 × 12, 1:1 | 왼쪽 3칸과 오른쪽 상단 2칸, 병 중앙 | 예 |
+| `workshop_potion_heal.png`, `workshop_potion_mana.png`, `workshop_potion_defense.png` | 각 16 × 16, 1:1 | 말풍선 및 솥 입구 | 예 |
+| `workshop_recipe_book.png` | 45 × 25, 9:5 | 테이블 우측 약 (263, 71) | 예 |
+| `workshop_order_bubble.png`, `workshop_order_tail.png` | 26 × 26, 1:1 및 8 × 7, 8:7 | 말풍선 x=65, 153, 241 / y=28 | 예 |
+| `workshop_patience_frame.png` | 44 × 9, 44:9 | x=38, 126, 214 / y=78 | 예 |
+| `workshop_reaction_anger.png`, `workshop_reaction_heart.png`, `workshop_reaction_sparkle.png` | 8 × 8, 8 × 8, 6 × 6, 모두 1:1 | 캐릭터 머리 위 전경 | 예 |
+| `workshop_brew_bubbles_left.png`, `workshop_brew_bubbles_right.png` | 각 64 × 12, 16:3 | x=96, 160 / y=114 | 예 |
+| `workshop_hud_coin.png` | 13 × 13, 1:1 | 골드 영역 (5, 3), 전체 52 × 16 | 예 |
+| `workshop_hud_timer.png` | 170 × 7, 170:7 | (75, 13), STAGE 아래 | 예 |
+| `workshop_hud_pause.png` | 17 × 17, 1:1 | 우상단, 28 × 28 터치 영역 내부 | 예 |
+
+손님의 표정별 눈과 발 위치를 같은 캔버스에 맞춥니다. 카운터가 캐릭터 하단 약 7px를 가립니다. 각 선반의 병 그림과 재료 터치 범위는 각각 20 × 23, 32 × 31 디자인 단위이며, 빈 병에는 조작을 연결하지 않습니다. 책은 표시 45 × 25와 터치 51 × 32를 분리합니다.
+
+## 변경 기록과 검증
+
+- 이전에는 가로·세로가 별도로 확대되는 좌표와 솥 상태 패널이 혼재했습니다. 공방 전체를 단일 배율로 맞추고, 상태와 조작을 솥 전면으로 옮겼습니다. 2400 × 1080 및 1920 × 1080의 에뮬레이터 캡처에서 주요 오브젝트의 잘림과 비율을 확인했습니다.
+- 첫 캡처에서 완성 포션 아이콘이 포션 이름과 겹쳤습니다. 아이콘의 시각적 위치를 5px 위로 옮겼으며, 터치 범위는 유지했습니다. 주문 말풍선에는 포션명도 표시해 색만으로 주문을 구별해야 하는 부담을 줄였습니다.
+- 디버그 빌드 성공. JVM 테스트 15개와 API 37 에뮬레이터 테스트 8개 통과. 새 배치에서 방어 포션 제조 및 판매(품질 80%, 40골드), 도감 터치와 타이머 재개, 일시정지 메뉴에서 게임 방법을 여는 동작을 직접 검증했습니다. 추가 실제 기기 및 접근성 글자 크기 조합은 별도 검증하지 않았습니다.
+- 로컬 기록은 `.gradle/ApprovedDesign-Before.png`(변경 전), `.gradle/ApprovedDesign-Workshop-Final.png`(겹침 수정 전), `.gradle/ApprovedVerified-Workshop-Final.png`(최종), `.gradle/ApprovedVerified-16x9.png`(16:9 기기 해상도), `.gradle/ApprovedVerified-Guide.png`, `.gradle/ApprovedVerified-Final-AlchemistGame.log`입니다. 기존 Phase 06~07 기록은 보존합니다.

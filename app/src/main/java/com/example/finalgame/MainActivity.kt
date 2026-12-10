@@ -41,7 +41,11 @@ class MainActivity : ComponentActivity() {
                         },
                     )
                 } else {
-                    TitleScreen(onStart = ::startGame, onOpenGuide = { openGuide(GuidePage.HOW_TO_PLAY) })
+                    TitleScreen(
+                        onStart = ::startGame,
+                        onOpenGuide = { openGuide(GuidePage.HOW_TO_PLAY) },
+                        onQuit = ::finish,
+                    )
                 }
                 if (guidePage == GuidePage.HOW_TO_PLAY) {
                     GuideDialog(onDismiss = ::closeGuide)
@@ -79,6 +83,7 @@ class MainActivity : ComponentActivity() {
 
     private fun showTitle() {
         gameViewModel.returnToTitle()
+        guidePage = null
         showWorkshop = false
     }
 

@@ -1,0 +1,198 @@
+package com.example.finalgame
+
+import android.os.SystemClock
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class GameFlowInstrumentedTest {
+    @Test
+    fun readyScreenDoesNotRunClockAndRepeatedStartOnlyStartsOneRun() = withGame {
+        act { setForeground(true) }
+        elapse(20_000)
+        assertEquals(GamePhase.STAGE_READY, current.phase)
+        assertTrue(current.customers.isEmpty())
+        assertEquals(60_000L, current.stage.remainingMs)
+
+        act { repeat(8) { startStage() } }
+        elapse(2_000)
+        await("first customer") { it.customers.size == 1 }
+        assertEquals(listOf(1L), current.customers.map { it.id })
+        assertEquals(GamePhase.RUNNING, current.phase)
+    }
+
+    @Test
+    fun repeatedBrewingCancellationAndLastMillisecondCancellationLeaveNoBatch() = withGame {
+        enterStage()
+        act {
+            repeat(5) {
+                prepareHealing()
+                onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+                onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+                onBrewingAction(BrewingAction.Cancel(CauldronId.ONE))
+            }
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+        }
+        act {
+            elapse(3_999)
+            onBrewingAction(BrewingAction.Cancel(CauldronId.ONE))
+        }
+        elapse(5_000)
+        Thread.sleep(250)
+        assertEquals(CauldronContents.Idle, current.cauldrons[CauldronId.ONE])
+
+        act {
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+        }
+        elapse(4_001)
+        await("next batch finishes") { it.cauldrons[CauldronId.ONE] is CauldronContents.Finished }
+        assertEquals(7L, (current.cauldrons.getValue(CauldronId.ONE) as CauldronContents.Finished).batchId)
+    }
+
+    @Test
+    fun saleJustBeforePatienceExpiresCannotPayTwice() = withGame {
+        enterStage()
+        elapse(2_000)
+        await("first order") { it.customers.size == 1 }
+        val customer = current.customers.first()
+        act {
+            elapse(25_999)
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+        }
+        elapse(4_000)
+        await("potion ready") { it.cauldrons[CauldronId.ONE] is CauldronContents.Finished }
+        act { repeat(6) { sellPotion(customer.id) } }
+        assertEquals(30, current.gold)
+        assertEquals(1, current.statistics.sales)
+        assertEquals(100, current.statistics.averageQuality)
+        assertEquals(CauldronContents.Idle, current.cauldrons[CauldronId.ONE])
+    }
+
+    @Test
+    fun saleAtStageCutoffCannotChangeResult() = withGame {
+        enterStage()
+        elapse(30_000)
+        await("order placed at second 30") { it.customers.size == 1 }
+        val customer = current.customers.first()
+        act {
+            elapse(25_999)
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+        }
+        elapse(4_000)
+        await("potion ready at 59,999ms") { it.cauldrons[CauldronId.ONE] is CauldronContents.Finished }
+        act {
+            sellPotion(customer.id)
+            elapse(1)
+            sellPotion(customer.id)
+        }
+        assertEquals(GamePhase.GAME_OVER, current.phase)
+        assertEquals(30, current.gold)
+        assertEquals(1, current.statistics.sales)
+        assertEquals(60_000L, current.statistics.playedMs)
+    }
+
+    @Test
+    fun guidePauseBackgroundAndRunResetsDoNotLeakWork() = withGame {
+        enterStage()
+        act {
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+            elapse(1_000)
+            repeat(3) {
+                togglePause()
+                setGuideOpen(true)
+                elapse(20_000)
+                setGuideOpen(false)
+                assertTrue(current.pausedByPlayer)
+                assertEquals(GamePhase.PAUSED, current.phase)
+                togglePause()
+                setForeground(false)
+                elapse(20_000)
+                setForeground(true)
+                assertEquals(GamePhase.RUNNING, current.phase)
+            }
+        }
+        val brew = current.cauldrons[CauldronId.ONE] as CauldronContents.Brewing
+        assertEquals(3_000L, brew.remainingMs)
+        act {
+            togglePause()
+            restartGame()
+            assertReset()
+            startStage()
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+            togglePause()
+            returnToTitle()
+            assertReset()
+        }
+        elapse(90_000)
+        Thread.sleep(250)
+        assertReset()
+    }
+
+    private class Fixture {
+        private var timeMs = 100_000L
+        private val vm = GameViewModel(elapsedRealtime = { timeMs }, pickPotion = { PotionType.HEALING })
+        val current: GameUiState get() = vm.state.value
+
+        fun act(block: GameViewModel.() -> Unit) {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.block() }
+        }
+
+        fun elapse(ms: Long) {
+            if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+                timeMs += ms
+            } else {
+                act { timeMs += ms }
+            }
+        }
+
+        fun enterStage() = act {
+            setForeground(true)
+            startStage()
+        }
+
+        fun await(description: String, condition: (GameUiState) -> Boolean) {
+            val deadline = SystemClock.elapsedRealtime() + 5_000L
+            while (SystemClock.elapsedRealtime() < deadline) {
+                if (condition(current)) return
+                Thread.sleep(20)
+            }
+            error("Timed out: $description")
+        }
+
+        fun assertReset() {
+            assertEquals(GamePhase.STAGE_READY, current.phase)
+            assertEquals(0, current.gold)
+            assertEquals(RunStatistics(), current.statistics)
+            assertEquals(60_000L, current.stage.remainingMs)
+            assertTrue(current.customers.isEmpty())
+            assertTrue(current.cauldrons.values.all { it == CauldronContents.Idle })
+            assertNull(current.saleNotice)
+        }
+
+        fun GameViewModel.prepareHealing() {
+            onBrewingAction(BrewingAction.Select(CauldronId.ONE))
+            onBrewingAction(BrewingAction.Add(Ingredient.RED_HERB))
+            onBrewingAction(BrewingAction.Add(Ingredient.PURIFIED_WATER))
+        }
+    }
+
+    private fun withGame(test: Fixture.() -> Unit) {
+        val fixture = Fixture()
+        try {
+            fixture.test()
+        } finally {
+            fixture.act { endGame() }
+        }
+    }
+}

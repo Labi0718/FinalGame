@@ -34,7 +34,7 @@ internal data class Customer(
 )
 
 internal enum class GamePhase {
-    RUNNING, PAUSED, STAGE_CLEARED, GAME_OVER, GAME_CLEARED, ENDED;
+    STAGE_READY, RUNNING, PAUSED, STAGE_CLEARED, GAME_OVER, GAME_CLEARED, ENDED;
 
     val isPlaying: Boolean get() = this == RUNNING || this == PAUSED
 }
@@ -43,7 +43,10 @@ internal data class GameUiState(
     val stage: StageProgress = StageProgress(),
     val gold: Int = 0,
     val customers: List<Customer> = emptyList(),
-    val phase: GamePhase = GamePhase.PAUSED,
+    val phase: GamePhase = GamePhase.STAGE_READY,
+    val pausedByPlayer: Boolean = false,
+    val statistics: RunStatistics = RunStatistics(),
+    val saleNotice: SaleNotice? = null,
     val selectedCauldron: CauldronId? = null,
     val saleRejection: SaleRejection? = null,
     val workshopUpgrades: WorkshopUpgrades = WorkshopUpgrades(),
@@ -51,7 +54,10 @@ internal data class GameUiState(
     val cauldrons: Map<CauldronId, CauldronContents> = CauldronId.entries.associateWith { CauldronContents.Idle },
 )
 
-internal class GameViewModel : ViewModel() {
+internal class GameViewModel(
+    private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime,
+    private val pickPotion: () -> PotionType = { PotionType.entries.random() },
+) : ViewModel() {
     private companion object {
         const val TAG = "AlchemistGame"
         const val STAGE_TIMER_REFRESH_MS = 100L
@@ -70,7 +76,6 @@ internal class GameViewModel : ViewModel() {
     private val qualityJobs = mutableMapOf<CauldronId, Job>()
     private val gameEnded = CompletableDeferred<Unit>()
     private var foreground = false
-    private var pausedByPlayer = false
     private var guideOpen = false
     private var accumulatedPlayMs = 0L
     private var activeSinceMs: Long? = null
@@ -104,14 +109,25 @@ internal class GameViewModel : ViewModel() {
             val number = mutableState.value.stage.rules.number
             Log.d(TAG, "STAGE_END stage=$number run=$stageRunId reason=return to title")
         }
-        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades(), reason = "return to title")
+        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades(),
+            resetRun = true, reason = "return to title")
+    }
+
+    @MainThread
+    fun startStage() {
+        val current = mutableState.value
+        if (!foreground || guideOpen || gameEnded.isCompleted || current.phase != GamePhase.STAGE_READY) return
+        mutableState.value = current.copy(phase = GamePhase.PAUSED)
+        updateRunningState("stage start button")
     }
 
     @MainThread
     fun togglePause() {
-        if (!foreground || !mutableState.value.phase.isPlaying || gameEnded.isCompleted) return
-        pausedByPlayer = !pausedByPlayer
-        updateRunningState(if (pausedByPlayer) "pause button" else "resume button")
+        val current = mutableState.value
+        if (!foreground || guideOpen || !current.phase.isPlaying || gameEnded.isCompleted) return
+        val paused = !current.pausedByPlayer
+        mutableState.value = current.copy(pausedByPlayer = paused)
+        updateRunningState(if (paused) "pause button" else "resume button")
     }
 
     @MainThread
@@ -146,7 +162,7 @@ internal class GameViewModel : ViewModel() {
         val stageNumber = current.stage.rules.number
         when (val result = current.sell(customerId)) {
             is SaleResult.Sold -> {
-                mutableState.value = result.state
+                mutableState.value = result.state.copy(saleNotice = SaleNotice(result.gold, nowMs + 2_000L))
                 cancelQualityJob(result.cauldron, "potion sold")
                 Log.d(
                     TAG,
@@ -189,7 +205,7 @@ internal class GameViewModel : ViewModel() {
         val current = mutableState.value
         if (current.phase != GamePhase.STAGE_CLEARED) return
         val rules = StageRules.all[current.stage.rules.number]
-        beginStage(rules, current.gold, current.workshopUpgrades)
+        beginStage(rules, current.gold, current.workshopUpgrades, statistics = current.statistics)
     }
 
     @MainThread
@@ -201,28 +217,37 @@ internal class GameViewModel : ViewModel() {
             Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game restart")
         }
         Log.d(TAG, "UPGRADE_RESET stage=${current.stage.rules.number} run=$stageRunId")
-        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades())
+        guideOpen = false
+        beginStage(StageRules.all.first(), gold = 0, upgrades = WorkshopUpgrades(),
+            resetRun = true, reason = "game restart")
     }
 
     private fun beginStage(
         rules: StageRules,
         gold: Int,
         upgrades: WorkshopUpgrades,
+        statistics: RunStatistics = RunStatistics(),
+        resetRun: Boolean = false,
         reason: String = "stage transition",
     ) {
         freezeClock()
         cancelStageJobs(reason)
         stageRunId++
         stageAnnounced = false
-        pausedByPlayer = false
+        if (resetRun) accumulatedPlayMs = 0L
         stageDeadlineMs = accumulatedPlayMs + rules.durationMs
         nextSpawnAtMs = accumulatedPlayMs + StageRules.FIRST_CUSTOMER_DELAY_MS
-        mutableState.value = GameUiState(stage = StageProgress(rules), gold = gold, workshopUpgrades = upgrades)
+        mutableState.value = GameUiState(
+            stage = StageProgress(rules),
+            gold = gold,
+            workshopUpgrades = upgrades,
+            statistics = statistics,
+        )
+        Log.d(TAG, "STAGE_READY stage=${rules.number} run=$stageRunId")
         for (type in UpgradeType.entries) {
             val level = upgrades.level(type)
             if (level > 0) Log.d(TAG, "UPGRADE_APPLIED stage=${rules.number} type=$type level=$level")
         }
-        updateRunningState("new stage")
     }
 
     private fun startStageTimer() {
@@ -236,7 +261,10 @@ internal class GameViewModel : ViewModel() {
                 if (finishStageAtDeadline(nowMs)) return@launch
                 val remainingMs = stageDeadlineMs - nowMs
                 val current = mutableState.value
-                mutableState.value = current.copy(stage = current.stage.copy(remainingMs = remainingMs))
+                mutableState.value = current.copy(
+                    stage = current.stage.copy(remainingMs = remainingMs),
+                    saleNotice = current.saleNotice?.takeIf { nowMs < it.expiresAtMs },
+                )
                 if (!waitUnlessEnded(minOf(remainingMs, STAGE_TIMER_REFRESH_MS))) return@launch
             }
         }
@@ -288,18 +316,22 @@ internal class GameViewModel : ViewModel() {
             phase = outcome,
             workshopUpgrades = current.workshopUpgrades,
             activeUpgrades = current.activeUpgrades,
+            statistics = current.statistics.copy(
+                missedOrders = current.statistics.missedOrders + current.customers.size,
+                playedMs = stageDeadlineMs,
+            ),
         )
         return true
     }
 
     private fun updateRunningState(reason: String) {
         if (gameEnded.isCompleted || !mutableState.value.phase.isPlaying) return
-        val shouldRun = foreground && !pausedByPlayer && !guideOpen
+        val shouldRun = foreground && !mutableState.value.pausedByPlayer && !guideOpen
         if (shouldRun == (activeSinceMs != null)) return
 
         if (shouldRun) {
             val isResume = stageAnnounced
-            activeSinceMs = SystemClock.elapsedRealtime()
+            activeSinceMs = elapsedRealtime()
             mutableState.value = mutableState.value.copy(phase = GamePhase.RUNNING)
             if (!stageAnnounced) {
                 stageAnnounced = true
@@ -546,7 +578,7 @@ internal class GameViewModel : ViewModel() {
                     if (current.customers.size < MAX_CUSTOMERS) {
                         val customer = Customer(
                             id = nextCustomerId++,
-                            order = Order(PotionType.entries.random()),
+                            order = Order(pickPotion()),
                             arrivalTimeMs = now,
                             patienceLimitMs = current.activeUpgrades.customerPatienceMs(),
                         )
@@ -600,11 +632,12 @@ internal class GameViewModel : ViewModel() {
         mutableState.value = current.copy(
             customers = remaining,
             stage = current.stage.copy(missedOrders = current.stage.missedOrders + missed),
+            statistics = current.statistics.copy(missedOrders = current.statistics.missedOrders + missed),
         )
     }
 
     private fun playTimeMs(): Long =
-        accumulatedPlayMs + (activeSinceMs?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+        accumulatedPlayMs + (activeSinceMs?.let { elapsedRealtime() - it } ?: 0L)
 
     private fun freezeClock() {
         accumulatedPlayMs = playTimeMs()

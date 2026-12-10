@@ -34,7 +34,7 @@ import androidx.compose.ui.window.DialogProperties
 internal enum class GuidePage { HOW_TO_PLAY, RECIPES }
 
 @Composable
-internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit) {
+internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit, onQuit: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -65,7 +65,10 @@ internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit) {
                 ) {
                     Text(stringResource(R.string.title_start_game))
                 }
-                WorkshopButton(R.string.guide_how_to_play, true, onOpenGuide)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    WorkshopButton(R.string.guide_how_to_play, true, onOpenGuide)
+                    WorkshopButton(R.string.title_quit, true, onQuit)
+                }
             }
         }
     }

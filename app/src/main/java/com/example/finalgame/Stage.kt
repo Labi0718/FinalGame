@@ -67,6 +67,7 @@ internal fun GameUiState.sell(customerId: Long): SaleResult {
             customers = customers.filterNot { it.id == customerId },
             cauldrons = cauldrons + (id to CauldronContents.Idle),
             gold = gold + reward,
+            statistics = statistics.recordSale(reward, finished.quality),
             stage = stage.copy(earnedGold = stage.earnedGold + reward, sales = stage.sales + 1),
             saleRejection = null,
         ),

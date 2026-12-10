@@ -64,3 +64,12 @@
 - JVM 테스트 16개와 API 37 에뮬레이터 테스트 8개 통과. 클리핑 너비 0%, 50%, 100%를 단위 테스트로 확인했습니다. 실제 0%에서 기존 로직은 바로 결과 화면으로 전환합니다.
 - API 37 에뮬레이터에서 회복·마나·방어 주문 아이콘, 인내심 감소 및 녹색·노란색·붉은색 표시, 분노 아이콘 단일 표시, 구매 시 하트·반짝이, 마나 포션 판매 후 28G 표시를 확인했습니다. 일시정지 및 재개 로그의 남은 시간은 모두 28,323ms였으며, 재개 후 스테이지 만료 로그와 결과 화면을 확인했습니다.
 - 초기 실행 증빙은 `.gradle/HudV2-Workshop.png`, `.gradle/HudV2-Half-Angry.png`, `.gradle/HudV2-Sale.png`, `.gradle/HudV2-Expired.png`, `.gradle/HudV2-AlchemistGame.log`입니다. 이번 커밋에는 이전에 작업 트리에 남아 있던 카운터 나무판 PNG와 높이 제한도 포함합니다.
+
+
+## 픽셀 아트 타이틀 및 오디오 설정
+
+- `workshop_title.png` 1672×941 RGB 불투명. `workshop_title_button_start.png` 1037×212, `workshop_title_button_help.png` 970×194, `workshop_title_button_settings.png` 921×193, `workshop_title_button_exit.png` 970×193이며 네 버튼은 투명 모서리를 가진 RGBA입니다.
+- 타이틀의 시스템 바를 숨기고 320×180 기준으로 배치합니다. 2400×1080과 1920×1080 에뮬레이터에서 그림·버튼 잘림 여부를 확인했습니다. 타이틀 버튼에는 접근성 설명과 누름 축소를 추가했습니다.
+- 최초 에뮬레이터에서는 Android의 전체 화면 사용법 안내가 테스트 입력을 가로챘습니다. 안내를 한 번 닫은 뒤 재검증했습니다. 초기 설정 화면의 세로 배열에서 효과음 슬라이더가 하단에 잘려 두 채널을 가로로 나란히 배열했습니다.
+- 디버그 빌드 성공, JVM 16개 및 API 37 연결 테스트 8개 통과. 최종 실행에서 게임 방법 열기·닫기, 배경음악 38%·효과음 63% 및 두 스위치 끄기 재실행 후 복원, 스테이지 진입과 타이틀 복귀, 종료 취소 및 확정을 확인했습니다. 타이틀 및 스테이지 준비 화면의 게임 타이머 및 등장 코루틴 시작 로그가 없음을 확인했습니다.
+- 오디오 소스가 없어 저장만 구현했습니다. 실물 기기와 오디오 재생은 확인하지 않았습니다. 증빙은 `.gradle/CustomTitle-Verified-Final.png`, `.gradle/CustomTitle-Verified-Settings-Relaunch.png`, `.gradle/CustomTitle-16x9.png`, `.gradle/CustomTitle-Pressed.png`, `.gradle/CustomTitle-Released.png`, `.gradle/CustomTitle-Verified-AlchemistGame.log`입니다.

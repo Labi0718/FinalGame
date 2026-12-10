@@ -1,0 +1,10 @@
+<resources>
+    <string name="title_settings">설정</string>
+    <string name="title_music">배경음악</string>
+    <string name="title_effects">효과음</string>
+    <string name="title_audio_volume">%1$s 음량</string>
+    <string name="title_audio_percent">음량 %1$d%%</string>
+    <string name="title_settings_close">닫기</string>
+    <string name="title_exit_prompt">게임을 종료할까요?</string>
+    <string name="title_exit_confirm">종료</string>
+</resources>

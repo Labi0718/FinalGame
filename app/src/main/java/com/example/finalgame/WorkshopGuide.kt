@@ -34,47 +34,6 @@ import androidx.compose.ui.window.DialogProperties
 internal enum class GuidePage { HOW_TO_PLAY, RECIPES }
 
 @Composable
-internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit, onQuit: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WorkshopBackground)
-            .safeDrawingPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        WorkshopPanel(Modifier.widthIn(max = 560.dp)) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CauldronIcon()
-                Text(
-                    stringResource(R.string.app_name),
-                    color = Gold,
-                    style = MaterialTheme.typography.headlineMedium,
-                    textAlign = TextAlign.Center,
-                )
-                Text(stringResource(R.string.title_korean), color = MutedInk)
-                Button(
-                    onClick = onStart,
-                    shape = RectangleShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = WorkshopBackground),
-                ) {
-                    Text(stringResource(R.string.title_start_game))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    WorkshopButton(R.string.guide_how_to_play, true, onOpenGuide)
-                    WorkshopButton(R.string.title_quit, true, onQuit)
-                }
-            }
-        }
-    }
-}
-
-@Composable
 internal fun GuideDialog(onDismiss: () -> Unit) {
     Dialog(
         onDismissRequest = onDismiss,

@@ -7,6 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import com.example.finalgame.ui.theme.FinalGameTheme
@@ -17,7 +20,8 @@ class MainActivity : ComponentActivity() {
         const val GUIDE_PAGE = "guide_page"
     }
 
-    private val gameViewModel by lazy { ViewModelProvider(this)[GameViewModel::class.java] }
+    private val gameModel = lazy { ViewModelProvider(this)[GameViewModel::class.java] }
+    private val gameViewModel by gameModel
     private var showWorkshop by mutableStateOf(false)
     private var guidePage by mutableStateOf<GuidePage?>(null)
 
@@ -28,6 +32,7 @@ class MainActivity : ComponentActivity() {
         if (showWorkshop && guidePage != null) gameViewModel.setGuideOpen(true)
 
         enableEdgeToEdge()
+        updateSystemBars()
         setContent {
             FinalGameTheme(darkTheme = true, dynamicColor = false) {
                 if (showWorkshop) {
@@ -44,7 +49,7 @@ class MainActivity : ComponentActivity() {
                     TitleScreen(
                         onStart = ::startGame,
                         onOpenGuide = { openGuide(GuidePage.HOW_TO_PLAY) },
-                        onQuit = ::finish,
+                        onQuit = ::quitGame,
                     )
                 }
                 if (guidePage == GuidePage.HOW_TO_PLAY) {
@@ -52,6 +57,27 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) updateSystemBars()
+    }
+
+    private fun updateSystemBars() {
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        val bars = WindowInsetsCompat.Type.systemBars()
+        if (showWorkshop) {
+            controller.show(bars)
+        } else {
+            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(bars)
+        }
+    }
+
+    private fun quitGame() {
+        if (gameModel.isInitialized()) gameViewModel.endGame()
+        finish()
     }
 
     override fun onStart() {
@@ -78,6 +104,7 @@ class MainActivity : ComponentActivity() {
 
     private fun startGame() {
         showWorkshop = true
+        updateSystemBars()
         gameViewModel.setForeground(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
     }
 
@@ -85,6 +112,7 @@ class MainActivity : ComponentActivity() {
         gameViewModel.returnToTitle()
         guidePage = null
         showWorkshop = false
+        updateSystemBars()
     }
 
     private fun openGuide(page: GuidePage) {

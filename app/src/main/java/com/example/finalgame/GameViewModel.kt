@@ -31,7 +31,11 @@ internal data class Customer(
     val arrivalTimeMs: Long,
     val patienceLimitMs: Long = CUSTOMER_PATIENCE_MS,
     val remainingPatienceMs: Long = patienceLimitMs,
-)
+    val slot: Int = 0,
+    val dialogueIndex: Int = 0,
+) {
+    val mood: CustomerMood get() = CustomerMood.fromPatience(remainingPatienceMs, patienceLimitMs)
+}
 
 internal enum class GamePhase {
     STAGE_READY, RUNNING, PAUSED, STAGE_CLEARED, GAME_OVER, GAME_CLEARED, ENDED;
@@ -43,6 +47,7 @@ internal data class GameUiState(
     val stage: StageProgress = StageProgress(),
     val gold: Int = 0,
     val customers: List<Customer> = emptyList(),
+    val departures: List<CustomerDeparture> = emptyList(),
     val phase: GamePhase = GamePhase.STAGE_READY,
     val pausedByPlayer: Boolean = false,
     val statistics: RunStatistics = RunStatistics(),
@@ -162,7 +167,11 @@ internal class GameViewModel(
         val stageNumber = current.stage.rules.number
         when (val result = current.sell(customerId)) {
             is SaleResult.Sold -> {
-                mutableState.value = result.state.copy(saleNotice = SaleNotice(result.gold, nowMs + 2_000L))
+                val customer = current.customers.first { it.id == customerId }
+                mutableState.value = result.state.copy(
+                    saleNotice = SaleNotice(result.gold, nowMs + 2_000L),
+                    departures = current.departures + depart(customer, CustomerMood.HAPPY, nowMs),
+                )
                 cancelQualityJob(result.cauldron, "potion sold")
                 Log.d(
                     TAG,
@@ -581,6 +590,8 @@ internal class GameViewModel(
                             order = Order(pickPotion()),
                             arrivalTimeMs = now,
                             patienceLimitMs = current.activeUpgrades.customerPatienceMs(),
+                            slot = (0 until MAX_CUSTOMERS).first { slot -> current.customers.none { it.slot == slot } },
+                            dialogueIndex = pickDialogue(),
                         )
                         mutableState.value = current.copy(customers = current.customers + customer)
                         Log.d(TAG, "Customer arrived: id=${customer.id}, potion=${customer.order.potion}")
@@ -618,22 +629,49 @@ internal class GameViewModel(
 
     private fun refreshPatience(now: Long) {
         val current = mutableState.value
-        if (current.customers.isEmpty()) return
+        if (current.customers.isEmpty() && current.departures.isEmpty()) return
+        val departures = current.departures.mapNotNullTo(mutableListOf()) { departure ->
+            val age = now - departure.startedAtMs
+            departure.copy(ageMs = age).takeIf { age < CUSTOMER_DEPARTURE_MS }
+        }
         val remaining = current.customers.mapNotNull { customer ->
             val patience = customer.patienceLimitMs - (now - customer.arrivalTimeMs)
             if (patience <= 0L) {
                 Log.d(TAG, "Customer patience expired, customer left: id=${customer.id}")
+                departures += depart(customer, CustomerMood.LEAVING, now)
                 null
             } else {
-                customer.copy(remainingPatienceMs = patience)
+                val updated = customer.copy(remainingPatienceMs = patience)
+                if (updated.mood == customer.mood) updated else {
+                    logMoodChange(customer, updated.mood)
+                    updated.copy(dialogueIndex = pickDialogue())
+                }
             }
         }
         val missed = current.customers.size - remaining.size
         mutableState.value = current.copy(
             customers = remaining,
+            departures = departures,
             stage = current.stage.copy(missedOrders = current.stage.missedOrders + missed),
             statistics = current.statistics.copy(missedOrders = current.statistics.missedOrders + missed),
         )
+    }
+
+    private fun pickDialogue(): Int = (0 until CUSTOMER_DIALOGUE_COUNT).random()
+
+    private fun depart(customer: Customer, mood: CustomerMood, now: Long): CustomerDeparture {
+        logMoodChange(customer, mood)
+        return CustomerDeparture(customer, mood, pickDialogue(), now)
+    }
+
+    private fun logMoodChange(customer: Customer, mood: CustomerMood) {
+        val label = "run=$stageRunId id=${customer.id}"
+        Log.d(TAG, "CUSTOMER_MOOD_CHANGED $label from=${customer.mood} to=$mood")
+        when (mood) {
+            CustomerMood.ANGRY, CustomerMood.LEAVING, CustomerMood.HAPPY ->
+                Log.d(TAG, "CUSTOMER_${mood.name} $label")
+            else -> Unit
+        }
     }
 
     private fun playTimeMs(): Long =

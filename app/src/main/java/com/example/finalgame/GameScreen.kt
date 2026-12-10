@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
@@ -172,14 +173,24 @@ private fun CounterRoom(
             .size(width * (w / 320f), height * (h / 180f))
 
         Box(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
-            Box(Modifier.size(width, height)) {
+            Box(Modifier.size(width, height).clipToBounds()) {
                 RoomBackdrop(Modifier.fillMaxSize())
                 val selected = state.cauldrons[state.selectedCauldron] as? CauldronContents.Finished
                 val running = state.phase == GamePhase.RUNNING
-                state.customers.forEachIndexed { slot, customer ->
+                state.departures.forEach { departure ->
+                    val slot = departure.customer.slot
+                    key(departure.customer.id) {
+                        DepartingActor(
+                            departure, running, width * if (slot < 2) -0.64f else 0.45f,
+                            frame(61 + slot * 74, 50, 34, 49),
+                        )
+                    }
+                }
+                state.customers.forEach { customer ->
+                    val slot = customer.slot
                     val x = 43 + slot * 74
                     key(customer.id) {
-                        CustomerFigure(slot, frame(x + 18, 50, 34, 49))
+                        CustomerActor(customer, running, frame(x + 18, 50, 34, 49))
                         val price = selected?.takeIf { it.potion == customer.order.potion }?.let {
                             state.activeUpgrades.salePrice(it.potion.price, it.quality)
                         }
@@ -193,6 +204,22 @@ private fun CounterRoom(
                     }
                 }
                 WoodenFixture(frame(0, 84, 320, 25))
+                for (slot in 0..2) {
+                    val active = state.customers.firstOrNull { it.slot == slot }
+                    val departing = state.departures.lastOrNull { it.customer.slot == slot }
+                    val mood = active?.mood ?: departing?.mood
+                    val line = active?.dialogueIndex ?: departing?.dialogueIndex
+                    if (mood != null && line != null) {
+                        Box(frame(47 + slot * 74, 85, 62, 12), contentAlignment = Alignment.Center) {
+                            Text(
+                                customerDialogue(mood, line),
+                                color = if (mood == CustomerMood.ANGRY || mood == CustomerMood.LEAVING) Warning else Ink,
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
                 WoodenFixture(frame(2, 108, 70, 70))
                 WoodenFixture(frame(248, 108, 70, 70))
                 Box(frame(268, 59, 50, 29).clickable(role = Role.Button, onClick = onBook),
@@ -242,7 +269,7 @@ private fun CounterRoom(
                     SaleRejection.NO_FINISHED_POTION -> R.string.sale_no_potion
                     else -> null
                 }
-                Box(frame(24, 89, 272, 15), contentAlignment = Alignment.Center) {
+                Box(frame(24, 98, 272, 10), contentAlignment = Alignment.Center) {
                     if (feedback != null) Text(stringResource(feedback), color = Warning)
                     else state.saleNotice?.let { Text(stringResource(R.string.sale_gain, it.gold), color = Gold) }
                 }
@@ -280,10 +307,18 @@ private fun OrderBubble(
 ) {
     val secondsLeft = (customer.remainingPatienceMs + 999L) / 1_000L
     val matches = matchingPrice != null
-    val patienceColor = if (customer.remainingPatienceMs <= 10_000L) Warning else Gold
+    val patienceColor = when (customer.mood) {
+        CustomerMood.IMPATIENT -> Color(0xFFFFE255)
+        CustomerMood.ANGRY -> Color(0xFFFF716E)
+        else -> Gold
+    }
     val bubble = RoundedCornerShape(8.dp)
     val card = Modifier.fillMaxWidth().background(WorkshopBackground, bubble).border(1.dp, PanelBorder, bubble)
-    val border = if (matches) card.border(2.dp, Gold, bubble) else card
+    val border = when {
+        customer.mood == CustomerMood.ANGRY -> card.border(2.dp, patienceColor, bubble)
+        matches -> card.border(2.dp, Gold, bubble)
+        else -> card
+    }
     Column(
         modifier = border
             .padding(8.dp),

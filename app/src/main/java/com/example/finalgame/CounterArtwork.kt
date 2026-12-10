@@ -44,7 +44,7 @@ internal fun WoodenFixture(modifier: Modifier) {
 }
 
 @Composable
-internal fun CustomerFigure(slot: Int, modifier: Modifier) {
+internal fun CustomerFigure(slot: Int, mood: CustomerMood, modifier: Modifier) {
     val coat = when (slot) {
         0 -> 0xFF7259A4
         1 -> 0xFF426C74
@@ -59,6 +59,33 @@ internal fun CustomerFigure(slot: Int, modifier: Modifier) {
         pixels(0xFF120F20, 12, 12, 2, 2)
         pixels(0xFF120F20, 18, 12, 2, 2)
         pixels(0xFFFFD484, 15, 22, 2, 5)
+        when (mood) {
+            CustomerMood.NORMAL -> pixels(0xFF533342, 14, 16, 4, 1)
+            CustomerMood.IMPATIENT -> {
+                pixels(0xFF533342, 13, 16, 6, 1)
+                pixels(0xFF7EDCF2, 21, 12, 1, 4)
+            }
+            CustomerMood.ANGRY, CustomerMood.LEAVING -> {
+                pixels(0xFF533342, 11, 10, 3, 1)
+                pixels(0xFF533342, 18, 10, 3, 1)
+                pixels(0xFF533342, 14, 15, 4, 2)
+                if (mood == CustomerMood.ANGRY) {
+                    pixels(0xFFFF716E, 24, 2, 7, 7)
+                    pixels(0xFFF4ECFF, 27, 3, 1, 3)
+                    pixels(0xFFF4ECFF, 27, 7, 1, 1)
+                }
+            }
+            CustomerMood.HAPPY -> {
+                pixels(0xFF533342, 13, 15, 6, 2)
+                pixels(0xFF533342, 14, 17, 4, 1)
+                pixels(0xFFFF80A8, 23, 2, 3, 3)
+                pixels(0xFFFF80A8, 27, 2, 3, 3)
+                pixels(0xFFFF80A8, 24, 4, 5, 2)
+                pixels(0xFFFF80A8, 25, 6, 3, 1)
+                pixels(0xFFFFD484, 4, 1, 1, 5)
+                pixels(0xFFFFD484, 2, 3, 5, 1)
+            }
+        }
     }
 }
 

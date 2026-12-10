@@ -73,7 +73,11 @@ class GameFlowInstrumentedTest {
         assertEquals(30, current.gold)
         assertEquals(1, current.statistics.sales)
         assertEquals(100, current.statistics.averageQuality)
+        assertTrue(current.customers.none { it.id == customer.id })
+        assertEquals(CustomerMood.HAPPY, current.departures.single { it.customer.id == customer.id }.mood)
         assertEquals(CauldronContents.Idle, current.cauldrons[CauldronId.ONE])
+        act { restartGame() }
+        assertTrue(current.departures.isEmpty())
     }
 
     @Test
@@ -138,6 +142,59 @@ class GameFlowInstrumentedTest {
         Thread.sleep(250)
         assertReset()
     }
+
+    @Test
+    fun moodsAndDepartureAgeUseOnlyActiveGameTime() = withGame {
+        enterStage()
+        elapse(2_000)
+        await("first customer") { it.customers.size == 1 }
+        val id = current.customers.first().id
+        elapse(12_000)
+        await("impatient") { it.customers.firstOrNull { customer -> customer.id == id }?.mood == CustomerMood.IMPATIENT }
+        val dialogue = current.customers.first { it.id == id }.dialogueIndex
+        elapse(1_000)
+        await("patience tick") { it.customers.first { customer -> customer.id == id }.remainingPatienceMs == 17_000L }
+        assertEquals(dialogue, current.customers.first { it.id == id }.dialogueIndex)
+        act { togglePause() }
+        elapse(40_000)
+        assertEquals(CustomerMood.IMPATIENT, current.customers.first { it.id == id }.mood)
+        act { togglePause() }
+        elapse(8_000)
+        await("angry") { it.customers.firstOrNull { customer -> customer.id == id }?.mood == CustomerMood.ANGRY }
+        elapse(9_000)
+        await("leaving") { it.departures.any { departure -> departure.customer.id == id } }
+        assertTrue(current.customers.none { it.id == id })
+        assertEquals(CustomerMood.LEAVING, current.departures.single { it.customer.id == id }.mood)
+        act { setForeground(false) }
+        val age = current.departures.single { it.customer.id == id }.ageMs
+        elapse(40_000)
+        assertEquals(age, current.departures.single { it.customer.id == id }.ageMs)
+        act { setForeground(true) }
+        elapse(CUSTOMER_DEPARTURE_MS)
+        await("departure cleared") { it.departures.none { departure -> departure.customer.id == id } }
+    }
+
+    @Test
+    fun expiredCustomerCannotBuyEvenWhenThePotionIsReady() = withGame {
+        enterStage()
+        elapse(2_000)
+        await("first order") { it.customers.size == 1 }
+        val id = current.customers.first().id
+        act {
+            elapse(26_000)
+            prepareHealing()
+            onBrewingAction(BrewingAction.Start(CauldronId.ONE))
+        }
+        elapse(4_000)
+        await("potion ready") { it.cauldrons[CauldronId.ONE] is CauldronContents.Finished }
+        act { repeat(6) { sellPotion(id) } }
+        assertEquals(0, current.gold)
+        assertEquals(1, current.stage.missedOrders)
+        assertEquals(SaleRejection.ORDER_UNAVAILABLE, current.saleRejection)
+        assertEquals(CustomerMood.LEAVING, current.departures.single { it.customer.id == id }.mood)
+        assertTrue(current.cauldrons[CauldronId.ONE] is CauldronContents.Finished)
+    }
+
 
     private class Fixture {
         private var timeMs = 100_000L

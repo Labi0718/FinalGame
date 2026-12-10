@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="customer_lines_normal">
+        <item>포션 하나 부탁해요.</item>
+        <item>오늘도 부탁해요.</item>
+        <item>기다리고 있을게요.</item>
+    </string-array>
+    <string-array name="customer_lines_impatient">
+        <item>아직 멀었나요?</item>
+        <item>조금 서둘러 주세요.</item>
+        <item>시간이 별로 없어요.</item>
+    </string-array>
+    <string-array name="customer_lines_angry">
+        <item>너무 오래 걸리잖아요!</item>
+        <item>이제 정말 바빠요!</item>
+        <item>더는 못 기다려요!</item>
+    </string-array>
+    <string-array name="customer_lines_leaving">
+        <item>그냥 갈게요!</item>
+        <item>이제 가야겠어요.</item>
+        <item>다른 가게로 갈래요.</item>
+    </string-array>
+    <string-array name="customer_lines_happy">
+        <item>고마워요!</item>
+        <item>딱 원하던 포션이에요!</item>
+        <item>다음에 또 올게요!</item>
+    </string-array>
+</resources>

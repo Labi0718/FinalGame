@@ -30,3 +30,27 @@
 
 - 제조 완료 상태에서 폐기 버튼이 품질 정보 아래에 놓여 에뮬레이터의 안전 영역 밖으로 내려갔습니다. 품질 정보 옆으로 이동한 뒤 최종 캡처에서 버튼이 보이는 것을 확인했습니다. 폐기 버튼 직접 터치는 이번 수동 시나리오에서 실행하지 않았습니다.
 - 최종 빌드, JVM 단위 테스트 14개, API 37 Android 테스트 6개가 통과했습니다. 회복 포션의 품질 70%에서 21골드 판매와 도감 닫기 후 타이머 재개를 확인했습니다. 최종 자료는 .gradle/Phase07-Verified-Workshop-Final.png, .gradle/Phase07-Verified-Recipes-Final.png, .gradle/Phase07-Verified-Final-AlchemistGame.log입니다.
+
+
+## 손님 감정 에셋과 검증
+
+### 교체용 PNG
+
+손님 01~03 각각에 아래 네 파일을 준비합니다. 예를 들어 01번의 기본 파일은 `workshop_customer_01_normal.png`입니다. 기존 손님 배치 기준인 34 × 49px, RGBA 8비트 투명 PNG를 유지하고 눈과 발 기준선을 네 표정에서 같은 위치에 둡니다. 퇴장 시에는 화난 표정과 웃는 표정을 재사용합니다.
+
+| 파일명 패턴 | 크기 | 표시 조건 |
+|---|---:|---|
+| `workshop_customer_{01,02,03}_normal.png` | 34 × 49px | 정상 대기 |
+| `workshop_customer_{01,02,03}_impatient.png` | 34 × 49px | 초조함 |
+| `workshop_customer_{01,02,03}_angry.png` | 34 × 49px | 분노, 인내심 소진 퇴장 |
+| `workshop_customer_{01,02,03}_happy.png` | 34 × 49px | 판매 성공 퇴장 |
+| `workshop_reaction_anger.png` | 8 × 8px | 분노한 손님의 머리 위 |
+| `workshop_reaction_heart.png` | 8 × 8px | 판매 성공 손님의 머리 위 |
+| `workshop_reaction_sparkle.png` | 6 × 6px | 판매 성공 손님의 반대쪽 머리 위 |
+
+### 처리와 문제 해결
+
+- 기존 `GameScreen.kt`의 `forEachIndexed`는 손님이 제거되면 뒤 손님을 앞으로 당깁니다. 이 방식에 퇴장 그림을 추가하면 원래 자리에서 나가는 손님과 뒤 손님이 같은 위치를 차지할 수 있어, 입장 시 빈 자리 번호를 배정하고 남아 있는 손님의 좌표를 유지했습니다. API 37에서 첫 주문 판매 직후 2·3번 손님이 원래 자리를 유지하는 것을 확인했습니다.
+- `GameViewModel.refreshPatience`와 판매 확정 직후에만 감정 전환을 기록하고 대사를 한 번 선택합니다. 퇴장 표시는 주문 목록에 들어가지 않으며 기존 100ms 갱신에서 경과 게임 시간을 공유합니다. 일시정지·백그라운드에선 시간이 고정되며 스테이지 종료·재시작에서는 상태가 정리됩니다. 분노 흔들림은 Compose에서 한 번만 재생합니다.
+- 빌드 성공. JVM 테스트 15개, 연결된 API 37 테스트 8개 통과. 경계값, 대사 유지, 일시정지·백그라운드, 만료 직전/직후 판매, 퇴장 중 중복 판매와 재시작을 검증했습니다.
+- 에뮬레이터 플레이에서 방어 포션 판매(품질 80%, 40골드)와 구매·초조·분노·만료 이탈 로그를 확인했습니다. 정적 캡처와 원본 로그는 `.gradle/Phase07-Reaction-*.png`, `.gradle/Phase07-Reaction-AlchemistGame.log`에 보존했습니다. 흔들림 진폭·프레임 시간 및 추가 화면 크기는 별도 측정하지 않았습니다.

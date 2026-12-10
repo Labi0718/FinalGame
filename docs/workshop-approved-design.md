@@ -35,3 +35,13 @@
 - 첫 캡처에서 완성 포션 아이콘이 포션 이름과 겹쳤습니다. 아이콘의 시각적 위치를 5px 위로 옮겼으며, 터치 범위는 유지했습니다. 주문 말풍선에는 포션명도 표시해 색만으로 주문을 구별해야 하는 부담을 줄였습니다.
 - 디버그 빌드 성공. JVM 테스트 15개와 API 37 에뮬레이터 테스트 8개 통과. 새 배치에서 방어 포션 제조 및 판매(품질 80%, 40골드), 도감 터치와 타이머 재개, 일시정지 메뉴에서 게임 방법을 여는 동작을 직접 검증했습니다. 추가 실제 기기 및 접근성 글자 크기 조합은 별도 검증하지 않았습니다.
 - 로컬 기록은 `.gradle/ApprovedDesign-Before.png`(변경 전), `.gradle/ApprovedDesign-Workshop-Final.png`(겹침 수정 전), `.gradle/ApprovedVerified-Workshop-Final.png`(최종), `.gradle/ApprovedVerified-16x9.png`(16:9 기기 해상도), `.gradle/ApprovedVerified-Guide.png`, `.gradle/ApprovedVerified-Final-AlchemistGame.log`입니다. 기존 Phase 06~07 기록은 보존합니다.
+
+
+## 사용자 제작 PNG 1차 적용
+
+- 21개 파일의 이름과 해상도가 위 명세와 일치합니다. `workshop_room.png`는 320 × 180의 불투명 RGB이고 나머지는 RGBA입니다. 카운터·선반 2종, 솥·외곽선·제조 거품 각 2종, 병 2종, 재료 5종, 포션 3종, 레시피 책을 모두 적용했습니다.
+- 각 이미지의 원본 종횡비를 기준으로 렌더링 영역에 맞추고 `FilterQuality.None`으로 표시합니다. 병 위 재료는 병 중심보다 아래로 2 디자인 단위 내려 내용물이 들어 있는 위치에 맞췄습니다. 거품은 64 × 12 원본에 맞춰 솥 입구 위 y=111에서 제조 중에만 표시합니다.
+- 정제수 PNG는 12 × 12 규격이지만 완전 투명 픽셀이 0개이고 왼쪽 위 모서리의 알파가 253/255입니다. 병에 합성하면 주변 사각 영역이 보입니다. 파일을 수정하지 않고 적용했으며, 다음 원본 버전에서 물방울 바깥을 투명하게 내보내면 해소됩니다.
+- 최초 연결 테스트는 에뮬레이터가 꺼져 있어 실행되지 않았습니다. 기존 API 37 AVD를 시작한 뒤 디버그 빌드와 연결 테스트를 완료했습니다. JVM 테스트 15개와 연결 테스트 8개가 통과했습니다.
+- 2400 × 1080 에뮬레이터 캡처에서 투명 외곽과 배치, 양쪽 솥의 독립 선택과 거품, 제조 시작·취소, 완성품·품질 표시를 확인했습니다. 왼쪽 방어 포션은 품질 85%로 43G, 오른쪽 회복 포션은 품질 100%로 30G에 판매됐습니다. 책 열기·닫기와 일시정지·계속하기도 확인했습니다.
+- 증빙은 `.gradle/PixelArt-Workshop.png`, `.gradle/PixelArt-Brewing.png`, `.gradle/PixelArt-Right-Brewing.png`, `.gradle/PixelArt-Right-Finished.png`, `.gradle/PixelArt-Recipes.png`, `.gradle/PixelArt-AlchemistGame.log`, `.gradle/PixelArt-Right-AlchemistGame.log`입니다.

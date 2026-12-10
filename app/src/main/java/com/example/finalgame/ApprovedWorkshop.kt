@@ -64,7 +64,7 @@ private fun WorkshopScene(
     val selected = state.cauldrons[state.selectedCauldron]
     val canAdd = running && (selected == CauldronContents.Idle ||
         selected is CauldronContents.Preparing && selected.ingredients.size < PotionRecipe.INGREDIENT_LIMIT)
-    RoomBackdrop(Modifier.fillMaxSize())
+    PixelArt(R.drawable.workshop_room, Modifier.fillMaxSize())
     state.departures.forEach { departure ->
         val slot = departure.customer.slot
         key(departure.customer.id) {
@@ -76,9 +76,9 @@ private fun WorkshopScene(
             CustomerActor(customer, running, area(33 + 88 * customer.slot, 34, 54, 54))
         }
     }
-    PerspectiveTable(area(0, 81, 320, 23))
-    JarShelf(area(0, 103, 85, 73))
-    JarShelf(area(235, 103, 85, 73))
+    PixelArt(R.drawable.workshop_counter, area(0, 81, 320, 23))
+    PixelArt(R.drawable.workshop_shelf_left, area(0, 103, 85, 73))
+    PixelArt(R.drawable.workshop_shelf_right, area(235, 103, 85, 73))
 
     CauldronId.entries.forEachIndexed { index, id ->
         val x = 96 + 64 * index
@@ -86,12 +86,19 @@ private fun WorkshopScene(
         val chosen = id == state.selectedCauldron
         val label = stringResource(if (chosen) R.string.workshop_cauldron_selected else R.string.workshop_cauldron, id.number)
         val vessel = area(x, 118, 64, 58)
-        WorkshopVessel(chosen, index, vessel)
+        val left = id == CauldronId.ONE
+        PixelArt(if (left) R.drawable.workshop_cauldron_left else R.drawable.workshop_cauldron_right, vessel)
+        if (chosen) {
+            PixelArt(
+                if (left) R.drawable.workshop_cauldron_outline_left else R.drawable.workshop_cauldron_outline_right,
+                vessel,
+            )
+        }
         Box(area(x + 3, 119, 58, 33).selectable(chosen, running, Role.Button) {
             onAction(BrewingAction.Select(id))
         }.semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
             if (contents is CauldronContents.Finished) {
-                PotionFigure(contents.potion, Modifier.offset(y = unit * -5).size(unit * 16))
+                PixelPotion(contents.potion, Modifier.offset(y = unit * -5).size(unit * 16))
             }
         }
         VesselReadout(grid, x, label, id, contents, state.activeUpgrades, running, onAction)
@@ -112,20 +119,20 @@ private fun WorkshopScene(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(Modifier.size(unit * 20, unit * 23), contentAlignment = Alignment.Center) {
-                        JarGlass(Modifier.fillMaxSize())
-                        IngredientFigure(ingredient, Modifier.size(unit * 12))
+                        PixelArt(R.drawable.workshop_jar_glass, Modifier.fillMaxSize())
+                        PixelIngredient(ingredient, Modifier.offset(y = unit * 2).size(unit * 12))
                     }
                     SceneText(name, 4.7f, Ink)
                 }
             } else {
-                JarGlass(area(x + 6, y + 1, 20, 23), empty = true)
+                PixelArt(R.drawable.workshop_jar_empty, area(x + 6, y + 1, 20, 23))
             }
         }
     }
     val book = stringResource(R.string.guide_recipes)
     Box(area(260, 67, 51, 32).clickable(running, role = Role.Button, onClick = onBook)
         .semantics { contentDescription = book }, contentAlignment = Alignment.Center) {
-        BookFigure(Modifier.size(unit * 45, unit * 25))
+        PixelArt(R.drawable.workshop_recipe_book, Modifier.size(unit * 45, unit * 25))
     }
 
     state.customers.forEach { customer ->
@@ -145,7 +152,7 @@ private fun WorkshopScene(
         Box(area(center + 5, 28, 26, 26).background(Parchment, bubbleShape).border(unit, border, bubbleShape)
             .semantics { contentDescription = potion }, contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                PotionFigure(customer.order.potion, Modifier.size(unit * 14))
+                PixelPotion(customer.order.potion, Modifier.size(unit * 14))
                 SceneText(potion, 4.05f, WoodDark)
             }
         }
@@ -202,7 +209,10 @@ private fun WorkshopScene(
     }
     state.cauldrons.forEach { (id, contents) ->
         if (contents is CauldronContents.Brewing) {
-            VesselBubbles(id.ordinal, area(96 + 64 * id.ordinal, 114, 64, 58))
+            PixelArt(
+                if (id == CauldronId.ONE) R.drawable.workshop_brew_bubbles_left else R.drawable.workshop_brew_bubbles_right,
+                area(96 + 64 * id.ordinal, 111, 64, 12),
+            )
         }
     }
     WorkshopHud(grid, state, running, onPause)

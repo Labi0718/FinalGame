@@ -54,3 +54,13 @@
 - 첫 실제 캡처에서 말풍선 꼬리가 마법사의 분노 효과 일부를 덮었고, 판매 가능 가격이 얼굴 위에 놓였습니다. 말풍선을 캐릭터 중심 x+24, y=27로 옮기고 가격을 말풍선 안에 넣었습니다. 캐릭터 y=31, 인내심 게이지 y=80으로 배치하여 상반신이 더 보이도록 조정했습니다. 겹침 수정 전 `.gradle/CustomerSprites-Angry.png`, `.gradle/CustomerSprites-Three.png`와 최종 `.gradle/CustomerSprites-Final-*.png`를 보존했습니다.
 - 디버그 빌드 성공, JVM 테스트 15개와 API 37 연결 테스트 8개 통과. 인내심 경계·일시정지·재개·만료 직전 및 직후 판매, 퇴장 중 중복 판매 방지, 상태 전환 전후 외형·슬롯 유지가 자동 테스트를 통과했습니다.
 - API 37 에뮬레이터에서 캐릭터 3종 등장, 손님 3명 동시 등장, 기본·초조·분노·기쁨, 회복 포션 판매(품질 70%, 21G), 구매 및 인내심 소진 퇴장, 일시정지·재개를 확인했습니다. 캐릭터 3종 각각의 4개 표정 조합을 모두 따로 플레이하거나 애니메이션 프레임 시간과 추가 화면 크기를 측정하지는 않았습니다. 원본 로그는 `.gradle/CustomerSprites-Final-AlchemistGame.log` 및 `.gradle/CustomerSprites-AlchemistGame.log`입니다.
+
+
+## HUD V2 적용 및 검증
+
+- PNG 9개의 크기는 명세와 일치합니다. `workshop_order_bubble.png`(26×26), `workshop_patience_frame.png`(44×9), `workshop_patience_fill.png`(36×5), `workshop_reaction_heart.png`(8×8), `workshop_reaction_sparkle.png`(6×6), `workshop_hud_coin.png`(13×13), `workshop_hud_timer.png`(170×26), `workshop_hud_timer_fill.png`(142×6), `workshop_hud_pause.png`(17×17)입니다. 두 채움 이미지는 완전 불투명하며, 나머지 이미지에는 완전 투명 픽셀이 있습니다.
+- 제한 시간 프레임의 채움 영역은 프레임 내부 (14, 13), 142×6입니다. 인내심 프레임은 (4, 2), 36×5입니다. 채움 이미지를 원래 폭으로 렌더링한 뒤 왼쪽 기준으로 클리핑하므로 가로로 찌그러지지 않습니다. 단계 제목은 프레임 위에 두고, 목표 골드 및 남은 시간은 좌우 여백을 사용합니다.
+- 첫 캡처에서 판매 가격이 새 말풍선 아래의 금색 테두리 및 꼬리와 맞닿았습니다. 판매 가격을 바로 아래 별도 라벨로 옮기고 남은 시간 글자에 그림자를 추가했습니다. 원본 에셋은 수정하지 않았습니다.
+- JVM 테스트 16개와 API 37 에뮬레이터 테스트 8개 통과. 클리핑 너비 0%, 50%, 100%를 단위 테스트로 확인했습니다. 실제 0%에서 기존 로직은 바로 결과 화면으로 전환합니다.
+- API 37 에뮬레이터에서 회복·마나·방어 주문 아이콘, 인내심 감소 및 녹색·노란색·붉은색 표시, 분노 아이콘 단일 표시, 구매 시 하트·반짝이, 마나 포션 판매 후 28G 표시를 확인했습니다. 일시정지 및 재개 로그의 남은 시간은 모두 28,323ms였으며, 재개 후 스테이지 만료 로그와 결과 화면을 확인했습니다.
+- 초기 실행 증빙은 `.gradle/HudV2-Workshop.png`, `.gradle/HudV2-Half-Angry.png`, `.gradle/HudV2-Sale.png`, `.gradle/HudV2-Expired.png`, `.gradle/HudV2-AlchemistGame.log`입니다. 이번 커밋에는 이전에 작업 트리에 남아 있던 카운터 나무판 PNG와 높이 제한도 포함합니다.

@@ -14,6 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -75,6 +80,12 @@ private fun WorkshopScene(
         key(customer.id) {
             CustomerActor(customer, running, area(33 + 88 * customer.slot, 31, 54, 54))
         }
+    }
+    Box(area(6, 96, 308, 64).clipToBounds()) {
+        PixelArt(
+            R.drawable.workshop_counter_backboard,
+            Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).size(unit * 308, unit * 84),
+        )
     }
     PixelArt(R.drawable.workshop_counter, area(0, 81, 320, 23))
     PixelArt(R.drawable.workshop_shelf_left, area(0, 103, 85, 73))
@@ -149,31 +160,43 @@ private fun WorkshopScene(
         val bubbleShape = RoundedCornerShape(unit * 3)
         val border = if (customer.mood == CustomerMood.ANGRY) AlertInk else if (matchingPrice != null) Gold else WoodDark
         val canSell = running && finished != null
-        OrderTail(border, area(center + 25, 50, 8, 7))
-        Box(area(center + 24, 27, 26, 26).background(Parchment, bubbleShape).border(unit, border, bubbleShape)
-            .clickable(canSell, role = Role.Button) { onSell(customer.id) }
-            .semantics { contentDescription = potion }, contentAlignment = Alignment.Center) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                PixelPotion(customer.order.potion, Modifier.size(unit * 14))
-                SceneText(potion, 4.05f, WoodDark)
-                if (matchingPrice != null) {
-                    SceneText(stringResource(R.string.sale_ready, matchingPrice), 3.5f, WoodDark)
-                }
+        val bubble = area(center + 24, 34, 26, 26)
+        Box(bubble.clickable(canSell, role = Role.Button) { onSell(customer.id) }
+            .semantics { contentDescription = potion }) {
+            PixelArt(R.drawable.workshop_order_bubble, Modifier.fillMaxSize())
+            if (matchingPrice != null || customer.mood == CustomerMood.ANGRY) {
+                Box(Modifier.fillMaxWidth().height(unit * 21).border(unit, border, bubbleShape))
+            }
+            Column(
+                Modifier.align(Alignment.TopCenter).padding(top = unit * 2),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                PixelPotion(customer.order.potion, Modifier.size(unit * 10))
+                SceneText(potion, 3.6f, WoodDark)
+            }
+        }
+        if (matchingPrice != null) {
+            Box(area(center + 23, 60, 29, 7), contentAlignment = Alignment.Center) {
+                SceneText(stringResource(R.string.sale_ready, matchingPrice), 3.6f, Gold,
+                    Modifier.background(WoodDark, RoundedCornerShape(unit)).padding(horizontal = unit))
             }
         }
         Box(area(center - 26, 39, 50, 48).clickable(canSell, role = Role.Button) {
             onSell(customer.id)
         }.semantics { contentDescription = potion })
-        Row(
-            area(center - 22, 80, 44, 9).background(WoodDark, bubbleShape).border(unit, border, bubbleShape)
-                .padding(horizontal = unit * 2),
-            horizontalArrangement = Arrangement.spacedBy(unit),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            SceneMeter(customer.remainingPatienceMs.toFloat() / customer.patienceLimitMs, danger, Modifier.weight(1f).height(unit * 3))
-            SceneText(((customer.remainingPatienceMs + 999L) / 1_000L).toString() + "s", 4.5f, danger)
+        PixelArt(R.drawable.workshop_patience_frame, area(center - 22, 80, 44, 9))
+        PixelArt(
+            R.drawable.workshop_patience_fill,
+            area(center - 18, 82, 36, 5),
+            fill = customer.remainingPatienceMs.toFloat() / customer.patienceLimitMs,
+            colorFilter = if (customer.mood == CustomerMood.NORMAL) null else progressColorFilter(danger),
+        )
+        Box(area(center - 21, 80, 40, 9), contentAlignment = Alignment.CenterEnd) {
+            SceneText(
+                ((customer.remainingPatienceMs + 999L) / 1_000L).toString() + "s", 4.3f, Ink,
+                shadow = Shadow(Color.Black, blurRadius = 3f),
+            )
         }
-
     }
     for (slot in 0..2) {
         val customer = state.customers.firstOrNull { it.slot == slot }
@@ -205,6 +228,24 @@ private fun WorkshopScene(
             )
         }
     }
+    state.departures.filter { it.mood == CustomerMood.HAPPY }.forEach { departure ->
+        val center = 60 + departure.customer.slot * 88
+        val progress = (departure.ageMs.toFloat() / CUSTOMER_DEPARTURE_MS).coerceIn(0f, 1f)
+        PixelArt(
+            R.drawable.workshop_reaction_heart,
+            area(center + 25, 54, 8, 8).graphicsLayer {
+                translationY = -(unit * 12).toPx() * progress
+                alpha = 1f - progress
+            },
+        )
+        PixelArt(
+            R.drawable.workshop_reaction_sparkle,
+            area(center + 35, 51, 6, 6).graphicsLayer {
+                translationY = -(unit * 8).toPx() * progress
+                alpha = 1f - progress
+            },
+        )
+    }
     WorkshopHud(grid, state, running, onPause)
 }
 
@@ -217,36 +258,50 @@ private fun WorkshopHud(grid: WorkshopGrid, state: GameUiState, running: Boolean
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        CoinFigure(Modifier.size(unit * 13))
+        PixelArt(R.drawable.workshop_hud_coin, Modifier.size(unit * 13))
         SceneText("${state.gold}G", 8f, Parchment)
     }
-    Box(area(74, 1, 172, 12), contentAlignment = Alignment.Center) {
-        SceneText(stringResource(R.string.workshop_design_stage, stage.rules.number), 9f, Parchment)
+    Box(area(74, 0, 172, 8), contentAlignment = Alignment.Center) {
+        SceneText(stringResource(R.string.workshop_design_stage, stage.rules.number), 6.8f, Parchment)
     }
-    SceneMeter(
-        stage.remainingMs.toFloat() / stage.rules.durationMs, Gold,
-        area(75, 13, 170, 7).background(WoodDark, shape).border(unit, Gold, shape).padding(unit * 1.5f),
+    PixelArt(R.drawable.workshop_hud_timer, area(75, 8, 170, 26))
+    PixelArt(
+        R.drawable.workshop_hud_timer_fill,
+        area(89, 21, 142, 6),
+        fill = stage.remainingMs.toFloat() / stage.rules.durationMs,
     )
-    Row(area(75, 21, 170, 7), horizontalArrangement = Arrangement.SpaceBetween) {
+    Box(area(5, 20, 65, 8), contentAlignment = Alignment.CenterStart) {
         SceneText(stringResource(R.string.stage_goal, stage.earnedGold, stage.rules.targetGold), 4.8f, Parchment)
-        SceneText(stringResource(R.string.stage_time, (stage.remainingMs + 999L) / 1_000L), 4.8f, Parchment)
+    }
+    Box(area(249, 24, 68, 8), contentAlignment = Alignment.CenterEnd) {
+        SceneText(
+            stringResource(R.string.stage_time, (stage.remainingMs + 999L) / 1_000L), 4.8f, Parchment,
+            shadow = Shadow(Color.Black, blurRadius = 4f),
+        )
     }
     val pause = stringResource(R.string.game_pause)
     Box(area(292, 0, 28, 28).clickable(running, role = Role.Button, onClick = onPause)
         .semantics { contentDescription = pause }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(unit * 17).background(WoodDark, shape).border(unit, Gold, shape), contentAlignment = Alignment.Center) {
-            SceneText("Ⅱ", 11f, Parchment)
-        }
+        PixelArt(R.drawable.workshop_hud_pause, Modifier.size(unit * 17))
     }
 }
 
+private fun progressColorFilter(color: Color): ColorFilter = ColorFilter.colorMatrix(
+    ColorMatrix(floatArrayOf(
+        0f, color.red, 0f, 0f, 0f,
+        0f, color.green, 0f, 0f, 0f,
+        0f, color.blue, 0f, 0f, 0f,
+        0f, 0f, 0f, 1f, 0f,
+    )),
+)
+
 @Composable
 private fun WorkshopGrid.SceneText(
-    text: String, size: Float, color: Color, modifier: Modifier = Modifier,
+    text: String, size: Float, color: Color, modifier: Modifier = Modifier, shadow: Shadow? = null,
 ) {
     val font = (unit.value * size).sp
     Text(text, modifier, color = color, fontSize = font, lineHeight = font * 1.08f,
-        fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(shadow = shadow))
 }
 
 @Composable

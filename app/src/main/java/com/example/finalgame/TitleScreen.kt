@@ -59,12 +59,16 @@ internal fun TitleScreen(onStart: () -> Unit, onOpenGuide: () -> Unit, onQuit: (
 @Composable
 private fun TitleImageButton(image: Int, label: Int, width: Dp, ratio: Float, onClick: () -> Unit) {
     val description = stringResource(label)
+    val menuSound = LocalMenuSound.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.94f else 1f, label = "title press")
     Box(
         Modifier.size(width, width / ratio)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button) {
+                menuSound(SoundCue.BUTTON)
+                onClick()
+            }
             .semantics { contentDescription = description },
     ) {
         PixelArt(image, Modifier.fillMaxSize().graphicsLayer {

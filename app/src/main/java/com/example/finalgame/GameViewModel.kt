@@ -74,6 +74,13 @@ internal class GameViewModel(
 
     private val mutableState = MutableStateFlow(GameUiState())
     val state = mutableState.asStateFlow()
+    var onSound: ((SoundEvent) -> Unit)? = null
+    var onAudioReset: ((String) -> Unit)? = null
+    var onBrewAudioCancel: ((CauldronId) -> Unit)? = null
+
+    private fun sound(cue: SoundCue, cauldron: CauldronId? = null, batch: Long? = null) {
+        onSound?.invoke(SoundEvent(cue, cauldron, batch))
+    }
 
     private var spawnJob: Job? = null
     private var patienceJob: Job? = null
@@ -152,6 +159,7 @@ internal class GameViewModel(
             stage = current.stage,
             gold = current.gold,
         )
+        onAudioReset?.invoke("game exit")
         gameEnded.complete(Unit)
     }
 
@@ -174,6 +182,7 @@ internal class GameViewModel(
                     departures = current.departures + depart(customer, CustomerMood.HAPPY, nowMs),
                 )
                 cancelQualityJob(result.cauldron, "potion sold")
+                sound(SoundCue.SOLD, result.cauldron, result.batchId)
                 Log.d(
                     TAG,
                     "POTION_SOLD stage=$stageNumber orderId=$customerId cauldron=${result.cauldron.number} " +
@@ -197,6 +206,7 @@ internal class GameViewModel(
         when (val purchase = current.purchaseUpgrade(type, shownLevel)) {
             is UpgradePurchase.Bought -> {
                 mutableState.value = purchase.state
+                sound(SoundCue.UPGRADE)
                 Log.d(
                     TAG,
                     "UPGRADE_PURCHASED stage=${current.stage.rules.number} type=$type level=${purchase.level} " +
@@ -215,6 +225,7 @@ internal class GameViewModel(
         val current = mutableState.value
         if (current.phase != GamePhase.STAGE_CLEARED) return
         val rules = StageRules.all[current.stage.rules.number]
+        onAudioReset?.invoke("next stage")
         beginStage(rules, current.gold, current.workshopUpgrades, statistics = current.statistics)
     }
 
@@ -222,6 +233,7 @@ internal class GameViewModel(
     fun restartGame() {
         val current = mutableState.value
         if (current.phase == GamePhase.ENDED) return
+        onAudioReset?.invoke("game restart")
         Log.d(TAG, "GAME_RESTART stage=${current.stage.rules.number} run=$stageRunId")
         if (stageAnnounced && current.phase.isPlaying) {
             Log.d(TAG, "STAGE_END stage=${current.stage.rules.number} run=$stageRunId reason=game restart")
@@ -331,6 +343,11 @@ internal class GameViewModel(
                 playedMs = stageDeadlineMs,
             ),
         )
+        sound(when (outcome) {
+            GamePhase.STAGE_CLEARED -> SoundCue.STAGE_CLEAR
+            GamePhase.GAME_CLEARED -> SoundCue.GAME_CLEAR
+            else -> SoundCue.GAME_OVER
+        })
         return true
     }
 
@@ -380,11 +397,14 @@ internal class GameViewModel(
         when (action) {
             is BrewingAction.Select -> {
                 mutableState.value = current.copy(selectedCauldron = action.cauldron, saleRejection = null)
+                sound(SoundCue.BUTTON)
                 Log.d(TAG, "Cauldron selected: id=${action.cauldron.number}")
             }
             is BrewingAction.Add -> current.selectedCauldron?.let { addIngredient(it, action.ingredient) }
-            is BrewingAction.Reset -> clearCauldron(action.cauldron, "ingredients reset") {
-                it is CauldronContents.Preparing
+            is BrewingAction.Reset -> {
+                if (clearCauldron(action.cauldron, "ingredients reset") { it is CauldronContents.Preparing }) {
+                    sound(SoundCue.BUTTON)
+                }
             }
             is BrewingAction.Start -> startBrewing(action.cauldron)
             is BrewingAction.Cancel -> {
@@ -392,11 +412,15 @@ internal class GameViewModel(
                     it is CauldronContents.Brewing
                 }) {
                     brewingJobs[action.cauldron]?.cancel(CancellationException("player request"))
+                    onBrewAudioCancel?.invoke(action.cauldron)
+                    sound(SoundCue.BUTTON)
                 }
             }
             is BrewingAction.Discard -> {
+                val batch = (current.cauldrons[action.cauldron] as? CauldronContents.Finished)?.batchId
                 if (clearCauldron(action.cauldron, "potion discarded") { it is CauldronContents.Finished }) {
                     cancelQualityJob(action.cauldron, "potion discarded")
+                    sound(SoundCue.DISCARD, action.cauldron, batch)
                 }
             }
         }
@@ -412,6 +436,7 @@ internal class GameViewModel(
 
         val preparation = CauldronContents.Preparing(ingredients + ingredient)
         setCauldron(id, preparation)
+        sound(SoundCue.INGREDIENT, id)
         Log.d(TAG, "Ingredient added: id=${id.number}, ingredient=$ingredient")
         if (preparation.ingredients.size == PotionRecipe.INGREDIENT_LIMIT && preparation.recipe == null) {
             Log.d(TAG, "Invalid recipe: id=${id.number}, ingredients=${preparation.ingredients}")
@@ -436,6 +461,7 @@ internal class GameViewModel(
         val durationMs = mutableState.value.activeUpgrades.brewingDurationMs(recipe.durationMs)
         val brew = CauldronContents.Brewing(nextBatchId++, preparation, recipe, playTimeMs(), durationMs)
         setCauldron(id, brew)
+        sound(SoundCue.BREW_START, id, brew.batchId)
         launchBrewing(id, brew)
     }
 
@@ -495,6 +521,7 @@ internal class GameViewModel(
                 freshness = PotionFreshness(nowMs, mutableState.value.activeUpgrades.qualityHoldMs()),
             )
             setCauldron(id, finished)
+            sound(SoundCue.BREW_FINISH, id, brew.batchId)
             Log.d(TAG, "Brewing finished: id=${id.number}, batch=${brew.batchId}, potion=${brew.recipe.potion}, elapsedMs=$elapsedMs")
             if (activeSinceMs != null) startQualityJob(id, finished)
         } else if (remainingMs != brew.remainingMs) {
@@ -596,6 +623,7 @@ internal class GameViewModel(
                             appearance = CustomerAppearance.entries.random(),
                         )
                         mutableState.value = current.copy(customers = current.customers + customer)
+                        sound(SoundCue.ARRIVE)
                         Log.d(TAG, "Customer arrived: id=${customer.id}, potion=${customer.order.potion}")
                         Log.d(TAG, "CUSTOMER_APPEARANCE id=${customer.id} type=${customer.appearance}")
                     }
@@ -669,6 +697,11 @@ internal class GameViewModel(
 
     private fun logMoodChange(customer: Customer, mood: CustomerMood) {
         val label = "run=$stageRunId id=${customer.id}"
+        when (mood) {
+            CustomerMood.ANGRY -> sound(SoundCue.ANGRY)
+            CustomerMood.LEAVING -> sound(SoundCue.LEAVE)
+            else -> Unit
+        }
         Log.d(TAG, "CUSTOMER_MOOD_CHANGED $label from=${customer.mood} to=$mood")
         when (mood) {
             CustomerMood.ANGRY, CustomerMood.LEAVING, CustomerMood.HAPPY ->

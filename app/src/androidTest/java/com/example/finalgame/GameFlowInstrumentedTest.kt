@@ -208,6 +208,32 @@ class GameFlowInstrumentedTest {
     }
 
 
+    @Test
+    fun soundEventsTrackEachBatchAndDoNotRepeatOnResume() = withGame {
+        val events = java.util.concurrent.CopyOnWriteArrayList<SoundEvent>()
+        enterStage()
+        act {
+            onSound = { events += it }
+            for (id in CauldronId.entries) {
+                onBrewingAction(BrewingAction.Select(id))
+                onBrewingAction(BrewingAction.Add(Ingredient.RED_HERB))
+                onBrewingAction(BrewingAction.Add(Ingredient.PURIFIED_WATER))
+                onBrewingAction(BrewingAction.Start(id))
+            }
+            togglePause()
+            elapse(20_000)
+            togglePause()
+        }
+        assertEquals(listOf(CauldronId.ONE, CauldronId.TWO),
+            events.filter { it.cue == SoundCue.BREW_START }.map { it.cauldron })
+        elapse(4_000)
+        await("both brew finish events") { events.count { it.cue == SoundCue.BREW_FINISH } == 2 }
+        val starts = events.filter { it.cue == SoundCue.BREW_START }.map { it.cauldron to it.batch }.toSet()
+        val finishes = events.filter { it.cue == SoundCue.BREW_FINISH }.map { it.cauldron to it.batch }.toSet()
+        assertEquals(2, starts.size)
+        assertEquals(starts, finishes)
+    }
+
     private class Fixture {
         private var timeMs = 100_000L
         private val vm = GameViewModel(elapsedRealtime = { timeMs }, pickPotion = { PotionType.HEALING })

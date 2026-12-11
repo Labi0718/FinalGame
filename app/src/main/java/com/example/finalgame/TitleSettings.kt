@@ -1,6 +1,7 @@
 package com.example.finalgame
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +37,12 @@ internal class AudioSettingsStore(context: Context) {
         musicEnabled = preferences.getBoolean("music_enabled", true),
         effectsEnabled = preferences.getBoolean("effects_enabled", true),
     )
+
+    fun observe(onChange: (AudioSettings) -> Unit): () -> Unit {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> onChange(load()) }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        return { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
 
     fun save(settings: AudioSettings) {
         preferences.edit()
@@ -78,11 +85,12 @@ internal fun TitleSettingsDialog(onDismiss: () -> Unit) {
 @Composable
 private fun AudioControl(label: Int, volume: Int, enabled: Boolean, onVolume: (Int) -> Unit, onEnabled: (Boolean) -> Unit) {
     val name = stringResource(label)
-    var draft by remember(volume) { mutableFloatStateOf(volume.toFloat()) }
+    val draft = volume.toFloat()
+    val menuSound = LocalMenuSound.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(name, Modifier.weight(1f), color = Ink, style = MaterialTheme.typography.titleSmall)
         Box(
-            Modifier.size(52.dp, 48.dp).toggleable(enabled, role = Role.Switch, onValueChange = onEnabled)
+            Modifier.size(52.dp, 48.dp).toggleable(enabled, role = Role.Switch) { next -> menuSound(SoundCue.BUTTON); onEnabled(next) }
                 .semantics { contentDescription = name },
             contentAlignment = Alignment.Center,
         ) {
@@ -100,8 +108,7 @@ private fun AudioControl(label: Int, volume: Int, enabled: Boolean, onVolume: (I
         }
         Slider(
             value = draft,
-            onValueChange = { draft = it },
-            onValueChangeFinished = { onVolume(draft.roundToInt()) },
+            onValueChange = { if (it.roundToInt() != volume) onVolume(it.roundToInt()) },
             valueRange = 0f..100f,
             thumb = {},
             track = { Spacer(Modifier.fillMaxWidth().height(24.dp)) },

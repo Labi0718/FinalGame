@@ -79,8 +79,9 @@ private fun DrawScope.slices(image: ImageBitmap, sx: IntArray, dx: IntArray, sy:
 @Composable
 internal fun MenuClose(onClose: () -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.guide_close)
+    val menuSound = LocalMenuSound.current
     Box(
-        modifier.size(48.dp).clickable(role = Role.Button, onClick = onClose)
+        modifier.size(48.dp).clickable(role = Role.Button) { menuSound(SoundCue.BUTTON); onClose() }
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {

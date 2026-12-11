@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,12 +52,15 @@ private val Warning = Color(0xFFFFA990)
 @Composable
 internal fun GameRoute(
     viewModel: GameViewModel,
+    onAudioPhase: (GamePhase) -> Unit,
     recipesExpanded: Boolean,
     onExit: () -> Unit,
     onOpenGuide: () -> Unit,
     onToggleRecipes: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val menuSound = LocalMenuSound.current
+    SideEffect { onAudioPhase(state.phase) }
     var pendingExit by rememberSaveable { mutableStateOf<RunAction?>(null) }
     val requestTitle = { pendingExit = RunAction.TITLE }
     val requestRestart = { pendingExit = RunAction.RESTART }
@@ -69,7 +73,7 @@ internal fun GameRoute(
     }
     GameScreen(
         state = state,
-        onTogglePause = viewModel::togglePause,
+        onTogglePause = { menuSound(SoundCue.BUTTON); viewModel.togglePause() },
         onBrewingAction = viewModel::onBrewingAction,
         onSell = viewModel::sellPotion,
         onNextStage = viewModel::nextStage,
@@ -236,11 +240,15 @@ internal fun WorkshopButton(
         else -> MenuButtonStyle.NORMAL
     },
 ) {
+    val menuSound = LocalMenuSound.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     Box(
         modifier.defaultMinSize(minWidth = 86.dp, minHeight = 48.dp)
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) {
+                if (label != R.string.guide_recipes && label != R.string.upgrade_buy) menuSound(SoundCue.BUTTON)
+                onClick()
+            },
         contentAlignment = Alignment.Center,
         propagateMinConstraints = true,
     ) {

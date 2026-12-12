@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="9" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T11:17:29" hostname="localhost">
+  <testsuite name="com.example.finalgame.ExampleInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="0.001" timestamp="2026-12-12T11:17:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="useAppContext" classname="com.example.finalgame.ExampleInstrumentedTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.example.finalgame.GameFlowInstrumentedTest" tests="8" failures="0" errors="0" skipped="0" time="11.826" timestamp="2026-12-12T11:17:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="moodsAndDepartureAgeUseOnlyActiveGameTime" classname="com.example.finalgame.GameFlowInstrumentedTest" time="2.590" />
+    <testcase name="soundEventsTrackEachBatchAndDoNotRepeatOnResume" classname="com.example.finalgame.GameFlowInstrumentedTest" time="0.163" />
+    <testcase name="readyScreenDoesNotRunClockAndRepeatedStartOnlyStartsOneRun" classname="com.example.finalgame.GameFlowInstrumentedTest" time="2.024" />
+    <testcase name="saleAtStageCutoffCannotChangeResult" classname="com.example.finalgame.GameFlowInstrumentedTest" time="2.118" />
+    <testcase name="saleJustBeforePatienceExpiresCannotPayTwice" classname="com.example.finalgame.GameFlowInstrumentedTest" time="2.133" />
+    <testcase name="guidePauseBackgroundAndRunResetsDoNotLeakWork" classname="com.example.finalgame.GameFlowInstrumentedTest" time="0.297" />
+    <testcase name="repeatedBrewingCancellationAndLastMillisecondCancellationLeaveNoBatch" classname="com.example.finalgame.GameFlowInstrumentedTest" time="0.382" />
+    <testcase name="expiredCustomerCannotBuyEvenWhenThePotionIsReady" classname="com.example.finalgame.GameFlowInstrumentedTest" time="2.119" />
+  </testsuite>
+</testsuites>

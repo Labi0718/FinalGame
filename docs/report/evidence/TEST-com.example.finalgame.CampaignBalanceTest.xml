@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.finalgame.CampaignBalanceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:04:37.680Z" hostname="DESKTOPLABI" time="0.154">
+  <properties/>
+  <testcase name="runStatisticsRemainSeparateFromWalletAndHandleEmptyOrders" classname="com.example.finalgame.CampaignBalanceTest" time="0.065"/>
+  <testcase name="seededCampaignsCanClearAllStagesWithInteractionTime" classname="com.example.finalgame.CampaignBalanceTest" time="0.081"/>
+  <system-out><![CDATA[tapMs=400 readMs=800 hesitationMs=0 seed=7 gold=[260, 300, 490, 600, 924] sales=[7, 8, 12, 14, 21] minQuality=[100, 100, 100, 100, 100]
+tapMs=400 readMs=800 hesitationMs=0 seed=23 gold=[340, 330, 430, 520, 924] sales=[7, 8, 11, 14, 21] minQuality=[100, 100, 100, 100, 100]
+tapMs=400 readMs=800 hesitationMs=0 seed=71 gold=[270, 340, 500, 560, 946] sales=[7, 8, 12, 14, 21] minQuality=[100, 100, 100, 100, 100]
+tapMs=650 readMs=1000 hesitationMs=5400 seed=7 gold=[224, 223, 411, 429, 568] sales=[6, 6, 10, 10, 13] minQuality=[80, 75, 90, 85, 85]
+tapMs=650 readMs=1000 hesitationMs=5400 seed=23 gold=[283, 243, 390, 350, 575] sales=[6, 6, 10, 10, 13] minQuality=[85, 85, 80, 85, 85]
+tapMs=650 readMs=1000 hesitationMs=5400 seed=71 gold=[229, 291, 420, 391, 588] sales=[6, 7, 10, 10, 13] minQuality=[95, 85, 85, 85, 85]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

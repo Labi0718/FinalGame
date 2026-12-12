@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.finalgame.WorkshopProgressTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:04:37.852Z" hostname="DESKTOPLABI" time="0.003">
+  <properties/>
+  <testcase name="shopPreservesEarnedGoldAndRejectsStaleTapsAndMaxLevel" classname="com.example.finalgame.WorkshopProgressTest" time="0.0"/>
+  <testcase name="effectsApplyAdditivelyToBaseValuesAndPriceRoundsOnlyOnce" classname="com.example.finalgame.WorkshopProgressTest" time="0.0"/>
+  <testcase name="qualityGradesUseInclusiveLowerBoundaries" classname="com.example.finalgame.WorkshopProgressTest" time="0.001"/>
+  <testcase name="priceUsesQualityAndOnlyUpgradesActiveInTheStage" classname="com.example.finalgame.WorkshopProgressTest" time="0.0"/>
+  <testcase name="freshnessUsesWholeSecondsAfterHoldAndStopsAtThirtyPercent" classname="com.example.finalgame.WorkshopProgressTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

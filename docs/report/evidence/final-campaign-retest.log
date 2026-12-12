@@ -1,0 +1,1347 @@
+﻿--------- beginning of main
+12-12 20:10:29.647 17216 17216 D AlchemistAudio: AUDIO_INIT
+12-12 20:10:29.949 17216 17216 D AlchemistAudio: AUDIO_FOCUS_CHANGED request=1
+12-12 20:10:30.996 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=ARRIVE id=2 status=0
+12-12 20:10:30.996 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BUTTON id=1 status=0
+12-12 20:10:30.997 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=INGREDIENT id=3 status=0
+12-12 20:10:30.997 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BREW_START id=4 status=0
+12-12 20:10:30.997 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BREW_FINISH id=5 status=0
+12-12 20:10:30.997 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=SOLD id=6 status=0
+12-12 20:10:31.002 17216 17216 D AlchemistAudio: BGM_START track=TITLE positionMs=0
+12-12 20:10:31.005 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=ANGRY id=7 status=0
+12-12 20:10:31.005 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=LEAVE id=8 status=0
+12-12 20:10:31.005 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=DISCARD id=9 status=0
+12-12 20:10:31.005 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BOOK id=10 status=0
+12-12 20:10:31.005 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=UPGRADE id=11 status=0
+12-12 20:10:31.013 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=STAGE_CLEAR id=12 status=0
+12-12 20:10:31.013 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=GAME_CLEAR id=13 status=0
+12-12 20:10:31.013 17216 17216 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=GAME_OVER id=14 status=0
+12-12 20:10:33.321 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=1 pot=null batch=null
+12-12 20:10:33.334 17216 17216 D AlchemistAudio: BGM_STOP track=TITLE reason=no active track
+12-12 20:10:35.561 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=2 pot=null batch=null
+12-12 20:10:35.561 17216 17216 D AlchemistGame: STAGE_START stage=1 run=1 durationMs=60000 target=150
+12-12 20:10:35.561 17216 17216 D AlchemistGame: Game started: stage start button
+12-12 20:10:35.562 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=1 run=1 remainingMs=59999
+12-12 20:10:35.563 17216 17216 D AlchemistGame: JOB_TRACKED job=1c4ef24 name=stage-timer run=1
+12-12 20:10:35.564 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:10:35.564 17216 17216 D AlchemistGame: JOB_TRACKED job=b8efa8d name=Customer spawn run=1
+12-12 20:10:35.564 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:10:35.565 17216 17216 D AlchemistGame: JOB_TRACKED job=245d442 name=Customer patience run=1
+12-12 20:10:35.687 17216 17216 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 20:10:37.571 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=3 pot=null batch=null
+12-12 20:10:37.573 17216 17216 D AlchemistGame: Customer arrived: id=1, potion=HEALING
+12-12 20:10:37.573 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=1 type=ADVENTURER
+12-12 20:10:37.805 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=4 pot=null batch=null
+12-12 20:10:37.805 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:37.983 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=5 pot=1 batch=null
+12-12 20:10:37.983 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:10:38.127 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=6 pot=1 batch=null
+12-12 20:10:38.127 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:10:38.279 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=7 pot=1 batch=1
+12-12 20:10:38.280 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=1, potion=HEALING, remainingMs=4000
+12-12 20:10:38.280 17216 17216 D AlchemistGame: JOB_TRACKED job=c64e7fd name=brewing run=1 cauldron=1 batch=1
+12-12 20:10:42.282 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=8 pot=1 batch=1
+12-12 20:10:42.282 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=1, potion=HEALING, elapsedMs=4002
+12-12 20:10:42.283 17216 17216 D AlchemistGame: JOB_TRACKED job=1929284 name=quality run=1 cauldron=1 batch=1
+12-12 20:10:42.283 17216 17216 D AlchemistGame: JOB_END job=c64e7fd name=brewing run=1 cauldron=1 batch=1 outcome=completed reason=null
+12-12 20:10:42.283 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=1 run=1 quality=100 holdMs=5000 nextInMs=5998
+12-12 20:10:42.567 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=9 pot=null batch=null
+12-12 20:10:42.567 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:42.749 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=1 from=NORMAL to=HAPPY
+12-12 20:10:42.750 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=1 id=1
+12-12 20:10:42.752 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=1 run=1 reason=potion sold
+12-12 20:10:42.752 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=1 run=1 reason=potion sold
+12-12 20:10:42.752 17216 17216 D AlchemistGame: JOB_END job=1929284 name=quality run=1 cauldron=1 batch=1 outcome=cancelled reason=potion sold
+12-12 20:10:42.752 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=10 pot=1 batch=1
+12-12 20:10:42.752 17216 17216 D AlchemistGame: POTION_SOLD stage=1 orderId=1 cauldron=1 batchId=1 quality=100 goldDelta=30 totalGold=30 stageGold=30 remainingMs=52814
+12-12 20:10:45.566 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=11 pot=null batch=null
+12-12 20:10:45.566 17216 17216 D AlchemistGame: Customer arrived: id=2, potion=DEFENSE
+12-12 20:10:45.566 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=2 type=MAGE
+12-12 20:10:45.625 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=12 pot=null batch=null
+12-12 20:10:45.625 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:45.811 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=13 pot=1 batch=null
+12-12 20:10:45.811 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:10:45.956 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=14 pot=1 batch=null
+12-12 20:10:45.956 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:10:46.105 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=15 pot=1 batch=2
+12-12 20:10:46.105 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=2, potion=DEFENSE, remainingMs=6000
+12-12 20:10:46.105 17216 17216 D AlchemistGame: JOB_TRACKED job=4d76634 name=brewing run=1 cauldron=1 batch=2
+12-12 20:10:52.106 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=16 pot=1 batch=2
+12-12 20:10:52.106 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=2, potion=DEFENSE, elapsedMs=6002
+12-12 20:10:52.106 17216 17216 D AlchemistGame: JOB_TRACKED job=18045f6 name=quality run=1 cauldron=1 batch=2
+12-12 20:10:52.106 17216 17216 D AlchemistGame: JOB_END job=4d76634 name=brewing run=1 cauldron=1 batch=2 outcome=completed reason=null
+12-12 20:10:52.107 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=2 run=1 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:10:52.383 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=17 pot=null batch=null
+12-12 20:10:52.383 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:52.575 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=2 from=NORMAL to=HAPPY
+12-12 20:10:52.575 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=1 id=2
+12-12 20:10:52.576 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=2 run=1 reason=potion sold
+12-12 20:10:52.576 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=2 run=1 reason=potion sold
+12-12 20:10:52.576 17216 17216 D AlchemistGame: JOB_END job=18045f6 name=quality run=1 cauldron=1 batch=2 outcome=cancelled reason=potion sold
+12-12 20:10:52.577 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=18 pot=1 batch=2
+12-12 20:10:52.577 17216 17216 D AlchemistGame: POTION_SOLD stage=1 orderId=2 cauldron=1 batchId=2 quality=100 goldDelta=50 totalGold=80 stageGold=80 remainingMs=42986
+12-12 20:10:53.568 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=19 pot=null batch=null
+12-12 20:10:53.568 17216 17216 D AlchemistGame: Customer arrived: id=3, potion=MANA
+12-12 20:10:53.568 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=3 type=MAGE
+12-12 20:10:53.889 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=20 pot=null batch=null
+12-12 20:10:53.889 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:54.066 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=21 pot=1 batch=null
+12-12 20:10:54.066 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:10:54.208 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=22 pot=1 batch=null
+12-12 20:10:54.208 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:10:54.356 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=23 pot=1 batch=3
+12-12 20:10:54.356 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=3, potion=MANA, remainingMs=5000
+12-12 20:10:54.356 17216 17216 D AlchemistGame: JOB_TRACKED job=b47ad81 name=brewing run=1 cauldron=1 batch=3
+12-12 20:10:59.356 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=24 pot=1 batch=3
+12-12 20:10:59.356 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=3, potion=MANA, elapsedMs=5001
+12-12 20:10:59.356 17216 17216 D AlchemistGame: JOB_TRACKED job=a21e27b name=quality run=1 cauldron=1 batch=3
+12-12 20:10:59.356 17216 17216 D AlchemistGame: JOB_END job=b47ad81 name=brewing run=1 cauldron=1 batch=3 outcome=completed reason=null
+12-12 20:10:59.357 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=3 run=1 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:10:59.686 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=25 pot=null batch=null
+12-12 20:10:59.686 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:10:59.874 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=3 from=NORMAL to=HAPPY
+12-12 20:10:59.874 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=1 id=3
+12-12 20:10:59.875 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=3 run=1 reason=potion sold
+12-12 20:10:59.875 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=3 run=1 reason=potion sold
+12-12 20:10:59.875 17216 17216 D AlchemistGame: JOB_END job=a21e27b name=quality run=1 cauldron=1 batch=3 outcome=cancelled reason=potion sold
+12-12 20:10:59.875 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=26 pot=1 batch=3
+12-12 20:10:59.875 17216 17216 D AlchemistGame: POTION_SOLD stage=1 orderId=3 cauldron=1 batchId=3 quality=100 goldDelta=40 totalGold=120 stageGold=120 remainingMs=35687
+12-12 20:11:01.570 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=27 pot=null batch=null
+12-12 20:11:01.570 17216 17216 D AlchemistGame: Customer arrived: id=4, potion=MANA
+12-12 20:11:01.570 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=4 type=KNIGHT
+12-12 20:11:01.717 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=28 pot=null batch=null
+12-12 20:11:01.717 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:01.892 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=29 pot=1 batch=null
+12-12 20:11:01.892 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:11:02.036 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=30 pot=1 batch=null
+12-12 20:11:02.036 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:11:02.184 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=31 pot=1 batch=4
+12-12 20:11:02.184 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=4, potion=MANA, remainingMs=5000
+12-12 20:11:02.184 17216 17216 D AlchemistGame: JOB_TRACKED job=67490a9 name=brewing run=1 cauldron=1 batch=4
+12-12 20:11:07.187 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=32 pot=1 batch=4
+12-12 20:11:07.187 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=4, potion=MANA, elapsedMs=5002
+12-12 20:11:07.187 17216 17216 D AlchemistGame: JOB_TRACKED job=43bb160 name=quality run=1 cauldron=1 batch=4
+12-12 20:11:07.187 17216 17216 D AlchemistGame: JOB_END job=67490a9 name=brewing run=1 cauldron=1 batch=4 outcome=completed reason=null
+12-12 20:11:07.187 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=4 run=1 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:11:07.410 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=33 pot=null batch=null
+12-12 20:11:07.410 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:07.585 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=4 from=NORMAL to=HAPPY
+12-12 20:11:07.585 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=1 id=4
+12-12 20:11:07.586 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=4 run=1 reason=potion sold
+12-12 20:11:07.586 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=4 run=1 reason=potion sold
+12-12 20:11:07.586 17216 17216 D AlchemistGame: JOB_END job=43bb160 name=quality run=1 cauldron=1 batch=4 outcome=cancelled reason=potion sold
+12-12 20:11:07.586 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=34 pot=1 batch=4
+12-12 20:11:07.586 17216 17216 D AlchemistGame: POTION_SOLD stage=1 orderId=4 cauldron=1 batchId=4 quality=100 goldDelta=40 totalGold=160 stageGold=160 remainingMs=27976
+12-12 20:11:09.571 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=35 pot=null batch=null
+12-12 20:11:09.571 17216 17216 D AlchemistGame: Customer arrived: id=5, potion=DEFENSE
+12-12 20:11:09.571 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=5 type=ADVENTURER
+12-12 20:11:17.572 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=36 pot=null batch=null
+12-12 20:11:17.572 17216 17216 D AlchemistGame: Customer arrived: id=6, potion=DEFENSE
+12-12 20:11:17.572 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=6 type=ADVENTURER
+12-12 20:11:21.572 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=5 from=NORMAL to=IMPATIENT
+12-12 20:11:25.573 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=37 pot=null batch=null
+12-12 20:11:25.573 17216 17216 D AlchemistGame: Customer arrived: id=7, potion=DEFENSE
+12-12 20:11:25.573 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=7 type=MAGE
+12-12 20:11:29.591 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=6 from=NORMAL to=IMPATIENT
+12-12 20:11:30.611 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=38 pot=null batch=null
+12-12 20:11:30.611 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=1 id=5 from=IMPATIENT to=ANGRY
+12-12 20:11:30.611 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=1 id=5
+12-12 20:11:35.562 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=1 run=1 reason=stage deadline remainingMs=0
+12-12 20:11:35.563 17216 17216 D AlchemistGame: STAGE_CLEAR stage=1 run=1 gold=160 target=150 sales=4 missed=3
+12-12 20:11:35.563 17216 17216 D AlchemistGame: STAGE_END stage=1 run=1 gold=160 target=150 sales=4 missed=3 reason=deadline
+12-12 20:11:35.563 17216 17216 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=stage ended
+12-12 20:11:35.609 17216 17216 D AlchemistAudio: SFX_PLAY cue=STAGE_CLEAR stream=39 pot=null batch=null
+12-12 20:11:35.609 17216 17216 D AlchemistGame: JOB_END job=1c4ef24 name=stage-timer run=1 outcome=cancelled reason=stage deadline
+12-12 20:11:35.609 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: stage deadline
+12-12 20:11:35.609 17216 17216 D AlchemistGame: JOB_END job=b8efa8d name=Customer spawn run=1 outcome=cancelled reason=stage deadline
+12-12 20:11:35.609 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: stage deadline
+12-12 20:11:35.610 17216 17216 D AlchemistGame: JOB_END job=245d442 name=Customer patience run=1 outcome=cancelled reason=stage deadline
+12-12 20:11:36.831 17216 17216 D AlchemistAudio: BGM_START track=SHOP positionMs=0
+12-12 20:11:37.791 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=40 pot=null batch=null
+12-12 20:11:37.797 17216 17216 D AlchemistAudio: SFX_STOP cue=BUTTON stream=40 reason=next stage
+12-12 20:11:37.797 17216 17216 D AlchemistAudio: BGM_STOP track=SHOP reason=next stage
+12-12 20:11:37.818 17216 17216 D AlchemistGame: STAGE_READY stage=2 run=2
+12-12 20:11:39.923 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=41 pot=null batch=null
+12-12 20:11:39.923 17216 17216 D AlchemistGame: STAGE_START stage=2 run=2 durationMs=60000 target=200
+12-12 20:11:39.923 17216 17216 D AlchemistGame: Game started: stage start button
+12-12 20:11:39.923 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=2 run=2 remainingMs=60000
+12-12 20:11:39.924 17216 17216 D AlchemistGame: JOB_TRACKED job=507caa0 name=stage-timer run=2
+12-12 20:11:39.924 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:11:39.924 17216 17216 D AlchemistGame: JOB_TRACKED job=bce3659 name=Customer spawn run=2
+12-12 20:11:39.924 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:11:39.924 17216 17216 D AlchemistGame: JOB_TRACKED job=d32721e name=Customer patience run=2
+12-12 20:11:39.986 17216 17216 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 20:11:41.925 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=42 pot=null batch=null
+12-12 20:11:41.925 17216 17216 D AlchemistGame: Customer arrived: id=8, potion=MANA
+12-12 20:11:41.925 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=8 type=KNIGHT
+12-12 20:11:41.985 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=43 pot=null batch=null
+12-12 20:11:41.985 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:42.159 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=44 pot=1 batch=null
+12-12 20:11:42.159 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:11:42.302 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=45 pot=1 batch=null
+12-12 20:11:42.302 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:11:42.446 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=46 pot=1 batch=5
+12-12 20:11:42.447 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=5, potion=MANA, remainingMs=5000
+12-12 20:11:42.447 17216 17216 D AlchemistGame: JOB_TRACKED job=223ab46 name=brewing run=2 cauldron=1 batch=5
+12-12 20:11:47.449 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=47 pot=1 batch=5
+12-12 20:11:47.449 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=5, potion=MANA, elapsedMs=5002
+12-12 20:11:47.449 17216 17216 D AlchemistGame: JOB_TRACKED job=e8960b8 name=quality run=2 cauldron=1 batch=5
+12-12 20:11:47.449 17216 17216 D AlchemistGame: JOB_END job=223ab46 name=brewing run=2 cauldron=1 batch=5 outcome=completed reason=null
+12-12 20:11:47.450 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=5 run=2 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:11:47.745 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=48 pot=null batch=null
+12-12 20:11:47.745 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:47.916 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=8 from=NORMAL to=HAPPY
+12-12 20:11:47.916 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=2 id=8
+12-12 20:11:47.917 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=5 run=2 reason=potion sold
+12-12 20:11:47.917 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=5 run=2 reason=potion sold
+12-12 20:11:47.917 17216 17216 D AlchemistGame: JOB_END job=e8960b8 name=quality run=2 cauldron=1 batch=5 outcome=cancelled reason=potion sold
+12-12 20:11:47.917 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=49 pot=1 batch=5
+12-12 20:11:47.917 17216 17216 D AlchemistGame: POTION_SOLD stage=2 orderId=8 cauldron=1 batchId=5 quality=100 goldDelta=40 totalGold=200 stageGold=40 remainingMs=52007
+12-12 20:11:48.926 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=50 pot=null batch=null
+12-12 20:11:48.926 17216 17216 D AlchemistGame: Customer arrived: id=9, potion=DEFENSE
+12-12 20:11:48.926 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=9 type=MAGE
+12-12 20:11:49.175 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=51 pot=null batch=null
+12-12 20:11:49.175 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:49.348 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=52 pot=1 batch=null
+12-12 20:11:49.348 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:11:49.491 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=53 pot=1 batch=null
+12-12 20:11:49.491 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:11:49.639 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=54 pot=1 batch=6
+12-12 20:11:49.639 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=6, potion=DEFENSE, remainingMs=6000
+12-12 20:11:49.639 17216 17216 D AlchemistGame: JOB_TRACKED job=c349667 name=brewing run=2 cauldron=1 batch=6
+12-12 20:11:55.640 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=55 pot=1 batch=6
+12-12 20:11:55.640 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=6, potion=DEFENSE, elapsedMs=6001
+12-12 20:11:55.641 17216 17216 D AlchemistGame: JOB_TRACKED job=5e054f1 name=quality run=2 cauldron=1 batch=6
+12-12 20:11:55.641 17216 17216 D AlchemistGame: JOB_END job=c349667 name=brewing run=2 cauldron=1 batch=6 outcome=completed reason=null
+12-12 20:11:55.641 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=6 run=2 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:11:55.927 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=56 pot=null batch=null
+12-12 20:11:55.927 17216 17216 D AlchemistGame: Customer arrived: id=10, potion=DEFENSE
+12-12 20:11:55.927 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=10 type=ADVENTURER
+12-12 20:11:55.944 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=57 pot=null batch=null
+12-12 20:11:55.944 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:56.124 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=9 from=NORMAL to=HAPPY
+12-12 20:11:56.124 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=2 id=9
+12-12 20:11:56.124 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=6 run=2 reason=potion sold
+12-12 20:11:56.124 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=6 run=2 reason=potion sold
+12-12 20:11:56.124 17216 17216 D AlchemistGame: JOB_END job=5e054f1 name=quality run=2 cauldron=1 batch=6 outcome=cancelled reason=potion sold
+12-12 20:11:56.124 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=58 pot=1 batch=6
+12-12 20:11:56.124 17216 17216 D AlchemistGame: POTION_SOLD stage=2 orderId=9 cauldron=1 batchId=6 quality=100 goldDelta=50 totalGold=250 stageGold=90 remainingMs=43799
+12-12 20:11:56.320 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=59 pot=null batch=null
+12-12 20:11:56.320 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:11:56.530 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=60 pot=1 batch=null
+12-12 20:11:56.530 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:11:56.689 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=61 pot=1 batch=null
+12-12 20:11:56.689 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:11:56.836 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=62 pot=1 batch=7
+12-12 20:11:56.837 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=7, potion=DEFENSE, remainingMs=6000
+12-12 20:11:56.837 17216 17216 D AlchemistGame: JOB_TRACKED job=3102a65 name=brewing run=2 cauldron=1 batch=7
+12-12 20:12:02.839 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=63 pot=1 batch=7
+12-12 20:12:02.839 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=7, potion=DEFENSE, elapsedMs=6002
+12-12 20:12:02.839 17216 17216 D AlchemistGame: JOB_TRACKED job=dacc424 name=quality run=2 cauldron=1 batch=7
+12-12 20:12:02.839 17216 17216 D AlchemistGame: JOB_END job=3102a65 name=brewing run=2 cauldron=1 batch=7 outcome=completed reason=null
+12-12 20:12:02.839 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=7 run=2 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:12:02.928 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=64 pot=null batch=null
+12-12 20:12:02.928 17216 17216 D AlchemistGame: Customer arrived: id=11, potion=MANA
+12-12 20:12:02.928 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=11 type=KNIGHT
+12-12 20:12:02.990 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=65 pot=null batch=null
+12-12 20:12:02.990 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:03.164 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=10 from=NORMAL to=HAPPY
+12-12 20:12:03.164 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=2 id=10
+12-12 20:12:03.165 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=7 run=2 reason=potion sold
+12-12 20:12:03.165 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=7 run=2 reason=potion sold
+12-12 20:12:03.165 17216 17216 D AlchemistGame: JOB_END job=dacc424 name=quality run=2 cauldron=1 batch=7 outcome=cancelled reason=potion sold
+12-12 20:12:03.165 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=66 pot=1 batch=7
+12-12 20:12:03.165 17216 17216 D AlchemistGame: POTION_SOLD stage=2 orderId=10 cauldron=1 batchId=7 quality=100 goldDelta=50 totalGold=300 stageGold=140 remainingMs=36759
+12-12 20:12:03.339 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=67 pot=null batch=null
+12-12 20:12:03.339 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:03.512 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=68 pot=1 batch=null
+12-12 20:12:03.512 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:12:03.659 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=69 pot=1 batch=null
+12-12 20:12:03.660 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:12:03.808 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=70 pot=1 batch=8
+12-12 20:12:03.808 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=8, potion=MANA, remainingMs=5000
+12-12 20:12:03.808 17216 17216 D AlchemistGame: JOB_TRACKED job=6c38b2f name=brewing run=2 cauldron=1 batch=8
+12-12 20:12:08.808 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=71 pot=1 batch=8
+12-12 20:12:08.808 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=8, potion=MANA, elapsedMs=5001
+12-12 20:12:08.808 17216 17216 D AlchemistGame: JOB_TRACKED job=7c53217 name=quality run=2 cauldron=1 batch=8
+12-12 20:12:08.808 17216 17216 D AlchemistGame: JOB_END job=6c38b2f name=brewing run=2 cauldron=1 batch=8 outcome=completed reason=null
+12-12 20:12:08.808 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=8 run=2 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:12:09.117 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=72 pot=null batch=null
+12-12 20:12:09.117 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:09.289 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=11 from=NORMAL to=HAPPY
+12-12 20:12:09.289 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=2 id=11
+12-12 20:12:09.290 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=8 run=2 reason=potion sold
+12-12 20:12:09.290 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=8 run=2 reason=potion sold
+12-12 20:12:09.290 17216 17216 D AlchemistGame: JOB_END job=7c53217 name=quality run=2 cauldron=1 batch=8 outcome=cancelled reason=potion sold
+12-12 20:12:09.290 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=73 pot=1 batch=8
+12-12 20:12:09.290 17216 17216 D AlchemistGame: POTION_SOLD stage=2 orderId=11 cauldron=1 batchId=8 quality=100 goldDelta=40 totalGold=340 stageGold=180 remainingMs=30634
+12-12 20:12:09.932 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=74 pot=null batch=null
+12-12 20:12:09.932 17216 17216 D AlchemistGame: Customer arrived: id=12, potion=HEALING
+12-12 20:12:09.932 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=12 type=ADVENTURER
+12-12 20:12:10.021 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=75 pot=null batch=null
+12-12 20:12:10.021 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:10.204 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=76 pot=1 batch=null
+12-12 20:12:10.204 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:12:10.351 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=77 pot=1 batch=null
+12-12 20:12:10.351 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:12:10.505 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=78 pot=1 batch=9
+12-12 20:12:10.505 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=9, potion=HEALING, remainingMs=4000
+12-12 20:12:10.505 17216 17216 D AlchemistGame: JOB_TRACKED job=149d508 name=brewing run=2 cauldron=1 batch=9
+12-12 20:12:14.505 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=79 pot=1 batch=9
+12-12 20:12:14.505 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=9, potion=HEALING, elapsedMs=4001
+12-12 20:12:14.505 17216 17216 D AlchemistGame: JOB_TRACKED job=5dc70aa name=quality run=2 cauldron=1 batch=9
+12-12 20:12:14.506 17216 17216 D AlchemistGame: JOB_END job=149d508 name=brewing run=2 cauldron=1 batch=9 outcome=completed reason=null
+12-12 20:12:14.506 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=9 run=2 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:12:14.636 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=80 pot=null batch=null
+12-12 20:12:14.636 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:14.809 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=12 from=NORMAL to=HAPPY
+12-12 20:12:14.809 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=2 id=12
+12-12 20:12:14.809 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=9 run=2 reason=potion sold
+12-12 20:12:14.809 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=9 run=2 reason=potion sold
+12-12 20:12:14.809 17216 17216 D AlchemistGame: JOB_END job=5dc70aa name=quality run=2 cauldron=1 batch=9 outcome=cancelled reason=potion sold
+12-12 20:12:14.809 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=81 pot=1 batch=9
+12-12 20:12:14.809 17216 17216 D AlchemistGame: POTION_SOLD stage=2 orderId=12 cauldron=1 batchId=9 quality=100 goldDelta=30 totalGold=370 stageGold=210 remainingMs=25114
+12-12 20:12:16.933 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=82 pot=null batch=null
+12-12 20:12:16.933 17216 17216 D AlchemistGame: Customer arrived: id=13, potion=DEFENSE
+12-12 20:12:16.933 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=13 type=MAGE
+12-12 20:12:23.935 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=83 pot=null batch=null
+12-12 20:12:23.935 17216 17216 D AlchemistGame: Customer arrived: id=14, potion=DEFENSE
+12-12 20:12:23.935 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=14 type=MAGE
+12-12 20:12:28.968 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=13 from=NORMAL to=IMPATIENT
+12-12 20:12:30.937 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=84 pot=null batch=null
+12-12 20:12:30.937 17216 17216 D AlchemistGame: Customer arrived: id=15, potion=MANA
+12-12 20:12:30.937 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=15 type=MAGE
+12-12 20:12:35.990 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=14 from=NORMAL to=IMPATIENT
+12-12 20:12:37.939 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=85 pot=null batch=null
+12-12 20:12:37.939 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=2 id=13 from=IMPATIENT to=ANGRY
+12-12 20:12:37.939 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=2 id=13
+12-12 20:12:39.924 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=2 run=2 reason=stage deadline remainingMs=0
+12-12 20:12:39.924 17216 17216 D AlchemistGame: STAGE_CLEAR stage=2 run=2 gold=210 target=200 sales=5 missed=3
+12-12 20:12:39.924 17216 17216 D AlchemistGame: STAGE_END stage=2 run=2 gold=210 target=200 sales=5 missed=3 reason=deadline
+12-12 20:12:39.924 17216 17216 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=stage ended
+12-12 20:12:39.959 17216 17216 D AlchemistAudio: SFX_PLAY cue=STAGE_CLEAR stream=86 pot=null batch=null
+12-12 20:12:39.959 17216 17216 D AlchemistGame: JOB_END job=507caa0 name=stage-timer run=2 outcome=cancelled reason=stage deadline
+12-12 20:12:39.959 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: stage deadline
+12-12 20:12:39.959 17216 17216 D AlchemistGame: JOB_END job=bce3659 name=Customer spawn run=2 outcome=cancelled reason=stage deadline
+12-12 20:12:39.960 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: stage deadline
+12-12 20:12:39.960 17216 17216 D AlchemistGame: JOB_END job=d32721e name=Customer patience run=2 outcome=cancelled reason=stage deadline
+12-12 20:12:41.180 17216 17216 D AlchemistAudio: BGM_START track=SHOP positionMs=0
+12-12 20:12:42.096 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=87 pot=null batch=null
+12-12 20:12:42.101 17216 17216 D AlchemistAudio: SFX_STOP cue=BUTTON stream=87 reason=next stage
+12-12 20:12:42.101 17216 17216 D AlchemistAudio: BGM_STOP track=SHOP reason=next stage
+12-12 20:12:42.123 17216 17216 D AlchemistGame: STAGE_READY stage=3 run=3
+12-12 20:12:44.213 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=88 pot=null batch=null
+12-12 20:12:44.213 17216 17216 D AlchemistGame: STAGE_START stage=3 run=3 durationMs=75000 target=300
+12-12 20:12:44.213 17216 17216 D AlchemistGame: Game started: stage start button
+12-12 20:12:44.213 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=3 run=3 remainingMs=75000
+12-12 20:12:44.213 17216 17216 D AlchemistGame: JOB_TRACKED job=6b10ce1 name=stage-timer run=3
+12-12 20:12:44.213 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:12:44.213 17216 17216 D AlchemistGame: JOB_TRACKED job=2553a06 name=Customer spawn run=3
+12-12 20:12:44.213 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:12:44.213 17216 17216 D AlchemistGame: JOB_TRACKED job=c9bb8c7 name=Customer patience run=3
+12-12 20:12:44.281 17216 17216 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 20:12:46.215 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=89 pot=null batch=null
+12-12 20:12:46.215 17216 17216 D AlchemistGame: Customer arrived: id=16, potion=HEALING
+12-12 20:12:46.215 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=16 type=KNIGHT
+12-12 20:12:46.288 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=90 pot=null batch=null
+12-12 20:12:46.288 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:46.478 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=91 pot=1 batch=null
+12-12 20:12:46.478 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:12:46.632 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=92 pot=1 batch=null
+12-12 20:12:46.632 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:12:46.784 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=93 pot=1 batch=10
+12-12 20:12:46.784 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=10, potion=HEALING, remainingMs=4000
+12-12 20:12:46.785 17216 17216 D AlchemistGame: JOB_TRACKED job=c798dcf name=brewing run=3 cauldron=1 batch=10
+12-12 20:12:50.786 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=94 pot=1 batch=10
+12-12 20:12:50.786 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=10, potion=HEALING, elapsedMs=4001
+12-12 20:12:50.786 17216 17216 D AlchemistGame: JOB_TRACKED job=9b7ae19 name=quality run=3 cauldron=1 batch=10
+12-12 20:12:50.786 17216 17216 D AlchemistGame: JOB_END job=c798dcf name=brewing run=3 cauldron=1 batch=10 outcome=completed reason=null
+12-12 20:12:50.786 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=10 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:12:50.964 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=95 pot=null batch=null
+12-12 20:12:50.964 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:51.137 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=16 from=NORMAL to=HAPPY
+12-12 20:12:51.137 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=16
+12-12 20:12:51.137 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=10 run=3 reason=potion sold
+12-12 20:12:51.137 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=10 run=3 reason=potion sold
+12-12 20:12:51.137 17216 17216 D AlchemistGame: JOB_END job=9b7ae19 name=quality run=3 cauldron=1 batch=10 outcome=cancelled reason=potion sold
+12-12 20:12:51.138 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=96 pot=1 batch=10
+12-12 20:12:51.138 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=16 cauldron=1 batchId=10 quality=100 goldDelta=30 totalGold=400 stageGold=30 remainingMs=68076
+12-12 20:12:52.216 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=97 pot=null batch=null
+12-12 20:12:52.217 17216 17216 D AlchemistGame: Customer arrived: id=17, potion=MANA
+12-12 20:12:52.217 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=17 type=MAGE
+12-12 20:12:52.438 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=98 pot=null batch=null
+12-12 20:12:52.438 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:52.622 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=99 pot=1 batch=null
+12-12 20:12:52.622 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:12:52.779 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=100 pot=1 batch=null
+12-12 20:12:52.779 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:12:52.929 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=101 pot=1 batch=11
+12-12 20:12:52.929 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=11, potion=MANA, remainingMs=5000
+12-12 20:12:52.929 17216 17216 D AlchemistGame: JOB_TRACKED job=563513c name=brewing run=3 cauldron=1 batch=11
+12-12 20:12:57.932 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=102 pot=1 batch=11
+12-12 20:12:57.932 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=11, potion=MANA, elapsedMs=5003
+12-12 20:12:57.932 17216 17216 D AlchemistGame: JOB_TRACKED job=40629be name=quality run=3 cauldron=1 batch=11
+12-12 20:12:57.932 17216 17216 D AlchemistGame: JOB_END job=563513c name=brewing run=3 cauldron=1 batch=11 outcome=completed reason=null
+12-12 20:12:57.932 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=11 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:12:58.219 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=103 pot=null batch=null
+12-12 20:12:58.219 17216 17216 D AlchemistGame: Customer arrived: id=18, potion=DEFENSE
+12-12 20:12:58.219 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=18 type=ADVENTURER
+12-12 20:12:58.229 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=104 pot=null batch=null
+12-12 20:12:58.229 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:58.403 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=17 from=NORMAL to=HAPPY
+12-12 20:12:58.403 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=17
+12-12 20:12:58.403 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=11 run=3 reason=potion sold
+12-12 20:12:58.403 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=11 run=3 reason=potion sold
+12-12 20:12:58.403 17216 17216 D AlchemistGame: JOB_END job=40629be name=quality run=3 cauldron=1 batch=11 outcome=cancelled reason=potion sold
+12-12 20:12:58.403 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=105 pot=1 batch=11
+12-12 20:12:58.403 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=17 cauldron=1 batchId=11 quality=100 goldDelta=40 totalGold=440 stageGold=70 remainingMs=60810
+12-12 20:12:58.591 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=106 pot=null batch=null
+12-12 20:12:58.591 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:12:58.768 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=107 pot=1 batch=null
+12-12 20:12:58.768 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:12:58.911 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=108 pot=1 batch=null
+12-12 20:12:58.911 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:12:59.070 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=109 pot=1 batch=12
+12-12 20:12:59.070 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=12, potion=DEFENSE, remainingMs=6000
+12-12 20:12:59.070 17216 17216 D AlchemistGame: JOB_TRACKED job=905fa2 name=brewing run=3 cauldron=1 batch=12
+12-12 20:13:04.220 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=110 pot=null batch=null
+12-12 20:13:04.220 17216 17216 D AlchemistGame: Customer arrived: id=19, potion=HEALING
+12-12 20:13:04.220 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=19 type=ADVENTURER
+12-12 20:13:04.388 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=111 pot=null batch=null
+12-12 20:13:04.388 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:13:04.570 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=112 pot=2 batch=null
+12-12 20:13:04.570 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=RED_HERB
+12-12 20:13:04.744 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=113 pot=2 batch=null
+12-12 20:13:04.744 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:13:04.889 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=114 pot=2 batch=13
+12-12 20:13:04.889 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=13, potion=HEALING, remainingMs=4000
+12-12 20:13:04.889 17216 17216 D AlchemistGame: JOB_TRACKED job=9cba9d1 name=brewing run=3 cauldron=2 batch=13
+12-12 20:13:05.075 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=115 pot=1 batch=12
+12-12 20:13:05.075 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=12, potion=DEFENSE, elapsedMs=6005
+12-12 20:13:05.076 17216 17216 D AlchemistGame: JOB_TRACKED job=380e64b name=quality run=3 cauldron=1 batch=12
+12-12 20:13:05.076 17216 17216 D AlchemistGame: JOB_END job=905fa2 name=brewing run=3 cauldron=1 batch=12 outcome=completed reason=null
+12-12 20:13:05.076 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=12 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:13:05.352 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=116 pot=null batch=null
+12-12 20:13:05.352 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:05.534 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=18 from=NORMAL to=HAPPY
+12-12 20:13:05.534 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=18
+12-12 20:13:05.534 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=12 run=3 reason=potion sold
+12-12 20:13:05.534 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=12 run=3 reason=potion sold
+12-12 20:13:05.534 17216 17216 D AlchemistGame: JOB_END job=380e64b name=quality run=3 cauldron=1 batch=12 outcome=cancelled reason=potion sold
+12-12 20:13:05.535 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=117 pot=1 batch=12
+12-12 20:13:05.535 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=18 cauldron=1 batchId=12 quality=100 goldDelta=50 totalGold=490 stageGold=120 remainingMs=53679
+12-12 20:13:08.891 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=118 pot=2 batch=13
+12-12 20:13:08.891 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=13, potion=HEALING, elapsedMs=4001
+12-12 20:13:08.891 17216 17216 D AlchemistGame: JOB_TRACKED job=659f42e name=quality run=3 cauldron=2 batch=13
+12-12 20:13:08.891 17216 17216 D AlchemistGame: JOB_END job=9cba9d1 name=brewing run=3 cauldron=2 batch=13 outcome=completed reason=null
+12-12 20:13:08.891 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=13 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:13:09.085 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=119 pot=null batch=null
+12-12 20:13:09.085 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:13:09.258 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=19 from=NORMAL to=HAPPY
+12-12 20:13:09.258 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=19
+12-12 20:13:09.258 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=13 run=3 reason=potion sold
+12-12 20:13:09.258 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=13 run=3 reason=potion sold
+12-12 20:13:09.258 17216 17216 D AlchemistGame: JOB_END job=659f42e name=quality run=3 cauldron=2 batch=13 outcome=cancelled reason=potion sold
+12-12 20:13:09.258 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=120 pot=2 batch=13
+12-12 20:13:09.258 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=19 cauldron=2 batchId=13 quality=100 goldDelta=30 totalGold=520 stageGold=150 remainingMs=49955
+12-12 20:13:10.220 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=121 pot=null batch=null
+12-12 20:13:10.220 17216 17216 D AlchemistGame: Customer arrived: id=20, potion=HEALING
+12-12 20:13:10.220 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=20 type=ADVENTURER
+12-12 20:13:10.430 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=122 pot=null batch=null
+12-12 20:13:10.430 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:10.603 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=123 pot=1 batch=null
+12-12 20:13:10.603 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:13:10.748 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=124 pot=1 batch=null
+12-12 20:13:10.749 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:13:10.897 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=125 pot=1 batch=14
+12-12 20:13:10.897 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=14, potion=HEALING, remainingMs=4000
+12-12 20:13:10.897 17216 17216 D AlchemistGame: JOB_TRACKED job=dd0956b name=brewing run=3 cauldron=1 batch=14
+12-12 20:13:14.900 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=126 pot=1 batch=14
+12-12 20:13:14.900 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=14, potion=HEALING, elapsedMs=4003
+12-12 20:13:14.901 17216 17216 D AlchemistGame: JOB_TRACKED job=bd73455 name=quality run=3 cauldron=1 batch=14
+12-12 20:13:14.901 17216 17216 D AlchemistGame: JOB_END job=dd0956b name=brewing run=3 cauldron=1 batch=14 outcome=completed reason=null
+12-12 20:13:14.901 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=14 run=3 quality=100 holdMs=5000 nextInMs=5998
+12-12 20:13:15.001 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=127 pot=null batch=null
+12-12 20:13:15.001 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:15.191 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=20 from=NORMAL to=HAPPY
+12-12 20:13:15.191 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=20
+12-12 20:13:15.191 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=14 run=3 reason=potion sold
+12-12 20:13:15.191 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=14 run=3 reason=potion sold
+12-12 20:13:15.191 17216 17216 D AlchemistGame: JOB_END job=bd73455 name=quality run=3 cauldron=1 batch=14 outcome=cancelled reason=potion sold
+12-12 20:13:15.191 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=128 pot=1 batch=14
+12-12 20:13:15.191 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=20 cauldron=1 batchId=14 quality=100 goldDelta=30 totalGold=550 stageGold=180 remainingMs=44023
+12-12 20:13:16.222 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=129 pot=null batch=null
+12-12 20:13:16.222 17216 17216 D AlchemistGame: Customer arrived: id=21, potion=HEALING
+12-12 20:13:16.222 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=21 type=MAGE
+12-12 20:13:16.524 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=130 pot=null batch=null
+12-12 20:13:16.524 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:16.704 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=131 pot=1 batch=null
+12-12 20:13:16.704 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:13:16.851 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=132 pot=1 batch=null
+12-12 20:13:16.851 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:13:17.001 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=133 pot=1 batch=15
+12-12 20:13:17.001 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=15, potion=HEALING, remainingMs=4000
+12-12 20:13:17.001 17216 17216 D AlchemistGame: JOB_TRACKED job=1292fde name=brewing run=3 cauldron=1 batch=15
+12-12 20:13:21.002 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=134 pot=1 batch=15
+12-12 20:13:21.002 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=15, potion=HEALING, elapsedMs=4001
+12-12 20:13:21.002 17216 17216 D AlchemistGame: JOB_TRACKED job=f825c8d name=quality run=3 cauldron=1 batch=15
+12-12 20:13:21.002 17216 17216 D AlchemistGame: JOB_END job=1292fde name=brewing run=3 cauldron=1 batch=15 outcome=completed reason=null
+12-12 20:13:21.002 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=15 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:13:21.087 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=135 pot=null batch=null
+12-12 20:13:21.087 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:21.260 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=21 from=NORMAL to=HAPPY
+12-12 20:13:21.261 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=21
+12-12 20:13:21.261 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=15 run=3 reason=potion sold
+12-12 20:13:21.261 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=15 run=3 reason=potion sold
+12-12 20:13:21.261 17216 17216 D AlchemistGame: JOB_END job=f825c8d name=quality run=3 cauldron=1 batch=15 outcome=cancelled reason=potion sold
+12-12 20:13:21.262 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=136 pot=1 batch=15
+12-12 20:13:21.262 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=21 cauldron=1 batchId=15 quality=100 goldDelta=30 totalGold=580 stageGold=210 remainingMs=37953
+12-12 20:13:22.222 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=137 pot=null batch=null
+12-12 20:13:22.222 17216 17216 D AlchemistGame: Customer arrived: id=22, potion=MANA
+12-12 20:13:22.222 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=22 type=MAGE
+12-12 20:13:22.293 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=138 pot=null batch=null
+12-12 20:13:22.294 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:22.465 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=139 pot=1 batch=null
+12-12 20:13:22.465 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:13:22.607 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=140 pot=1 batch=null
+12-12 20:13:22.608 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:13:22.750 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=141 pot=1 batch=16
+12-12 20:13:22.750 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=16, potion=MANA, remainingMs=5000
+12-12 20:13:22.750 17216 17216 D AlchemistGame: JOB_TRACKED job=38d5741 name=brewing run=3 cauldron=1 batch=16
+12-12 20:13:27.752 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=142 pot=1 batch=16
+12-12 20:13:27.752 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=16, potion=MANA, elapsedMs=5001
+12-12 20:13:27.752 17216 17216 D AlchemistGame: JOB_TRACKED job=48bf63b name=quality run=3 cauldron=1 batch=16
+12-12 20:13:27.752 17216 17216 D AlchemistGame: JOB_END job=38d5741 name=brewing run=3 cauldron=1 batch=16 outcome=completed reason=null
+12-12 20:13:27.752 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=16 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:13:28.033 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=143 pot=null batch=null
+12-12 20:13:28.033 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:28.218 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=22 from=NORMAL to=HAPPY
+12-12 20:13:28.218 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=22
+12-12 20:13:28.220 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=16 run=3 reason=potion sold
+12-12 20:13:28.220 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=16 run=3 reason=potion sold
+12-12 20:13:28.221 17216 17216 D AlchemistGame: JOB_END job=48bf63b name=quality run=3 cauldron=1 batch=16 outcome=cancelled reason=potion sold
+12-12 20:13:28.221 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=144 pot=1 batch=16
+12-12 20:13:28.221 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=22 cauldron=1 batchId=16 quality=100 goldDelta=40 totalGold=620 stageGold=250 remainingMs=30995
+12-12 20:13:28.224 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=145 pot=null batch=null
+12-12 20:13:28.224 17216 17216 D AlchemistGame: Customer arrived: id=23, potion=HEALING
+12-12 20:13:28.224 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=23 type=ADVENTURER
+12-12 20:13:28.460 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=146 pot=null batch=null
+12-12 20:13:28.460 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:28.640 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=147 pot=1 batch=null
+12-12 20:13:28.640 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:13:28.797 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=148 pot=1 batch=null
+12-12 20:13:28.797 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:13:28.944 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=149 pot=1 batch=17
+12-12 20:13:28.944 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=17, potion=HEALING, remainingMs=4000
+12-12 20:13:28.944 17216 17216 D AlchemistGame: JOB_TRACKED job=137a7a8 name=brewing run=3 cauldron=1 batch=17
+12-12 20:13:32.948 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=150 pot=1 batch=17
+12-12 20:13:32.948 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=17, potion=HEALING, elapsedMs=4005
+12-12 20:13:32.948 17216 17216 D AlchemistGame: JOB_TRACKED job=de8b916 name=quality run=3 cauldron=1 batch=17
+12-12 20:13:32.948 17216 17216 D AlchemistGame: JOB_END job=137a7a8 name=brewing run=3 cauldron=1 batch=17 outcome=completed reason=null
+12-12 20:13:32.948 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=17 run=3 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:13:33.063 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=151 pot=null batch=null
+12-12 20:13:33.063 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:33.234 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=23 from=NORMAL to=HAPPY
+12-12 20:13:33.234 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=23
+12-12 20:13:33.234 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=17 run=3 reason=potion sold
+12-12 20:13:33.234 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=17 run=3 reason=potion sold
+12-12 20:13:33.234 17216 17216 D AlchemistGame: JOB_END job=de8b916 name=quality run=3 cauldron=1 batch=17 outcome=cancelled reason=potion sold
+12-12 20:13:33.234 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=152 pot=1 batch=17
+12-12 20:13:33.235 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=23 cauldron=1 batchId=17 quality=100 goldDelta=30 totalGold=650 stageGold=280 remainingMs=25979
+12-12 20:13:34.225 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=153 pot=null batch=null
+12-12 20:13:34.225 17216 17216 D AlchemistGame: Customer arrived: id=24, potion=MANA
+12-12 20:13:34.225 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=24 type=MAGE
+12-12 20:13:34.536 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=154 pot=null batch=null
+12-12 20:13:34.536 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:34.705 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=155 pot=1 batch=null
+12-12 20:13:34.705 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:13:34.848 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=156 pot=1 batch=null
+12-12 20:13:34.848 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:13:34.990 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=157 pot=1 batch=18
+12-12 20:13:34.990 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=18, potion=MANA, remainingMs=5000
+12-12 20:13:34.990 17216 17216 D AlchemistGame: JOB_TRACKED job=54caa17 name=brewing run=3 cauldron=1 batch=18
+12-12 20:13:39.992 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=158 pot=1 batch=18
+12-12 20:13:39.992 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=18, potion=MANA, elapsedMs=5002
+12-12 20:13:39.992 17216 17216 D AlchemistGame: JOB_TRACKED job=69ee121 name=quality run=3 cauldron=1 batch=18
+12-12 20:13:39.992 17216 17216 D AlchemistGame: JOB_END job=54caa17 name=brewing run=3 cauldron=1 batch=18 outcome=completed reason=null
+12-12 20:13:39.993 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=18 run=3 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:13:40.226 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=159 pot=null batch=null
+12-12 20:13:40.226 17216 17216 D AlchemistGame: Customer arrived: id=25, potion=MANA
+12-12 20:13:40.226 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=25 type=KNIGHT
+12-12 20:13:40.252 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=160 pot=null batch=null
+12-12 20:13:40.252 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:13:40.443 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=24 from=NORMAL to=HAPPY
+12-12 20:13:40.443 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=3 id=24
+12-12 20:13:40.443 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=18 run=3 reason=potion sold
+12-12 20:13:40.443 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=18 run=3 reason=potion sold
+12-12 20:13:40.443 17216 17216 D AlchemistGame: JOB_END job=69ee121 name=quality run=3 cauldron=1 batch=18 outcome=cancelled reason=potion sold
+12-12 20:13:40.443 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=161 pot=1 batch=18
+12-12 20:13:40.443 17216 17216 D AlchemistGame: POTION_SOLD stage=3 orderId=24 cauldron=1 batchId=18 quality=100 goldDelta=40 totalGold=690 stageGold=320 remainingMs=18771
+12-12 20:13:46.228 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=162 pot=null batch=null
+12-12 20:13:46.228 17216 17216 D AlchemistGame: Customer arrived: id=26, potion=DEFENSE
+12-12 20:13:46.228 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=26 type=KNIGHT
+12-12 20:13:52.230 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=25 from=NORMAL to=IMPATIENT
+12-12 20:13:52.231 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=163 pot=null batch=null
+12-12 20:13:52.231 17216 17216 D AlchemistGame: Customer arrived: id=27, potion=DEFENSE
+12-12 20:13:52.231 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=27 type=MAGE
+12-12 20:13:58.233 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=3 id=26 from=NORMAL to=IMPATIENT
+12-12 20:13:59.214 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=3 run=3 reason=stage deadline remainingMs=0
+12-12 20:13:59.214 17216 17216 D AlchemistGame: STAGE_CLEAR stage=3 run=3 gold=320 target=300 sales=9 missed=3
+12-12 20:13:59.215 17216 17216 D AlchemistGame: STAGE_END stage=3 run=3 gold=320 target=300 sales=9 missed=3 reason=deadline
+12-12 20:13:59.215 17216 17216 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=stage ended
+12-12 20:13:59.244 17216 17216 D AlchemistAudio: SFX_PLAY cue=STAGE_CLEAR stream=164 pot=null batch=null
+12-12 20:13:59.244 17216 17216 D AlchemistGame: JOB_END job=6b10ce1 name=stage-timer run=3 outcome=cancelled reason=stage deadline
+12-12 20:13:59.244 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: stage deadline
+12-12 20:13:59.244 17216 17216 D AlchemistGame: JOB_END job=2553a06 name=Customer spawn run=3 outcome=cancelled reason=stage deadline
+12-12 20:13:59.244 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: stage deadline
+12-12 20:13:59.245 17216 17216 D AlchemistGame: JOB_END job=c9bb8c7 name=Customer patience run=3 outcome=cancelled reason=stage deadline
+12-12 20:14:00.475 17216 17216 D AlchemistAudio: BGM_START track=SHOP positionMs=0
+12-12 20:14:01.537 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=165 pot=null batch=null
+12-12 20:14:01.537 17216 17216 D AlchemistAudio: SFX_STOP cue=BUTTON stream=165 reason=next stage
+12-12 20:14:01.537 17216 17216 D AlchemistAudio: BGM_STOP track=SHOP reason=next stage
+12-12 20:14:01.575 17216 17216 D AlchemistGame: STAGE_READY stage=4 run=4
+12-12 20:14:03.799 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=166 pot=null batch=null
+12-12 20:14:03.800 17216 17216 D AlchemistGame: STAGE_START stage=4 run=4 durationMs=75000 target=350
+12-12 20:14:03.800 17216 17216 D AlchemistGame: Game started: stage start button
+12-12 20:14:03.800 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=4 run=4 remainingMs=74999
+12-12 20:14:03.801 17216 17216 D AlchemistGame: JOB_TRACKED job=912d1f1 name=stage-timer run=4
+12-12 20:14:03.802 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:14:03.802 17216 17216 D AlchemistGame: JOB_TRACKED job=a6101d6 name=Customer spawn run=4
+12-12 20:14:03.802 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:14:03.802 17216 17216 D AlchemistGame: JOB_TRACKED job=b612c57 name=Customer patience run=4
+12-12 20:14:03.878 17216 17216 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 20:14:05.803 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=167 pot=null batch=null
+12-12 20:14:05.803 17216 17216 D AlchemistGame: Customer arrived: id=28, potion=DEFENSE
+12-12 20:14:05.803 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=28 type=MAGE
+12-12 20:14:06.088 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=168 pot=null batch=null
+12-12 20:14:06.088 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:06.273 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=169 pot=1 batch=null
+12-12 20:14:06.273 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:14:06.432 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=170 pot=1 batch=null
+12-12 20:14:06.432 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:14:06.621 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=171 pot=1 batch=19
+12-12 20:14:06.622 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=19, potion=DEFENSE, remainingMs=6000
+12-12 20:14:06.624 17216 17216 D AlchemistGame: JOB_TRACKED job=b41bbfe name=brewing run=4 cauldron=1 batch=19
+12-12 20:14:10.805 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=172 pot=null batch=null
+12-12 20:14:10.805 17216 17216 D AlchemistGame: Customer arrived: id=29, potion=MANA
+12-12 20:14:10.805 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=29 type=ADVENTURER
+12-12 20:14:11.035 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=173 pot=null batch=null
+12-12 20:14:11.035 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:11.232 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=174 pot=2 batch=null
+12-12 20:14:11.232 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=BLUE_MUSHROOM
+12-12 20:14:11.388 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=175 pot=2 batch=null
+12-12 20:14:11.388 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=MANA_CRYSTAL
+12-12 20:14:11.552 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=176 pot=2 batch=20
+12-12 20:14:11.552 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=20, potion=MANA, remainingMs=5000
+12-12 20:14:11.552 17216 17216 D AlchemistGame: JOB_TRACKED job=f03bc88 name=brewing run=4 cauldron=2 batch=20
+12-12 20:14:12.619 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=177 pot=1 batch=19
+12-12 20:14:12.620 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=19, potion=DEFENSE, elapsedMs=6002
+12-12 20:14:12.620 17216 17216 D AlchemistGame: JOB_TRACKED job=4150c2a name=quality run=4 cauldron=1 batch=19
+12-12 20:14:12.620 17216 17216 D AlchemistGame: JOB_END job=b41bbfe name=brewing run=4 cauldron=1 batch=19 outcome=completed reason=null
+12-12 20:14:12.620 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=19 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:12.754 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=178 pot=null batch=null
+12-12 20:14:12.754 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:12.940 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=28 from=NORMAL to=HAPPY
+12-12 20:14:12.940 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=28
+12-12 20:14:12.941 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=19 run=4 reason=potion sold
+12-12 20:14:12.941 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=19 run=4 reason=potion sold
+12-12 20:14:12.941 17216 17216 D AlchemistGame: JOB_END job=4150c2a name=quality run=4 cauldron=1 batch=19 outcome=cancelled reason=potion sold
+12-12 20:14:12.941 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=179 pot=1 batch=19
+12-12 20:14:12.941 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=28 cauldron=1 batchId=19 quality=100 goldDelta=50 totalGold=740 stageGold=50 remainingMs=65859
+12-12 20:14:15.807 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=180 pot=null batch=null
+12-12 20:14:15.807 17216 17216 D AlchemistGame: Customer arrived: id=30, potion=DEFENSE
+12-12 20:14:15.807 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=30 type=MAGE
+12-12 20:14:16.153 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=181 pot=null batch=null
+12-12 20:14:16.154 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:16.334 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=182 pot=1 batch=null
+12-12 20:14:16.335 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:14:16.493 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=183 pot=1 batch=null
+12-12 20:14:16.493 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:14:16.556 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=184 pot=2 batch=20
+12-12 20:14:16.556 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=20, potion=MANA, elapsedMs=5004
+12-12 20:14:16.556 17216 17216 D AlchemistGame: JOB_TRACKED job=d408868 name=quality run=4 cauldron=2 batch=20
+12-12 20:14:16.556 17216 17216 D AlchemistGame: JOB_END job=f03bc88 name=brewing run=4 cauldron=2 batch=20 outcome=completed reason=null
+12-12 20:14:16.556 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=20 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:16.687 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=185 pot=1 batch=21
+12-12 20:14:16.687 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=21, potion=DEFENSE, remainingMs=6000
+12-12 20:14:16.688 17216 17216 D AlchemistGame: JOB_TRACKED job=a3d0a57 name=brewing run=4 cauldron=1 batch=21
+12-12 20:14:16.976 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=186 pot=null batch=null
+12-12 20:14:16.976 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:17.193 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=29 from=NORMAL to=HAPPY
+12-12 20:14:17.194 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=29
+12-12 20:14:17.194 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=20 run=4 reason=potion sold
+12-12 20:14:17.194 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=20 run=4 reason=potion sold
+12-12 20:14:17.195 17216 17216 D AlchemistGame: JOB_END job=d408868 name=quality run=4 cauldron=2 batch=20 outcome=cancelled reason=potion sold
+12-12 20:14:17.195 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=187 pot=2 batch=20
+12-12 20:14:17.195 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=29 cauldron=2 batchId=20 quality=100 goldDelta=40 totalGold=780 stageGold=90 remainingMs=61607
+12-12 20:14:20.808 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=188 pot=null batch=null
+12-12 20:14:20.809 17216 17216 D AlchemistGame: Customer arrived: id=31, potion=MANA
+12-12 20:14:20.809 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=31 type=KNIGHT
+12-12 20:14:20.908 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=189 pot=null batch=null
+12-12 20:14:20.908 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:21.089 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=190 pot=2 batch=null
+12-12 20:14:21.089 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=BLUE_MUSHROOM
+12-12 20:14:21.241 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=191 pot=2 batch=null
+12-12 20:14:21.241 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=MANA_CRYSTAL
+12-12 20:14:21.410 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=192 pot=2 batch=22
+12-12 20:14:21.411 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=22, potion=MANA, remainingMs=5000
+12-12 20:14:21.411 17216 17216 D AlchemistGame: JOB_TRACKED job=70e8448 name=brewing run=4 cauldron=2 batch=22
+12-12 20:14:22.687 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=193 pot=1 batch=21
+12-12 20:14:22.687 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=21, potion=DEFENSE, elapsedMs=6000
+12-12 20:14:22.687 17216 17216 D AlchemistGame: JOB_TRACKED job=a030dea name=quality run=4 cauldron=1 batch=21
+12-12 20:14:22.687 17216 17216 D AlchemistGame: JOB_END job=a3d0a57 name=brewing run=4 cauldron=1 batch=21 outcome=completed reason=null
+12-12 20:14:22.687 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=21 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:22.917 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=194 pot=null batch=null
+12-12 20:14:22.917 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:23.104 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=30 from=NORMAL to=HAPPY
+12-12 20:14:23.104 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=30
+12-12 20:14:23.104 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=21 run=4 reason=potion sold
+12-12 20:14:23.104 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=21 run=4 reason=potion sold
+12-12 20:14:23.104 17216 17216 D AlchemistGame: JOB_END job=a030dea name=quality run=4 cauldron=1 batch=21 outcome=cancelled reason=potion sold
+12-12 20:14:23.105 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=195 pot=1 batch=21
+12-12 20:14:23.105 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=30 cauldron=1 batchId=21 quality=100 goldDelta=50 totalGold=830 stageGold=140 remainingMs=55696
+12-12 20:14:25.809 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=196 pot=null batch=null
+12-12 20:14:25.809 17216 17216 D AlchemistGame: Customer arrived: id=32, potion=MANA
+12-12 20:14:25.809 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=32 type=MAGE
+12-12 20:14:26.054 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=197 pot=null batch=null
+12-12 20:14:26.054 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:26.241 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=198 pot=1 batch=null
+12-12 20:14:26.242 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:14:26.437 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=199 pot=1 batch=null
+12-12 20:14:26.438 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:14:26.441 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=200 pot=2 batch=22
+12-12 20:14:26.442 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=22, potion=MANA, elapsedMs=5032
+12-12 20:14:26.442 17216 17216 D AlchemistGame: JOB_TRACKED job=c57c555 name=quality run=4 cauldron=2 batch=22
+12-12 20:14:26.442 17216 17216 D AlchemistGame: JOB_END job=70e8448 name=brewing run=4 cauldron=2 batch=22 outcome=completed reason=null
+12-12 20:14:26.442 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=22 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:26.663 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=201 pot=1 batch=23
+12-12 20:14:26.663 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=23, potion=MANA, remainingMs=5000
+12-12 20:14:26.663 17216 17216 D AlchemistGame: JOB_TRACKED job=3a6f779 name=brewing run=4 cauldron=1 batch=23
+12-12 20:14:27.021 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=202 pot=null batch=null
+12-12 20:14:27.021 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:27.209 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=31 from=NORMAL to=HAPPY
+12-12 20:14:27.209 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=31
+12-12 20:14:27.210 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=22 run=4 reason=potion sold
+12-12 20:14:27.210 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=22 run=4 reason=potion sold
+12-12 20:14:27.210 17216 17216 D AlchemistGame: JOB_END job=c57c555 name=quality run=4 cauldron=2 batch=22 outcome=cancelled reason=potion sold
+12-12 20:14:27.210 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=203 pot=2 batch=22
+12-12 20:14:27.210 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=31 cauldron=2 batchId=22 quality=100 goldDelta=40 totalGold=870 stageGold=180 remainingMs=51590
+12-12 20:14:30.593 17216 17216 D AlchemistGame: Brewing paused: id=1, remainingMs=1069, reason=guide opened
+12-12 20:14:30.593 17216 17216 D AlchemistGame: Brewing coroutine cancelled: id=1, batch=23, potion=MANA, reason=guide opened
+12-12 20:14:30.593 17216 17216 D AlchemistGame: JOB_END job=3a6f779 name=brewing run=4 cauldron=1 batch=23 outcome=cancelled reason=guide opened
+12-12 20:14:30.594 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=4 run=4 reason=guide opened remainingMs=48206
+12-12 20:14:30.594 17216 17216 D AlchemistGame: JOB_END job=912d1f1 name=stage-timer run=4 outcome=cancelled reason=guide opened
+12-12 20:14:30.594 17216 17216 D AlchemistGame: Game paused: guide opened
+12-12 20:14:30.595 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: guide opened
+12-12 20:14:30.595 17216 17216 D AlchemistGame: JOB_END job=a6101d6 name=Customer spawn run=4 outcome=cancelled reason=guide opened
+12-12 20:14:30.595 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: guide opened
+12-12 20:14:30.595 17216 17216 D AlchemistGame: JOB_END job=b612c57 name=Customer patience run=4 outcome=cancelled reason=guide opened
+12-12 20:14:30.596 17216 17216 D AlchemistAudio: SFX_PLAY cue=BOOK stream=204 pot=null batch=null
+12-12 20:14:30.606 17216 17216 D AlchemistAudio: BGM_PAUSE track=WORKSHOP positionMs=26529 reason=game paused or background
+12-12 20:14:32.352 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=205 pot=null batch=null
+12-12 20:14:32.353 17216 17216 D AlchemistGame: Game resumed: guide closed
+12-12 20:14:32.353 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=4 run=4 remainingMs=48206
+12-12 20:14:32.353 17216 17216 D AlchemistGame: JOB_TRACKED job=376a09a name=stage-timer run=4
+12-12 20:14:32.353 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:14:32.353 17216 17216 D AlchemistGame: JOB_TRACKED job=f8d7dcb name=Customer spawn run=4
+12-12 20:14:32.353 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:14:32.353 17216 17216 D AlchemistGame: JOB_TRACKED job=19499a8 name=Customer patience run=4
+12-12 20:14:32.353 17216 17216 D AlchemistGame: Brewing resumed: id=1, remainingMs=1069, reason=guide closed
+12-12 20:14:32.354 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=23, potion=MANA, remainingMs=1069
+12-12 20:14:32.354 17216 17216 D AlchemistGame: JOB_TRACKED job=306ccc1 name=brewing run=4 cauldron=1 batch=23
+12-12 20:14:32.367 17216 17216 D AlchemistAudio: BGM_RESUME track=WORKSHOP positionMs=26633
+12-12 20:14:32.570 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=206 pot=null batch=null
+12-12 20:14:32.570 17216 17216 D AlchemistGame: Customer arrived: id=33, potion=HEALING
+12-12 20:14:32.570 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=33 type=MAGE
+12-12 20:14:32.809 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=207 pot=null batch=null
+12-12 20:14:32.809 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:32.989 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=208 pot=2 batch=null
+12-12 20:14:32.989 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=RED_HERB
+12-12 20:14:33.156 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=209 pot=2 batch=null
+12-12 20:14:33.156 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:14:33.306 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=210 pot=2 batch=24
+12-12 20:14:33.306 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=24, potion=HEALING, remainingMs=4000
+12-12 20:14:33.306 17216 17216 D AlchemistGame: JOB_TRACKED job=5862da2 name=brewing run=4 cauldron=2 batch=24
+12-12 20:14:33.428 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=211 pot=1 batch=23
+12-12 20:14:33.429 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=23, potion=MANA, elapsedMs=5006
+12-12 20:14:33.429 17216 17216 D AlchemistGame: JOB_TRACKED job=60263b4 name=quality run=4 cauldron=1 batch=23
+12-12 20:14:33.429 17216 17216 D AlchemistGame: JOB_END job=306ccc1 name=brewing run=4 cauldron=1 batch=23 outcome=completed reason=null
+12-12 20:14:33.429 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=23 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:33.701 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=212 pot=null batch=null
+12-12 20:14:33.701 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:33.878 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=32 from=NORMAL to=HAPPY
+12-12 20:14:33.878 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=32
+12-12 20:14:33.878 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=23 run=4 reason=potion sold
+12-12 20:14:33.878 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=23 run=4 reason=potion sold
+12-12 20:14:33.878 17216 17216 D AlchemistGame: JOB_END job=60263b4 name=quality run=4 cauldron=1 batch=23 outcome=cancelled reason=potion sold
+12-12 20:14:33.879 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=213 pot=1 batch=23
+12-12 20:14:33.879 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=32 cauldron=1 batchId=23 quality=100 goldDelta=40 totalGold=910 stageGold=220 remainingMs=46681
+12-12 20:14:37.308 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=214 pot=2 batch=24
+12-12 20:14:37.308 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=24, potion=HEALING, elapsedMs=4002
+12-12 20:14:37.308 17216 17216 D AlchemistGame: JOB_TRACKED job=a235628 name=quality run=4 cauldron=2 batch=24
+12-12 20:14:37.308 17216 17216 D AlchemistGame: JOB_END job=5862da2 name=brewing run=4 cauldron=2 batch=24 outcome=completed reason=null
+12-12 20:14:37.308 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=24 run=4 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:14:37.542 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=215 pot=null batch=null
+12-12 20:14:37.543 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:37.571 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=216 pot=null batch=null
+12-12 20:14:37.571 17216 17216 D AlchemistGame: Customer arrived: id=34, potion=HEALING
+12-12 20:14:37.571 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=34 type=KNIGHT
+12-12 20:14:37.721 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=33 from=NORMAL to=HAPPY
+12-12 20:14:37.721 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=33
+12-12 20:14:37.721 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=24 run=4 reason=potion sold
+12-12 20:14:37.721 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=24 run=4 reason=potion sold
+12-12 20:14:37.721 17216 17216 D AlchemistGame: JOB_END job=a235628 name=quality run=4 cauldron=2 batch=24 outcome=cancelled reason=potion sold
+12-12 20:14:37.722 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=217 pot=2 batch=24
+12-12 20:14:37.722 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=33 cauldron=2 batchId=24 quality=100 goldDelta=30 totalGold=940 stageGold=250 remainingMs=42838
+12-12 20:14:37.969 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=218 pot=null batch=null
+12-12 20:14:37.969 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:38.152 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=219 pot=1 batch=null
+12-12 20:14:38.152 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:14:38.304 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=220 pot=1 batch=null
+12-12 20:14:38.304 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:14:38.453 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=221 pot=1 batch=25
+12-12 20:14:38.454 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=25, potion=HEALING, remainingMs=4000
+12-12 20:14:38.454 17216 17216 D AlchemistGame: JOB_TRACKED job=81f5bc0 name=brewing run=4 cauldron=1 batch=25
+12-12 20:14:42.456 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=222 pot=1 batch=25
+12-12 20:14:42.456 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=25, potion=HEALING, elapsedMs=4003
+12-12 20:14:42.456 17216 17216 D AlchemistGame: JOB_TRACKED job=9e7b425 name=quality run=4 cauldron=1 batch=25
+12-12 20:14:42.456 17216 17216 D AlchemistGame: JOB_END job=81f5bc0 name=brewing run=4 cauldron=1 batch=25 outcome=completed reason=null
+12-12 20:14:42.457 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=25 run=4 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:14:42.561 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=223 pot=null batch=null
+12-12 20:14:42.561 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:42.570 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=224 pot=null batch=null
+12-12 20:14:42.571 17216 17216 D AlchemistGame: Customer arrived: id=35, potion=HEALING
+12-12 20:14:42.571 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=35 type=KNIGHT
+12-12 20:14:42.740 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=34 from=NORMAL to=HAPPY
+12-12 20:14:42.740 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=34
+12-12 20:14:42.740 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=25 run=4 reason=potion sold
+12-12 20:14:42.740 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=25 run=4 reason=potion sold
+12-12 20:14:42.740 17216 17216 D AlchemistGame: JOB_END job=9e7b425 name=quality run=4 cauldron=1 batch=25 outcome=cancelled reason=potion sold
+12-12 20:14:42.740 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=225 pot=1 batch=25
+12-12 20:14:42.740 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=34 cauldron=1 batchId=25 quality=100 goldDelta=30 totalGold=970 stageGold=280 remainingMs=37820
+12-12 20:14:43.007 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=226 pot=null batch=null
+12-12 20:14:43.007 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:43.193 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=227 pot=1 batch=null
+12-12 20:14:43.193 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:14:43.356 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=228 pot=1 batch=null
+12-12 20:14:43.356 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:14:43.517 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=229 pot=1 batch=26
+12-12 20:14:43.517 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=26, potion=HEALING, remainingMs=4000
+12-12 20:14:43.518 17216 17216 D AlchemistGame: JOB_TRACKED job=26a631e name=brewing run=4 cauldron=1 batch=26
+12-12 20:14:47.518 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=230 pot=1 batch=26
+12-12 20:14:47.518 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=26, potion=HEALING, elapsedMs=4001
+12-12 20:14:47.518 17216 17216 D AlchemistGame: JOB_TRACKED job=1e75c85 name=quality run=4 cauldron=1 batch=26
+12-12 20:14:47.518 17216 17216 D AlchemistGame: JOB_END job=26a631e name=brewing run=4 cauldron=1 batch=26 outcome=completed reason=null
+12-12 20:14:47.519 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=26 run=4 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:14:47.572 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=231 pot=null batch=null
+12-12 20:14:47.572 17216 17216 D AlchemistGame: Customer arrived: id=36, potion=DEFENSE
+12-12 20:14:47.572 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=36 type=ADVENTURER
+12-12 20:14:47.658 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=232 pot=null batch=null
+12-12 20:14:47.658 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:47.842 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=35 from=NORMAL to=HAPPY
+12-12 20:14:47.842 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=35
+12-12 20:14:47.842 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=26 run=4 reason=potion sold
+12-12 20:14:47.842 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=26 run=4 reason=potion sold
+12-12 20:14:47.843 17216 17216 D AlchemistGame: JOB_END job=1e75c85 name=quality run=4 cauldron=1 batch=26 outcome=cancelled reason=potion sold
+12-12 20:14:47.844 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=233 pot=1 batch=26
+12-12 20:14:47.844 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=35 cauldron=1 batchId=26 quality=100 goldDelta=30 totalGold=1000 stageGold=310 remainingMs=32717
+12-12 20:14:48.137 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=234 pot=null batch=null
+12-12 20:14:48.138 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:48.319 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=235 pot=1 batch=null
+12-12 20:14:48.319 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:14:48.479 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=236 pot=1 batch=null
+12-12 20:14:48.479 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:14:48.643 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=237 pot=1 batch=27
+12-12 20:14:48.644 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=27, potion=DEFENSE, remainingMs=6000
+12-12 20:14:48.644 17216 17216 D AlchemistGame: JOB_TRACKED job=dffb80 name=brewing run=4 cauldron=1 batch=27
+12-12 20:14:52.573 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=238 pot=null batch=null
+12-12 20:14:52.573 17216 17216 D AlchemistGame: Customer arrived: id=37, potion=MANA
+12-12 20:14:52.573 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=37 type=KNIGHT
+12-12 20:14:52.813 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=239 pot=null batch=null
+12-12 20:14:52.813 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:14:52.994 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=240 pot=2 batch=null
+12-12 20:14:52.994 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=BLUE_MUSHROOM
+12-12 20:14:53.147 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=241 pot=2 batch=null
+12-12 20:14:53.147 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=MANA_CRYSTAL
+12-12 20:14:53.337 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=242 pot=2 batch=28
+12-12 20:14:53.337 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=28, potion=MANA, remainingMs=5000
+12-12 20:14:53.337 17216 17216 D AlchemistGame: JOB_TRACKED job=9ad7904 name=brewing run=4 cauldron=2 batch=28
+12-12 20:14:54.652 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=243 pot=1 batch=27
+12-12 20:14:54.652 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=27, potion=DEFENSE, elapsedMs=6006
+12-12 20:14:54.652 17216 17216 D AlchemistGame: JOB_TRACKED job=bd46e07 name=quality run=4 cauldron=1 batch=27
+12-12 20:14:54.652 17216 17216 D AlchemistGame: JOB_END job=dffb80 name=brewing run=4 cauldron=1 batch=27 outcome=completed reason=null
+12-12 20:14:54.652 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=27 run=4 quality=100 holdMs=5000 nextInMs=5997
+12-12 20:14:54.828 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=244 pot=null batch=null
+12-12 20:14:54.828 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:14:55.010 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=36 from=NORMAL to=HAPPY
+12-12 20:14:55.010 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=4 id=36
+12-12 20:14:55.011 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=27 run=4 reason=potion sold
+12-12 20:14:55.011 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=27 run=4 reason=potion sold
+12-12 20:14:55.011 17216 17216 D AlchemistGame: JOB_END job=bd46e07 name=quality run=4 cauldron=1 batch=27 outcome=cancelled reason=potion sold
+12-12 20:14:55.012 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=245 pot=1 batch=27
+12-12 20:14:55.012 17216 17216 D AlchemistGame: POTION_SOLD stage=4 orderId=36 cauldron=1 batchId=27 quality=100 goldDelta=50 totalGold=1050 stageGold=360 remainingMs=25549
+12-12 20:14:57.574 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=246 pot=null batch=null
+12-12 20:14:57.574 17216 17216 D AlchemistGame: Customer arrived: id=38, potion=DEFENSE
+12-12 20:14:57.574 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=38 type=MAGE
+12-12 20:14:58.337 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=247 pot=2 batch=28
+12-12 20:14:58.337 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=28, potion=MANA, elapsedMs=5000
+12-12 20:14:58.337 17216 17216 D AlchemistGame: JOB_TRACKED job=3401c6 name=quality run=4 cauldron=2 batch=28
+12-12 20:14:58.337 17216 17216 D AlchemistGame: JOB_END job=9ad7904 name=brewing run=4 cauldron=2 batch=28 outcome=completed reason=null
+12-12 20:14:58.337 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=28 run=4 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:15:02.576 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=248 pot=null batch=null
+12-12 20:15:02.576 17216 17216 D AlchemistGame: Customer arrived: id=39, potion=DEFENSE
+12-12 20:15:02.576 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=39 type=KNIGHT
+12-12 20:15:04.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=100->95 ageMs=6001 salePrice=38
+12-12 20:15:04.658 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=37 from=NORMAL to=IMPATIENT
+12-12 20:15:05.341 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=95->90 ageMs=7003 salePrice=36
+12-12 20:15:06.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=90->85 ageMs=8002 salePrice=34
+12-12 20:15:07.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=85->80 ageMs=9002 salePrice=32
+12-12 20:15:08.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=80->75 ageMs=10002 salePrice=30
+12-12 20:15:09.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=75->70 ageMs=11002 salePrice=28
+12-12 20:15:09.656 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=38 from=NORMAL to=IMPATIENT
+12-12 20:15:10.338 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=70->65 ageMs=12001 salePrice=26
+12-12 20:15:11.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=65->60 ageMs=13001 salePrice=24
+12-12 20:15:12.340 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=60->55 ageMs=14003 salePrice=22
+12-12 20:15:13.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=55->50 ageMs=15001 salePrice=20
+12-12 20:15:13.629 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=249 pot=null batch=null
+12-12 20:15:13.629 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=37 from=IMPATIENT to=ANGRY
+12-12 20:15:13.629 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=4 id=37
+12-12 20:15:14.341 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=50->45 ageMs=16004 salePrice=18
+12-12 20:15:14.645 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=39 from=NORMAL to=IMPATIENT
+12-12 20:15:15.340 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=45->40 ageMs=17002 salePrice=16
+12-12 20:15:16.340 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=40->35 ageMs=18002 salePrice=14
+12-12 20:15:17.339 17216 17216 D AlchemistGame: QUALITY_DECREASE id=2 batch=28 quality=35->30 ageMs=19002 salePrice=12
+12-12 20:15:17.339 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=28 run=4 reason=minimum quality
+12-12 20:15:17.339 17216 17216 D AlchemistGame: JOB_END job=3401c6 name=quality run=4 cauldron=2 batch=28 outcome=completed reason=null
+12-12 20:15:18.619 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=250 pot=null batch=null
+12-12 20:15:18.620 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=4 id=38 from=IMPATIENT to=ANGRY
+12-12 20:15:18.620 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=4 id=38
+12-12 20:15:20.561 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=4 run=4 reason=stage deadline remainingMs=0
+12-12 20:15:20.561 17216 17216 D AlchemistGame: STAGE_CLEAR stage=4 run=4 gold=360 target=350 sales=9 missed=3
+12-12 20:15:20.561 17216 17216 D AlchemistGame: STAGE_END stage=4 run=4 gold=360 target=350 sales=9 missed=3 reason=deadline
+12-12 20:15:20.562 17216 17216 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=stage ended
+12-12 20:15:20.590 17216 17216 D AlchemistAudio: SFX_PLAY cue=STAGE_CLEAR stream=251 pot=null batch=null
+12-12 20:15:20.590 17216 17216 D AlchemistGame: JOB_END job=376a09a name=stage-timer run=4 outcome=cancelled reason=stage deadline
+12-12 20:15:20.591 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: stage deadline
+12-12 20:15:20.591 17216 17216 D AlchemistGame: JOB_END job=f8d7dcb name=Customer spawn run=4 outcome=cancelled reason=stage deadline
+12-12 20:15:20.591 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: stage deadline
+12-12 20:15:20.591 17216 17216 D AlchemistGame: JOB_END job=19499a8 name=Customer patience run=4 outcome=cancelled reason=stage deadline
+12-12 20:15:21.820 17216 17216 D AlchemistAudio: BGM_START track=SHOP positionMs=0
+12-12 20:15:22.925 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=252 pot=null batch=null
+12-12 20:15:22.933 17216 17216 D AlchemistAudio: SFX_STOP cue=BUTTON stream=252 reason=next stage
+12-12 20:15:22.933 17216 17216 D AlchemistAudio: BGM_STOP track=SHOP reason=next stage
+12-12 20:15:22.968 17216 17216 D AlchemistGame: STAGE_READY stage=5 run=5
+12-12 20:15:25.137 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=253 pot=null batch=null
+12-12 20:15:25.137 17216 17216 D AlchemistGame: STAGE_START stage=5 run=5 durationMs=90000 target=450
+12-12 20:15:25.137 17216 17216 D AlchemistGame: Game started: stage start button
+12-12 20:15:25.137 17216 17216 D AlchemistGame: STAGE_TIMER_START stage=5 run=5 remainingMs=90000
+12-12 20:15:25.138 17216 17216 D AlchemistGame: JOB_TRACKED job=e2a8299 name=stage-timer run=5
+12-12 20:15:25.138 17216 17216 D AlchemistGame: Customer spawn coroutine started
+12-12 20:15:25.138 17216 17216 D AlchemistGame: JOB_TRACKED job=73a695e name=Customer spawn run=5
+12-12 20:15:25.138 17216 17216 D AlchemistGame: Customer patience coroutine started
+12-12 20:15:25.138 17216 17216 D AlchemistGame: JOB_TRACKED job=cadb13f name=Customer patience run=5
+12-12 20:15:25.199 17216 17216 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 20:15:27.140 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=254 pot=null batch=null
+12-12 20:15:27.140 17216 17216 D AlchemistGame: Customer arrived: id=40, potion=MANA
+12-12 20:15:27.140 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=40 type=KNIGHT
+12-12 20:15:27.443 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=255 pot=null batch=null
+12-12 20:15:27.443 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:27.630 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=256 pot=1 batch=null
+12-12 20:15:27.630 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:15:27.828 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=257 pot=1 batch=null
+12-12 20:15:27.828 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:15:27.998 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=258 pot=1 batch=29
+12-12 20:15:27.998 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=29, potion=MANA, remainingMs=5000
+12-12 20:15:27.998 17216 17216 D AlchemistGame: JOB_TRACKED job=4dcaf47 name=brewing run=5 cauldron=1 batch=29
+12-12 20:15:31.141 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=259 pot=null batch=null
+12-12 20:15:31.141 17216 17216 D AlchemistGame: Customer arrived: id=41, potion=HEALING
+12-12 20:15:31.141 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=41 type=KNIGHT
+12-12 20:15:31.504 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=260 pot=null batch=null
+12-12 20:15:31.504 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:31.700 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=261 pot=2 batch=null
+12-12 20:15:31.700 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=RED_HERB
+12-12 20:15:31.854 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=262 pot=2 batch=null
+12-12 20:15:31.855 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:15:32.041 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=263 pot=2 batch=30
+12-12 20:15:32.042 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=30, potion=HEALING, remainingMs=4000
+12-12 20:15:32.042 17216 17216 D AlchemistGame: JOB_TRACKED job=9ea55cc name=brewing run=5 cauldron=2 batch=30
+12-12 20:15:32.999 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=264 pot=1 batch=29
+12-12 20:15:32.999 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=29, potion=MANA, elapsedMs=5001
+12-12 20:15:32.999 17216 17216 D AlchemistGame: JOB_TRACKED job=cb1aaef name=quality run=5 cauldron=1 batch=29
+12-12 20:15:33.001 17216 17216 D AlchemistGame: JOB_END job=4dcaf47 name=brewing run=5 cauldron=1 batch=29 outcome=completed reason=null
+12-12 20:15:33.001 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=29 run=5 quality=100 holdMs=5000 nextInMs=5997
+12-12 20:15:33.453 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=265 pot=null batch=null
+12-12 20:15:33.453 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:33.642 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=40 from=NORMAL to=HAPPY
+12-12 20:15:33.642 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=40
+12-12 20:15:33.642 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=29 run=5 reason=potion sold
+12-12 20:15:33.642 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=29 run=5 reason=potion sold
+12-12 20:15:33.642 17216 17216 D AlchemistGame: JOB_END job=cb1aaef name=quality run=5 cauldron=1 batch=29 outcome=cancelled reason=potion sold
+12-12 20:15:33.642 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=266 pot=1 batch=29
+12-12 20:15:33.642 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=40 cauldron=1 batchId=29 quality=100 goldDelta=40 totalGold=1090 stageGold=40 remainingMs=81496
+12-12 20:15:35.144 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=267 pot=null batch=null
+12-12 20:15:35.144 17216 17216 D AlchemistGame: Customer arrived: id=42, potion=DEFENSE
+12-12 20:15:35.144 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=42 type=MAGE
+12-12 20:15:35.406 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=268 pot=null batch=null
+12-12 20:15:35.406 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:35.588 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=269 pot=1 batch=null
+12-12 20:15:35.588 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 20:15:35.737 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=270 pot=1 batch=null
+12-12 20:15:35.737 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:15:35.887 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=271 pot=1 batch=31
+12-12 20:15:35.888 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=31, potion=DEFENSE, remainingMs=6000
+12-12 20:15:35.888 17216 17216 D AlchemistGame: JOB_TRACKED job=4d110b0 name=brewing run=5 cauldron=1 batch=31
+12-12 20:15:36.042 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=272 pot=2 batch=30
+12-12 20:15:36.042 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=30, potion=HEALING, elapsedMs=4001
+12-12 20:15:36.042 17216 17216 D AlchemistGame: JOB_TRACKED job=f33f412 name=quality run=5 cauldron=2 batch=30
+12-12 20:15:36.042 17216 17216 D AlchemistGame: JOB_END job=9ea55cc name=brewing run=5 cauldron=2 batch=30 outcome=completed reason=null
+12-12 20:15:36.043 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=30 run=5 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:15:36.138 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=273 pot=null batch=null
+12-12 20:15:36.138 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:36.321 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=41 from=NORMAL to=HAPPY
+12-12 20:15:36.321 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=41
+12-12 20:15:36.321 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=30 run=5 reason=potion sold
+12-12 20:15:36.321 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=30 run=5 reason=potion sold
+12-12 20:15:36.322 17216 17216 D AlchemistGame: JOB_END job=f33f412 name=quality run=5 cauldron=2 batch=30 outcome=cancelled reason=potion sold
+12-12 20:15:36.322 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=274 pot=2 batch=30
+12-12 20:15:36.322 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=41 cauldron=2 batchId=30 quality=100 goldDelta=30 totalGold=1120 stageGold=70 remainingMs=78817
+12-12 20:15:39.144 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=275 pot=null batch=null
+12-12 20:15:39.144 17216 17216 D AlchemistGame: Customer arrived: id=43, potion=DEFENSE
+12-12 20:15:39.144 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=43 type=KNIGHT
+12-12 20:15:39.261 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=276 pot=null batch=null
+12-12 20:15:39.261 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:39.440 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=277 pot=2 batch=null
+12-12 20:15:39.440 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=IRON_ORE
+12-12 20:15:39.595 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=278 pot=2 batch=null
+12-12 20:15:39.595 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:15:39.742 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=279 pot=2 batch=32
+12-12 20:15:39.743 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=32, potion=DEFENSE, remainingMs=6000
+12-12 20:15:39.743 17216 17216 D AlchemistGame: JOB_TRACKED job=447d0d5 name=brewing run=5 cauldron=2 batch=32
+12-12 20:15:41.889 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=280 pot=1 batch=31
+12-12 20:15:41.889 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=31, potion=DEFENSE, elapsedMs=6001
+12-12 20:15:41.889 17216 17216 D AlchemistGame: JOB_TRACKED job=10badaf name=quality run=5 cauldron=1 batch=31
+12-12 20:15:41.889 17216 17216 D AlchemistGame: JOB_END job=4d110b0 name=brewing run=5 cauldron=1 batch=31 outcome=completed reason=null
+12-12 20:15:41.889 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=31 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:15:42.018 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=281 pot=null batch=null
+12-12 20:15:42.018 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:42.192 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=42 from=NORMAL to=HAPPY
+12-12 20:15:42.192 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=42
+12-12 20:15:42.192 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=31 run=5 reason=potion sold
+12-12 20:15:42.192 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=31 run=5 reason=potion sold
+12-12 20:15:42.192 17216 17216 D AlchemistGame: JOB_END job=10badaf name=quality run=5 cauldron=1 batch=31 outcome=cancelled reason=potion sold
+12-12 20:15:42.193 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=282 pot=1 batch=31
+12-12 20:15:42.193 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=42 cauldron=1 batchId=31 quality=100 goldDelta=50 totalGold=1170 stageGold=120 remainingMs=72945
+12-12 20:15:43.152 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=283 pot=null batch=null
+12-12 20:15:43.152 17216 17216 D AlchemistGame: Customer arrived: id=44, potion=MANA
+12-12 20:15:43.152 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=44 type=ADVENTURER
+12-12 20:15:43.328 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=284 pot=null batch=null
+12-12 20:15:43.328 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:43.504 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=285 pot=1 batch=null
+12-12 20:15:43.504 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=BLUE_MUSHROOM
+12-12 20:15:43.653 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=286 pot=1 batch=null
+12-12 20:15:43.653 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=MANA_CRYSTAL
+12-12 20:15:43.804 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=287 pot=1 batch=33
+12-12 20:15:43.804 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=33, potion=MANA, remainingMs=5000
+12-12 20:15:43.804 17216 17216 D AlchemistGame: JOB_TRACKED job=2664804 name=brewing run=5 cauldron=1 batch=33
+12-12 20:15:45.743 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=288 pot=2 batch=32
+12-12 20:15:45.744 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=32, potion=DEFENSE, elapsedMs=6002
+12-12 20:15:45.744 17216 17216 D AlchemistGame: JOB_TRACKED job=b84b346 name=quality run=5 cauldron=2 batch=32
+12-12 20:15:45.744 17216 17216 D AlchemistGame: JOB_END job=447d0d5 name=brewing run=5 cauldron=2 batch=32 outcome=completed reason=null
+12-12 20:15:45.744 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=32 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:15:45.857 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=289 pot=null batch=null
+12-12 20:15:45.857 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:46.032 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=43 from=NORMAL to=HAPPY
+12-12 20:15:46.033 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=43
+12-12 20:15:46.033 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=32 run=5 reason=potion sold
+12-12 20:15:46.033 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=32 run=5 reason=potion sold
+12-12 20:15:46.033 17216 17216 D AlchemistGame: JOB_END job=b84b346 name=quality run=5 cauldron=2 batch=32 outcome=cancelled reason=potion sold
+12-12 20:15:46.033 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=290 pot=2 batch=32
+12-12 20:15:46.033 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=43 cauldron=2 batchId=32 quality=100 goldDelta=50 totalGold=1220 stageGold=170 remainingMs=69105
+12-12 20:15:47.154 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=291 pot=null batch=null
+12-12 20:15:47.155 17216 17216 D AlchemistGame: Customer arrived: id=45, potion=MANA
+12-12 20:15:47.155 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=45 type=ADVENTURER
+12-12 20:15:47.491 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=292 pot=null batch=null
+12-12 20:15:47.491 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:47.671 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=293 pot=2 batch=null
+12-12 20:15:47.672 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=BLUE_MUSHROOM
+12-12 20:15:47.828 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=294 pot=2 batch=null
+12-12 20:15:47.829 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=MANA_CRYSTAL
+12-12 20:15:48.001 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=295 pot=2 batch=34
+12-12 20:15:48.001 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=34, potion=MANA, remainingMs=5000
+12-12 20:15:48.002 17216 17216 D AlchemistGame: JOB_TRACKED job=c94b0d9 name=brewing run=5 cauldron=2 batch=34
+12-12 20:15:48.805 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=296 pot=1 batch=33
+12-12 20:15:48.805 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=33, potion=MANA, elapsedMs=5002
+12-12 20:15:48.805 17216 17216 D AlchemistGame: JOB_TRACKED job=1131050 name=quality run=5 cauldron=1 batch=33
+12-12 20:15:48.806 17216 17216 D AlchemistGame: JOB_END job=2664804 name=brewing run=5 cauldron=1 batch=33 outcome=completed reason=null
+12-12 20:15:48.806 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=33 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:15:49.134 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=297 pot=null batch=null
+12-12 20:15:49.134 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:49.317 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=44 from=NORMAL to=HAPPY
+12-12 20:15:49.317 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=44
+12-12 20:15:49.318 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=33 run=5 reason=potion sold
+12-12 20:15:49.318 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=33 run=5 reason=potion sold
+12-12 20:15:49.318 17216 17216 D AlchemistGame: JOB_END job=1131050 name=quality run=5 cauldron=1 batch=33 outcome=cancelled reason=potion sold
+12-12 20:15:49.318 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=298 pot=1 batch=33
+12-12 20:15:49.318 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=44 cauldron=1 batchId=33 quality=100 goldDelta=40 totalGold=1260 stageGold=210 remainingMs=65820
+12-12 20:15:51.157 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=299 pot=null batch=null
+12-12 20:15:51.157 17216 17216 D AlchemistGame: Customer arrived: id=46, potion=HEALING
+12-12 20:15:51.157 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=46 type=KNIGHT
+12-12 20:15:51.339 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=300 pot=null batch=null
+12-12 20:15:51.339 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:51.524 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=301 pot=1 batch=null
+12-12 20:15:51.524 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:15:51.670 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=302 pot=1 batch=null
+12-12 20:15:51.670 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:15:51.823 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=303 pot=1 batch=35
+12-12 20:15:51.823 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=35, potion=HEALING, remainingMs=4000
+12-12 20:15:51.824 17216 17216 D AlchemistGame: JOB_TRACKED job=8a34871 name=brewing run=5 cauldron=1 batch=35
+12-12 20:15:53.003 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=304 pot=2 batch=34
+12-12 20:15:53.003 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=34, potion=MANA, elapsedMs=5002
+12-12 20:15:53.003 17216 17216 D AlchemistGame: JOB_TRACKED job=5f51548 name=quality run=5 cauldron=2 batch=34
+12-12 20:15:53.003 17216 17216 D AlchemistGame: JOB_END job=c94b0d9 name=brewing run=5 cauldron=2 batch=34 outcome=completed reason=null
+12-12 20:15:53.003 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=34 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:15:53.292 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=305 pot=null batch=null
+12-12 20:15:53.292 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:53.474 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=45 from=NORMAL to=HAPPY
+12-12 20:15:53.475 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=45
+12-12 20:15:53.475 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=34 run=5 reason=potion sold
+12-12 20:15:53.475 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=34 run=5 reason=potion sold
+12-12 20:15:53.475 17216 17216 D AlchemistGame: JOB_END job=5f51548 name=quality run=5 cauldron=2 batch=34 outcome=cancelled reason=potion sold
+12-12 20:15:53.476 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=306 pot=2 batch=34
+12-12 20:15:53.476 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=45 cauldron=2 batchId=34 quality=100 goldDelta=40 totalGold=1300 stageGold=250 remainingMs=61663
+12-12 20:15:55.159 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=307 pot=null batch=null
+12-12 20:15:55.159 17216 17216 D AlchemistGame: Customer arrived: id=47, potion=DEFENSE
+12-12 20:15:55.159 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=47 type=MAGE
+12-12 20:15:55.533 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=308 pot=null batch=null
+12-12 20:15:55.533 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:15:55.716 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=309 pot=2 batch=null
+12-12 20:15:55.716 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=IRON_ORE
+12-12 20:15:55.836 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=310 pot=1 batch=35
+12-12 20:15:55.836 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=35, potion=HEALING, elapsedMs=4013
+12-12 20:15:55.836 17216 17216 D AlchemistGame: JOB_TRACKED job=c81446a name=quality run=5 cauldron=1 batch=35
+12-12 20:15:55.836 17216 17216 D AlchemistGame: JOB_END job=8a34871 name=brewing run=5 cauldron=1 batch=35 outcome=completed reason=null
+12-12 20:15:55.836 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=35 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:15:55.869 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=311 pot=2 batch=null
+12-12 20:15:55.869 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:15:56.039 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=312 pot=2 batch=36
+12-12 20:15:56.039 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=36, potion=DEFENSE, remainingMs=6000
+12-12 20:15:56.039 17216 17216 D AlchemistGame: JOB_TRACKED job=99b20c3 name=brewing run=5 cauldron=2 batch=36
+12-12 20:15:56.321 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=313 pot=null batch=null
+12-12 20:15:56.321 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:56.510 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=46 from=NORMAL to=HAPPY
+12-12 20:15:56.510 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=46
+12-12 20:15:56.510 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=35 run=5 reason=potion sold
+12-12 20:15:56.510 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=35 run=5 reason=potion sold
+12-12 20:15:56.510 17216 17216 D AlchemistGame: JOB_END job=c81446a name=quality run=5 cauldron=1 batch=35 outcome=cancelled reason=potion sold
+12-12 20:15:56.510 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=314 pot=1 batch=35
+12-12 20:15:56.511 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=46 cauldron=1 batchId=35 quality=100 goldDelta=30 totalGold=1330 stageGold=280 remainingMs=58627
+12-12 20:15:59.158 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=315 pot=null batch=null
+12-12 20:15:59.159 17216 17216 D AlchemistGame: Customer arrived: id=48, potion=HEALING
+12-12 20:15:59.159 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=48 type=KNIGHT
+12-12 20:15:59.256 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=316 pot=null batch=null
+12-12 20:15:59.256 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:15:59.432 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=317 pot=1 batch=null
+12-12 20:15:59.432 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:15:59.580 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=318 pot=1 batch=null
+12-12 20:15:59.580 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:15:59.733 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=319 pot=1 batch=37
+12-12 20:15:59.733 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=37, potion=HEALING, remainingMs=4000
+12-12 20:15:59.734 17216 17216 D AlchemistGame: JOB_TRACKED job=af22fee name=brewing run=5 cauldron=1 batch=37
+12-12 20:16:02.040 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=320 pot=2 batch=36
+12-12 20:16:02.040 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=36, potion=DEFENSE, elapsedMs=6002
+12-12 20:16:02.040 17216 17216 D AlchemistGame: JOB_TRACKED job=d850520 name=quality run=5 cauldron=2 batch=36
+12-12 20:16:02.040 17216 17216 D AlchemistGame: JOB_END job=99b20c3 name=brewing run=5 cauldron=2 batch=36 outcome=completed reason=null
+12-12 20:16:02.040 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=36 run=5 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:16:02.387 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=321 pot=null batch=null
+12-12 20:16:02.387 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:02.567 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=47 from=NORMAL to=HAPPY
+12-12 20:16:02.567 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=47
+12-12 20:16:02.568 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=36 run=5 reason=potion sold
+12-12 20:16:02.568 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=36 run=5 reason=potion sold
+12-12 20:16:02.568 17216 17216 D AlchemistGame: JOB_END job=d850520 name=quality run=5 cauldron=2 batch=36 outcome=cancelled reason=potion sold
+12-12 20:16:02.568 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=322 pot=2 batch=36
+12-12 20:16:02.569 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=47 cauldron=2 batchId=36 quality=100 goldDelta=50 totalGold=1380 stageGold=330 remainingMs=52570
+12-12 20:16:03.159 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=323 pot=null batch=null
+12-12 20:16:03.159 17216 17216 D AlchemistGame: Customer arrived: id=49, potion=DEFENSE
+12-12 20:16:03.159 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=49 type=MAGE
+12-12 20:16:03.407 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=324 pot=null batch=null
+12-12 20:16:03.407 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:03.585 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=325 pot=2 batch=null
+12-12 20:16:03.585 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=IRON_ORE
+12-12 20:16:03.738 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=326 pot=1 batch=37
+12-12 20:16:03.738 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=37, potion=HEALING, elapsedMs=4005
+12-12 20:16:03.738 17216 17216 D AlchemistGame: JOB_TRACKED job=c4a862a name=quality run=5 cauldron=1 batch=37
+12-12 20:16:03.738 17216 17216 D AlchemistGame: JOB_END job=af22fee name=brewing run=5 cauldron=1 batch=37 outcome=completed reason=null
+12-12 20:16:03.738 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=37 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:16:03.739 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=327 pot=2 batch=null
+12-12 20:16:03.739 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:16:03.887 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=328 pot=2 batch=38
+12-12 20:16:03.887 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=38, potion=DEFENSE, remainingMs=6000
+12-12 20:16:03.887 17216 17216 D AlchemistGame: JOB_TRACKED job=b60e783 name=brewing run=5 cauldron=2 batch=38
+12-12 20:16:04.137 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=329 pot=null batch=null
+12-12 20:16:04.137 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:16:04.314 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=48 from=NORMAL to=HAPPY
+12-12 20:16:04.314 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=48
+12-12 20:16:04.315 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=37 run=5 reason=potion sold
+12-12 20:16:04.315 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=37 run=5 reason=potion sold
+12-12 20:16:04.315 17216 17216 D AlchemistGame: JOB_END job=c4a862a name=quality run=5 cauldron=1 batch=37 outcome=cancelled reason=potion sold
+12-12 20:16:04.315 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=330 pot=1 batch=37
+12-12 20:16:04.315 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=48 cauldron=1 batchId=37 quality=100 goldDelta=30 totalGold=1410 stageGold=360 remainingMs=50823
+12-12 20:16:07.160 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=331 pot=null batch=null
+12-12 20:16:07.160 17216 17216 D AlchemistGame: Customer arrived: id=50, potion=HEALING
+12-12 20:16:07.160 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=50 type=ADVENTURER
+12-12 20:16:07.325 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=332 pot=null batch=null
+12-12 20:16:07.325 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:16:07.506 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=333 pot=1 batch=null
+12-12 20:16:07.506 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:16:07.653 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=334 pot=1 batch=null
+12-12 20:16:07.653 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:16:07.810 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=335 pot=1 batch=39
+12-12 20:16:07.810 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=39, potion=HEALING, remainingMs=4000
+12-12 20:16:07.811 17216 17216 D AlchemistGame: JOB_TRACKED job=ffc41f1 name=brewing run=5 cauldron=1 batch=39
+12-12 20:16:09.887 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=336 pot=2 batch=38
+12-12 20:16:09.887 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=38, potion=DEFENSE, elapsedMs=6000
+12-12 20:16:09.887 17216 17216 D AlchemistGame: JOB_TRACKED job=2d7816b name=quality run=5 cauldron=2 batch=38
+12-12 20:16:09.887 17216 17216 D AlchemistGame: JOB_END job=b60e783 name=brewing run=5 cauldron=2 batch=38 outcome=completed reason=null
+12-12 20:16:09.887 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=38 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:16:10.145 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=337 pot=null batch=null
+12-12 20:16:10.145 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:10.321 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=49 from=NORMAL to=HAPPY
+12-12 20:16:10.321 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=49
+12-12 20:16:10.321 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=38 run=5 reason=potion sold
+12-12 20:16:10.321 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=38 run=5 reason=potion sold
+12-12 20:16:10.321 17216 17216 D AlchemistGame: JOB_END job=2d7816b name=quality run=5 cauldron=2 batch=38 outcome=cancelled reason=potion sold
+12-12 20:16:10.322 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=338 pot=2 batch=38
+12-12 20:16:10.322 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=49 cauldron=2 batchId=38 quality=100 goldDelta=50 totalGold=1460 stageGold=410 remainingMs=44816
+12-12 20:16:11.168 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=339 pot=null batch=null
+12-12 20:16:11.168 17216 17216 D AlchemistGame: Customer arrived: id=51, potion=DEFENSE
+12-12 20:16:11.168 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=51 type=ADVENTURER
+12-12 20:16:11.433 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=340 pot=null batch=null
+12-12 20:16:11.434 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:11.609 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=341 pot=2 batch=null
+12-12 20:16:11.609 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=IRON_ORE
+12-12 20:16:11.775 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=342 pot=2 batch=null
+12-12 20:16:11.775 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:16:11.811 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=343 pot=1 batch=39
+12-12 20:16:11.811 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=39, potion=HEALING, elapsedMs=4000
+12-12 20:16:11.811 17216 17216 D AlchemistGame: JOB_TRACKED job=4649978 name=quality run=5 cauldron=1 batch=39
+12-12 20:16:11.812 17216 17216 D AlchemistGame: JOB_END job=ffc41f1 name=brewing run=5 cauldron=1 batch=39 outcome=completed reason=null
+12-12 20:16:11.812 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=39 run=5 quality=100 holdMs=5000 nextInMs=5998
+12-12 20:16:11.930 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=344 pot=2 batch=40
+12-12 20:16:11.930 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=40, potion=DEFENSE, remainingMs=6000
+12-12 20:16:11.931 17216 17216 D AlchemistGame: JOB_TRACKED job=a118ea7 name=brewing run=5 cauldron=2 batch=40
+12-12 20:16:12.272 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=345 pot=null batch=null
+12-12 20:16:12.272 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:16:12.456 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=50 from=NORMAL to=HAPPY
+12-12 20:16:12.457 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=50
+12-12 20:16:12.457 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=39 run=5 reason=potion sold
+12-12 20:16:12.457 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=39 run=5 reason=potion sold
+12-12 20:16:12.457 17216 17216 D AlchemistGame: JOB_END job=4649978 name=quality run=5 cauldron=1 batch=39 outcome=cancelled reason=potion sold
+12-12 20:16:12.458 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=346 pot=1 batch=39
+12-12 20:16:12.458 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=50 cauldron=1 batchId=39 quality=100 goldDelta=30 totalGold=1490 stageGold=440 remainingMs=42681
+12-12 20:16:15.168 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=347 pot=null batch=null
+12-12 20:16:15.169 17216 17216 D AlchemistGame: Customer arrived: id=52, potion=HEALING
+12-12 20:16:15.169 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=52 type=KNIGHT
+12-12 20:16:15.517 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=348 pot=null batch=null
+12-12 20:16:15.517 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:16:15.690 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=349 pot=1 batch=null
+12-12 20:16:15.690 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:16:15.832 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=350 pot=1 batch=null
+12-12 20:16:15.832 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:16:15.974 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=351 pot=1 batch=41
+12-12 20:16:15.974 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=41, potion=HEALING, remainingMs=4000
+12-12 20:16:15.974 17216 17216 D AlchemistGame: JOB_TRACKED job=56a7dc3 name=brewing run=5 cauldron=1 batch=41
+12-12 20:16:17.933 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=352 pot=2 batch=40
+12-12 20:16:17.933 17216 17216 D AlchemistGame: Brewing finished: id=2, batch=40, potion=DEFENSE, elapsedMs=6004
+12-12 20:16:17.933 17216 17216 D AlchemistGame: JOB_TRACKED job=77434ed name=quality run=5 cauldron=2 batch=40
+12-12 20:16:17.933 17216 17216 D AlchemistGame: JOB_END job=a118ea7 name=brewing run=5 cauldron=2 batch=40 outcome=completed reason=null
+12-12 20:16:17.933 17216 17216 D AlchemistGame: QUALITY_JOB_START id=2 batch=40 run=5 quality=100 holdMs=5000 nextInMs=6000
+12-12 20:16:18.285 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=353 pot=null batch=null
+12-12 20:16:18.285 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:18.463 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=51 from=NORMAL to=HAPPY
+12-12 20:16:18.463 17216 17216 D AlchemistGame: CUSTOMER_HAPPY run=5 id=51
+12-12 20:16:18.463 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=40 run=5 reason=potion sold
+12-12 20:16:18.463 17216 17216 D AlchemistGame: QUALITY_JOB_END id=2 batch=40 run=5 reason=potion sold
+12-12 20:16:18.463 17216 17216 D AlchemistGame: JOB_END job=77434ed name=quality run=5 cauldron=2 batch=40 outcome=cancelled reason=potion sold
+12-12 20:16:18.464 17216 17216 D AlchemistAudio: SFX_PLAY cue=SOLD stream=354 pot=2 batch=40
+12-12 20:16:18.464 17216 17216 D AlchemistGame: POTION_SOLD stage=5 orderId=51 cauldron=2 batchId=40 quality=100 goldDelta=50 totalGold=1540 stageGold=490 remainingMs=36674
+12-12 20:16:18.689 17216 17216 D AlchemistGame: Cauldron brew cancelled: player request: id=1
+12-12 20:16:18.690 17216 17216 D AlchemistGame: Brewing coroutine cancelled: id=1, batch=41, potion=HEALING, reason=player request
+12-12 20:16:18.690 17216 17216 D AlchemistGame: JOB_END job=56a7dc3 name=brewing run=5 cauldron=1 batch=41 outcome=cancelled reason=player request
+12-12 20:16:18.690 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=355 pot=null batch=null
+12-12 20:16:19.170 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=356 pot=null batch=null
+12-12 20:16:19.170 17216 17216 D AlchemistGame: Customer arrived: id=53, potion=MANA
+12-12 20:16:19.170 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=53 type=MAGE
+12-12 20:16:23.171 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=357 pot=null batch=null
+12-12 20:16:23.171 17216 17216 D AlchemistGame: Customer arrived: id=54, potion=DEFENSE
+12-12 20:16:23.171 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=54 type=KNIGHT
+12-12 20:16:27.173 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=52 from=NORMAL to=IMPATIENT
+12-12 20:16:31.175 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=53 from=NORMAL to=IMPATIENT
+12-12 20:16:35.175 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=54 from=NORMAL to=IMPATIENT
+12-12 20:16:36.245 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=358 pot=null batch=null
+12-12 20:16:36.245 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=52 from=IMPATIENT to=ANGRY
+12-12 20:16:36.245 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=5 id=52
+12-12 20:16:40.200 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=359 pot=null batch=null
+12-12 20:16:40.200 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=53 from=IMPATIENT to=ANGRY
+12-12 20:16:40.200 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=5 id=53
+12-12 20:16:44.267 17216 17216 D AlchemistAudio: SFX_PLAY cue=ANGRY stream=360 pot=null batch=null
+12-12 20:16:44.268 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=54 from=IMPATIENT to=ANGRY
+12-12 20:16:44.268 17216 17216 D AlchemistGame: CUSTOMER_ANGRY run=5 id=54
+12-12 20:16:44.520 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=361 pot=null batch=null
+12-12 20:16:44.520 17216 17216 D AlchemistGame: Cauldron selected: id=1
+12-12 20:16:44.693 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=362 pot=1 batch=null
+12-12 20:16:44.693 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=RED_HERB
+12-12 20:16:44.841 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=363 pot=1 batch=null
+12-12 20:16:44.841 17216 17216 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 20:16:44.989 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=364 pot=1 batch=42
+12-12 20:16:44.989 17216 17216 D AlchemistGame: Brewing coroutine started: id=1, batch=42, potion=HEALING, remainingMs=4000
+12-12 20:16:44.989 17216 17216 D AlchemistGame: JOB_TRACKED job=e18be6 name=brewing run=5 cauldron=1 batch=42
+12-12 20:16:45.184 17216 17216 D AlchemistGame: Customer patience expired, customer left: id=52
+12-12 20:16:45.184 17216 17216 D AlchemistAudio: SFX_PLAY cue=LEAVE stream=365 pot=null batch=null
+12-12 20:16:45.184 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=52 from=ANGRY to=LEAVING
+12-12 20:16:45.184 17216 17216 D AlchemistGame: CUSTOMER_LEAVING run=5 id=52
+12-12 20:16:47.177 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=366 pot=null batch=null
+12-12 20:16:47.177 17216 17216 D AlchemistGame: Customer arrived: id=55, potion=DEFENSE
+12-12 20:16:47.177 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=55 type=ADVENTURER
+12-12 20:16:48.992 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=367 pot=1 batch=42
+12-12 20:16:48.992 17216 17216 D AlchemistGame: Brewing finished: id=1, batch=42, potion=HEALING, elapsedMs=4003
+12-12 20:16:48.993 17216 17216 D AlchemistGame: JOB_TRACKED job=683b448 name=quality run=5 cauldron=1 batch=42
+12-12 20:16:48.993 17216 17216 D AlchemistGame: JOB_END job=e18be6 name=brewing run=5 cauldron=1 batch=42 outcome=completed reason=null
+12-12 20:16:48.993 17216 17216 D AlchemistGame: QUALITY_JOB_START id=1 batch=42 run=5 quality=100 holdMs=5000 nextInMs=5999
+12-12 20:16:49.250 17216 17216 D AlchemistGame: Customer patience expired, customer left: id=53
+12-12 20:16:49.251 17216 17216 D AlchemistAudio: SFX_PLAY cue=LEAVE stream=368 pot=null batch=null
+12-12 20:16:49.251 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=53 from=ANGRY to=LEAVING
+12-12 20:16:49.251 17216 17216 D AlchemistGame: CUSTOMER_LEAVING run=5 id=53
+12-12 20:16:51.177 17216 17216 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=369 pot=null batch=null
+12-12 20:16:51.177 17216 17216 D AlchemistGame: Customer arrived: id=56, potion=DEFENSE
+12-12 20:16:51.177 17216 17216 D AlchemistGame: CUSTOMER_APPEARANCE id=56 type=KNIGHT
+12-12 20:16:51.408 17216 17216 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=370 pot=null batch=null
+12-12 20:16:51.408 17216 17216 D AlchemistGame: Cauldron selected: id=2
+12-12 20:16:51.584 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=371 pot=2 batch=null
+12-12 20:16:51.584 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=IRON_ORE
+12-12 20:16:51.734 17216 17216 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=372 pot=2 batch=null
+12-12 20:16:51.735 17216 17216 D AlchemistGame: Ingredient added: id=2, ingredient=PURIFIED_WATER
+12-12 20:16:51.883 17216 17216 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=373 pot=2 batch=43
+12-12 20:16:51.883 17216 17216 D AlchemistGame: Brewing coroutine started: id=2, batch=43, potion=DEFENSE, remainingMs=6000
+12-12 20:16:51.883 17216 17216 D AlchemistGame: JOB_TRACKED job=2fb5875 name=brewing run=5 cauldron=2 batch=43
+12-12 20:16:53.235 17216 17216 D AlchemistGame: Customer patience expired, customer left: id=54
+12-12 20:16:53.235 17216 17216 D AlchemistAudio: SFX_PLAY cue=LEAVE stream=374 pot=null batch=null
+12-12 20:16:53.235 17216 17216 D AlchemistGame: CUSTOMER_MOOD_CHANGED run=5 id=54 from=ANGRY to=LEAVING
+12-12 20:16:53.235 17216 17216 D AlchemistGame: CUSTOMER_LEAVING run=5 id=54
+12-12 20:16:54.994 17216 17216 D AlchemistGame: QUALITY_DECREASE id=1 batch=42 quality=100->95 ageMs=6001 salePrice=29
+12-12 20:16:55.139 17216 17216 D AlchemistGame: STAGE_TIMER_CANCEL stage=5 run=5 reason=stage deadline remainingMs=0
+12-12 20:16:55.139 17216 17216 D AlchemistGame: STAGE_CLEAR stage=5 run=5 gold=490 target=450 sales=12 missed=5
+12-12 20:16:55.139 17216 17216 D AlchemistGame: STAGE_END stage=5 run=5 gold=490 target=450 sales=12 missed=5 reason=deadline
+12-12 20:16:55.139 17216 17216 D AlchemistGame: GAME_CLEAR stage=5 run=5 gold=490 target=450 sales=12 missed=5 totalGold=1540
+12-12 20:16:55.140 17216 17216 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=stage ended
+12-12 20:16:55.156 17216 17216 D AlchemistAudio: SFX_PLAY cue=GAME_CLEAR stream=375 pot=null batch=null
+12-12 20:16:55.156 17216 17216 D AlchemistGame: JOB_END job=e2a8299 name=stage-timer run=5 outcome=cancelled reason=stage deadline
+12-12 20:16:55.156 17216 17216 D AlchemistGame: Customer spawn coroutine cancelled: stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: JOB_END job=73a695e name=Customer spawn run=5 outcome=cancelled reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: Customer patience coroutine cancelled: stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: JOB_END job=cadb13f name=Customer patience run=5 outcome=cancelled reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: Brewing coroutine cancelled: id=2, batch=43, potion=DEFENSE, reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: JOB_END job=2fb5875 name=brewing run=5 cauldron=2 batch=43 outcome=cancelled reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: QUALITY_JOB_CANCEL id=1 batch=42 run=5 reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: QUALITY_JOB_END id=1 batch=42 run=5 reason=stage deadline
+12-12 20:16:55.157 17216 17216 D AlchemistGame: JOB_END job=683b448 name=quality run=5 cauldron=1 batch=42 outcome=cancelled reason=stage deadline

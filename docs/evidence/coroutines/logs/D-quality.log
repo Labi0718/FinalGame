@@ -1,0 +1,78 @@
+﻿--------- beginning of main
+12-12 19:44:36.823 12279 12279 D AlchemistAudio: AUDIO_INIT
+12-12 19:44:37.204 12279 12279 D AlchemistAudio: AUDIO_FOCUS_CHANGED request=1
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BUTTON id=1 status=0
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=ARRIVE id=2 status=0
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=INGREDIENT id=3 status=0
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BREW_START id=4 status=0
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BREW_FINISH id=5 status=0
+12-12 19:44:38.317 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=SOLD id=6 status=0
+12-12 19:44:38.327 12279 12279 D AlchemistAudio: BGM_START track=TITLE positionMs=0
+12-12 19:44:38.330 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=ANGRY id=7 status=0
+12-12 19:44:38.330 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=LEAVE id=8 status=0
+12-12 19:44:38.330 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=BOOK id=10 status=0
+12-12 19:44:38.330 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=DISCARD id=9 status=0
+12-12 19:44:38.331 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=UPGRADE id=11 status=0
+12-12 19:44:38.342 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=STAGE_CLEAR id=12 status=0
+12-12 19:44:38.342 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=GAME_CLEAR id=13 status=0
+12-12 19:44:38.342 12279 12279 D AlchemistAudio: AUDIO_LOAD_COMPLETE cue=GAME_OVER id=14 status=0
+12-12 19:44:40.693 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=1 pot=null batch=null
+12-12 19:44:40.706 12279 12279 D AlchemistAudio: BGM_STOP track=TITLE reason=no active track
+12-12 19:44:42.863 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=2 pot=null batch=null
+12-12 19:44:42.863 12279 12279 D AlchemistGame: STAGE_START stage=1 run=1 durationMs=60000 target=150
+12-12 19:44:42.863 12279 12279 D AlchemistGame: Game started: stage start button
+12-12 19:44:42.864 12279 12279 D AlchemistGame: STAGE_TIMER_START stage=1 run=1 remainingMs=59999
+12-12 19:44:42.865 12279 12279 D AlchemistGame: JOB_TRACKED job=1c4ef24 name=stage-timer run=1
+12-12 19:44:42.866 12279 12279 D AlchemistGame: Customer spawn coroutine started
+12-12 19:44:42.866 12279 12279 D AlchemistGame: JOB_TRACKED job=b8efa8d name=Customer spawn run=1
+12-12 19:44:42.866 12279 12279 D AlchemistGame: Customer patience coroutine started
+12-12 19:44:42.866 12279 12279 D AlchemistGame: JOB_TRACKED job=245d442 name=Customer patience run=1
+12-12 19:44:42.965 12279 12279 D AlchemistAudio: BGM_START track=WORKSHOP positionMs=0
+12-12 19:44:43.142 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=3 pot=null batch=null
+12-12 19:44:43.143 12279 12279 D AlchemistGame: Cauldron selected: id=2
+12-12 19:44:43.204 12279 12279 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=4 pot=2 batch=null
+12-12 19:44:43.204 12279 12279 D AlchemistGame: Ingredient added: id=2, ingredient=BLUE_MUSHROOM
+12-12 19:44:43.261 12279 12279 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=5 pot=2 batch=null
+12-12 19:44:43.261 12279 12279 D AlchemistGame: Ingredient added: id=2, ingredient=MANA_CRYSTAL
+12-12 19:44:43.337 12279 12279 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=6 pot=2 batch=1
+12-12 19:44:43.337 12279 12279 D AlchemistGame: Brewing coroutine started: id=2, batch=1, potion=MANA, remainingMs=5000
+12-12 19:44:43.337 12279 12279 D AlchemistGame: JOB_TRACKED job=be291c7 name=brewing run=1 cauldron=2 batch=1
+12-12 19:44:44.873 12279 12279 D AlchemistAudio: SFX_PLAY cue=ARRIVE stream=7 pot=null batch=null
+12-12 19:44:44.873 12279 12279 D AlchemistGame: Customer arrived: id=1, potion=DEFENSE
+12-12 19:44:44.873 12279 12279 D AlchemistGame: CUSTOMER_APPEARANCE id=1 type=ADVENTURER
+12-12 19:44:48.339 12279 12279 D AlchemistAudio: SFX_PLAY cue=BREW_FINISH stream=8 pot=2 batch=1
+12-12 19:44:48.339 12279 12279 D AlchemistGame: Brewing finished: id=2, batch=1, potion=MANA, elapsedMs=5002
+12-12 19:44:48.339 12279 12279 D AlchemistGame: JOB_TRACKED job=d5f0b8f name=quality run=1 cauldron=2 batch=1
+12-12 19:44:48.339 12279 12279 D AlchemistGame: JOB_END job=be291c7 name=brewing run=1 cauldron=2 batch=1 outcome=completed reason=null
+12-12 19:44:48.339 12279 12279 D AlchemistGame: QUALITY_JOB_START id=2 batch=1 run=1 quality=100 holdMs=5000 nextInMs=5999
+12-12 19:44:48.476 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=9 pot=null batch=null
+12-12 19:44:48.476 12279 12279 D AlchemistGame: Cauldron selected: id=1
+12-12 19:44:48.521 12279 12279 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=10 pot=1 batch=null
+12-12 19:44:48.521 12279 12279 D AlchemistGame: Ingredient added: id=1, ingredient=IRON_ORE
+12-12 19:44:48.570 12279 12279 D AlchemistAudio: SFX_PLAY cue=INGREDIENT stream=11 pot=1 batch=null
+12-12 19:44:48.570 12279 12279 D AlchemistGame: Ingredient added: id=1, ingredient=PURIFIED_WATER
+12-12 19:44:48.624 12279 12279 D AlchemistAudio: SFX_PLAY cue=BREW_START stream=12 pot=1 batch=2
+12-12 19:44:48.624 12279 12279 D AlchemistGame: Brewing coroutine started: id=1, batch=2, potion=DEFENSE, remainingMs=6000
+12-12 19:44:48.625 12279 12279 D AlchemistGame: JOB_TRACKED job=1004f0a name=brewing run=1 cauldron=1 batch=2
+12-12 19:44:49.004 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=13 pot=null batch=null
+12-12 19:44:49.004 12279 12279 D AlchemistGame: Brewing paused: id=1, remainingMs=5619, reason=pause button
+12-12 19:44:49.004 12279 12279 D AlchemistGame: Brewing coroutine cancelled: id=1, batch=2, potion=DEFENSE, reason=pause button
+12-12 19:44:49.004 12279 12279 D AlchemistGame: JOB_END job=1004f0a name=brewing run=1 cauldron=1 batch=2 outcome=cancelled reason=pause button
+12-12 19:44:49.004 12279 12279 D AlchemistGame: QUALITY_JOB_CANCEL id=2 batch=1 run=1 reason=pause button
+12-12 19:44:49.004 12279 12279 D AlchemistGame: QUALITY_JOB_END id=2 batch=1 run=1 reason=pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: JOB_END job=d5f0b8f name=quality run=1 cauldron=2 batch=1 outcome=cancelled reason=pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: STAGE_TIMER_CANCEL stage=1 run=1 reason=pause button remainingMs=53859
+12-12 19:44:49.005 12279 12279 D AlchemistGame: JOB_END job=1c4ef24 name=stage-timer run=1 outcome=cancelled reason=pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: Game paused: pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: Customer spawn coroutine cancelled: pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: JOB_END job=b8efa8d name=Customer spawn run=1 outcome=cancelled reason=pause button
+12-12 19:44:49.005 12279 12279 D AlchemistGame: Customer patience coroutine cancelled: pause button
+12-12 19:44:49.006 12279 12279 D AlchemistGame: JOB_END job=245d442 name=Customer patience run=1 outcome=cancelled reason=pause button
+12-12 19:44:49.041 12279 12279 D AlchemistAudio: BGM_PAUSE track=WORKSHOP positionMs=5947 reason=game paused or background
+12-12 19:44:51.525 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=14 pot=null batch=null
+12-12 19:44:55.705 12279 12279 D AlchemistAudio: SFX_PLAY cue=BUTTON stream=15 pot=null batch=null
+12-12 19:44:55.707 12279 12279 D AlchemistAudio: SFX_STOP cue=BUTTON stream=15 reason=return to title
+12-12 19:44:55.707 12279 12279 D AlchemistAudio: BGM_STOP track=WORKSHOP reason=return to title
+12-12 19:44:55.715 12279 12279 D AlchemistGame: STAGE_END stage=1 run=1 reason=return to title
+12-12 19:44:55.715 12279 12279 D AlchemistGame: STAGE_READY stage=1 run=2
+12-12 19:44:55.819 12279 12279 D AlchemistAudio: BGM_START track=TITLE positionMs=0

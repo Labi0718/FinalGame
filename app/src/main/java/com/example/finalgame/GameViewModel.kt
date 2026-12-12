@@ -289,7 +289,7 @@ internal class GameViewModel(
                 )
                 if (!waitUnlessEnded(minOf(remainingMs, STAGE_TIMER_REFRESH_MS))) return@launch
             }
-        }
+        }.logJobCompletion("stage-timer run=$runId")
     }
 
     private fun cancelStageTimer(reason: String) {
@@ -508,7 +508,7 @@ internal class GameViewModel(
                 Log.d(TAG, "Brewing coroutine cancelled: $label, reason=${cancelled.message ?: "ViewModel scope closed"}")
                 throw cancelled
             }
-        }
+        }.logJobCompletion("brewing run=$runId cauldron=${id.number} batch=${brew.batchId}")
     }
 
     private fun refreshBrewing(id: CauldronId, brew: CauldronContents.Brewing, nowMs: Long): Long {
@@ -573,7 +573,7 @@ internal class GameViewModel(
             } finally {
                 Log.d(TAG, "QUALITY_JOB_END $label reason=$endReason")
             }
-        }
+        }.logJobCompletion("quality run=$runId cauldron=${id.number} batch=${finished.batchId}")
     }
 
     private fun refreshQuality(id: CauldronId, nowMs: Long) {
@@ -605,7 +605,7 @@ internal class GameViewModel(
     private fun startJobs() {
         val runId = stageRunId
         if (spawnJob?.isActive != true) {
-            spawnJob = launchLogged("Customer spawn") {
+            spawnJob = launchLogged("Customer spawn", runId) {
                 while (waitUnlessEnded((nextSpawnAtMs - playTimeMs()).coerceAtLeast(0L))) {
                     val now = playTimeMs()
                     if (!isCurrentRun(runId) || now >= stageDeadlineMs) break
@@ -632,7 +632,7 @@ internal class GameViewModel(
             }
         }
         if (patienceJob?.isActive != true) {
-            patienceJob = launchLogged("Customer patience") {
+            patienceJob = launchLogged("Customer patience", runId) {
                 while (waitUnlessEnded(PATIENCE_REFRESH_MS)) {
                     val now = playTimeMs()
                     if (!isCurrentRun(runId) || now >= stageDeadlineMs) break
@@ -647,7 +647,7 @@ internal class GameViewModel(
         return withTimeoutOrNull(milliseconds) { gameEnded.await() } == null
     }
 
-    private fun launchLogged(label: String, block: suspend () -> Unit): Job = viewModelScope.launch {
+    private fun launchLogged(label: String, runId: Long, block: suspend () -> Unit): Job = viewModelScope.launch {
         Log.d(TAG, "$label coroutine started")
         try {
             block()
@@ -656,6 +656,20 @@ internal class GameViewModel(
             Log.d(TAG, "$label coroutine cancelled: ${cancelled.message ?: "ViewModel scope closed"}")
             throw cancelled
         }
+    }.logJobCompletion("$label run=$runId")
+
+    private fun Job.logJobCompletion(label: String): Job {
+        val jobId = System.identityHashCode(this).toString(16)
+        Log.d(TAG, "JOB_TRACKED job=$jobId name=$label")
+        invokeOnCompletion { cause ->
+            val outcome = when (cause) {
+                null -> "completed"
+                is CancellationException -> "cancelled"
+                else -> "failed"
+            }
+            Log.d(TAG, "JOB_END job=$jobId name=$label outcome=$outcome reason=${cause?.message}")
+        }
+        return this
     }
 
     private fun refreshPatience(now: Long) {

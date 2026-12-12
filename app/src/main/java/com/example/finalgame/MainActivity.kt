@@ -78,13 +78,8 @@ class MainActivity : ComponentActivity() {
 
     private fun updateSystemBars() {
         val controller = WindowCompat.getInsetsController(window, window.decorView)
-        val bars = WindowInsetsCompat.Type.systemBars()
-        if (showWorkshop) {
-            controller.show(bars)
-        } else {
-            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller.hide(bars)
-        }
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
     }
 
     private fun quitGame() {
